@@ -38,7 +38,8 @@ nav .wiki span,.link span,.dark .link,.wiki:hover,header a:hover,footer a:hover,
 .title-lockup p span{opacity:.65;margin:0 .12em}
 h1{font-size:clamp(74px,8.8vw,124px);line-height:.86;letter-spacing:-.035em;margin:.16em 0 0 -.035em}
 .lead{max-width:465px;margin-top:29px;font-size:clamp(18px,1.4vw,22px);color:#e9eef7;line-height:1.5;width:86%}
-.actions{gap:32px;margin-top:34px}
+.actions{gap:32px;margin-top:34px;flex-wrap:wrap}
+.actions a{white-space:nowrap}
 .button,.link{width:fit-content;gap:12px}
 .button{font-size:19px;letter-spacing:.045em;line-height:1;padding:19px 28px 17px;background:var(--red);color:#fff;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
 .button:hover,.button:focus-visible{background:#e31336;color:white}

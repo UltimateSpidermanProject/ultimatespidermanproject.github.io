@@ -2,7 +2,9 @@
 
 Watch the [trailer](https://youtu.be/a978XMII-P0), compare the same gameplay in [Original and Remaster](https://ultimatespidermanproject.github.io/#editions), or search the [modding wiki](https://ultimatespidermanproject.github.io/modding/).
 
-This repository hosts the static website for OpenUSM, an unofficial fan project for the PC edition of *Ultimate Spider-Man* (2005). The engine is in private testing. This repository contains no game download or game installation files.
+This repository hosts the static website for OpenUSM, an unofficial fan project for the PC edition of *Ultimate Spider-Man* (2005). The [engine and tools](https://github.com/UltimateSpidermanProject/OpenUSM) are available as source code. Playing requires your own PC copy of the game.
+
+[Download the source ZIP](https://github.com/UltimateSpidermanProject/OpenUSM/archive/refs/heads/main.zip) · [Build instructions](https://ultimatespidermanproject.github.io/modding/building.html) · [Engine license](https://github.com/UltimateSpidermanProject/OpenUSM/blob/main/LICENSE)
 
 [Join Discord](https://discord.gg/X2FwyUnru) for development updates.
 
