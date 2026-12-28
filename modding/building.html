@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Building · OpenUSM Modding</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="OpenUSM home"><span>OPEN</span>USM <small>MODDING</small></a>
+<nav aria-label="Modding"><a href="index.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
+<main class="wrap" id="content" tabindex="-1"><article class="paper">
+<a href="guide.html#guides">← All guides</a><h1 id="building-and-testing">Building and testing</h1>
+<p>These instructions are for testers with access to the engine source. The public website contains the modding guides and catalog. <a href="../index.html#progress">Check project status</a>.</p>
+<details class="contents"><summary>On this page</summary><ul><li><a href="#on-windows-build.bat">On Windows: BUILD.bat</a></li><li><a href="#changing-a-shader">Changing a shader</a></li><li><a href="#from-linux-or-wsl">From Linux or WSL</a></li><li><a href="#where-the-game-is">Where the game is</a></li><li><a href="#tests">Tests</a></li><li><a href="#game-files-stay-on-your-pc">Game files stay on your PC</a></li><li><a href="#options-of-the-cmake-project">Options of the CMake project</a></li></ul></details>
+<p>Building never needs game data. Playing does, and so do some of the tests, which are skipped without it.</p>
+<h2 id="on-windows-build.bat">On Windows: BUILD.bat</h2>
+<p>Double-click <code>BUILD.bat</code>. It uses Microsoft's C++ tools, Visual Studio 2022 or later or its free Build Tools, and builds:</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build\windows\asset_viewer_win32.exe</code></td>
+<td>The game and the model viewer. The name is historical.</td>
+</tr>
+<tr>
+<td><code>build\windows\movie_bridge32.exe</code></td>
+<td>Plays the movies. It has 32 bits, like the decoder that comes with the game, and must stay next to it.</td>
+</tr>
+<tr>
+<td><code>build\windows\usm_anim.dll</code></td>
+<td>Animation decoder of the mod manager</td>
+</tr>
+<tr>
+<td><code>build\windows\pack_texture.exe</code>, <code>pack_model.exe</code></td>
+<td>Command-line tools for textures and <a href="models.html">models</a></td>
+</tr>
+<tr>
+<td><code>modtool\bin\OpenUSMMods.exe</code></td>
+<td>The mod manager</td>
+</tr>
+</tbody>
+</table>
+<p><code>BUILD.bat all</code> adds the unit tests and the rest of the tools. The log is <code>build\build.log</code>. It builds again only what changed;
+<code>set CLEAN=1</code> before it starts over, and <code>set JOBS=2</code> limits the parallel jobs on computers with little memory.</p>
+<p>If the tools are missing, it offers two ways:</p>
+<ul>
+<li><strong>winget</strong>, included in Windows, installs <em>Visual Studio Build Tools 2022</em> from Microsoft, version 17.14.47, with the C++ workload. It checks the
+SHA-256 of the installer against the published one. That installer then downloads the components from Microsoft: about 2 GB.</li>
+<li><strong>By hand</strong>: <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">Build Tools for Visual Studio</a>, ticking <em>Desktop development with C++</em>.</li>
+</ul>
+<p>Nothing else is needed. The Vulkan headers and Volk are in <code>openusm/third_party</code>, and the shaders come already translated.</p>
+<h2 id="changing-a-shader">Changing a shader</h2>
+<p>Install <code>glslangValidator</code> (package <code>glslang-tools</code>, or the Vulkan SDK) and run <code>scripts/shaders.sh</code>, from Linux or WSL. The build stops
+if a shader is newer than its translation. If the program is installed, the build translates the shaders by itself.</p>
+<h2 id="from-linux-or-wsl">From Linux or WSL</h2>
+<p>This is the build that has been used the longest and the one that has to be free of warnings. It makes the same Windows programs with MinGW-w64,
+except the mod manager, and it also runs the unit tests on Linux. Tested on <strong>Ubuntu 22.04</strong>:</p>
+<pre><code class="language-sh">sudo apt install cmake ninja-build g++ g++-mingw-w64-x86-64 g++-mingw-w64-i686 glslang-tools
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Linux or WSL</th>
+<th>From Windows, through WSL</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bash scripts/build.sh deps</code></td>
+<td><code>scripts\build.ps1 deps</code></td>
+<td>Says which packages are missing</td>
+</tr>
+<tr>
+<td><code>bash scripts/build.sh tests</code></td>
+<td><code>scripts\build.ps1 tests</code></td>
+<td>Builds and runs the unit tests</td>
+</tr>
+<tr>
+<td><code>bash scripts/build.sh tests Pause,Subtitles</code></td>
+<td><code>scripts\build.ps1 tests Pause,Subtitles</code></td>
+<td>Only the tests whose name contains one of those words</td>
+</tr>
+<tr>
+<td><code>bash scripts/build.sh windows</code></td>
+<td><code>scripts\build.ps1 windows</code></td>
+<td>Leaves the Windows programs in <code>build/windows</code></td>
+</tr>
+</tbody>
+</table>
+<p>WSL is installed once with <code>wsl --install -d Ubuntu-22.04</code>. Use <code>-Distro Ubuntu-22.04</code> if that is not your default distribution. If PowerShell
+refuses to run a script, start it with <code>powershell -ExecutionPolicy Bypass -File scripts\build.ps1 ...</code>.</p>
+<p><code>openusm/tools/asset_viewer_win32.cpp</code> is one very large file: it alone can take several minutes and a few GB of memory.</p>
+<h2 id="where-the-game-is">Where the game is</h2>
+<p>Everything looks for a folder with <code>Data\packs\amalga_PC.PAK</code>, in this order:</p>
+<ol>
+<li>the variable <code>OPENUSM_GAME</code></li>
+<li>the folder that <code>SETUP - drop your game folder here.bat</code> saved in <code>game_folder.txt</code></li>
+<li><code>pc\</code></li>
+<li>any folder directly inside <code>pc\</code></li>
+</ol>
+<p>Git ignores <code>game_folder.txt</code> and <code>pc\</code>. OpenUSM opens those files for reading only. The mod manager can use another folder, chosen in its settings.</p>
+<h2 id="tests">Tests</h2>
+<p><code>scripts\test.ps1</code> runs on Windows, after <code>BUILD.bat all</code> or <code>scripts\build.ps1 windows</code>: the unit tests plus hidden runs of the game itself (city, Venom,
+first mission, a cut scene, menus). It uses its own profile in <code>build\windows\test</code>, so it does not touch your saves. Without game data the
+runs of the game say <code>SKIPPED</code>. <code>-Only city,venom</code> picks some of them, and <code>-Campaign</code> adds the run through all the chapters
+(about 40 minutes).</p>
+<h2 id="game-files-stay-on-your-pc">Game files stay on your PC</h2>
+<p><code>python scripts/check_repo.py</code> fails if it finds a file of the game by name, extension or content, long tables of numbers or encoded data inside
+the code, or private data. GitHub runs it on every change. With <code>--game &quot;D:\path\to\your\game&quot;</code> it also compares every file with your copy, on your
+computer: no list of its files is published.</p>
+<h2 id="options-of-the-cmake-project">Options of the CMake project</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OPENUSM_REMASTER</code></td>
+<td>On if its files are in the tree</td>
+<td>Include the Remaster renderer and interface in the same build as Original.</td>
+</tr>
+<tr>
+<td><code>OPENUSM_VULKAN</code></td>
+<td>Off (the scripts turn it on)</td>
+<td>Vulkan renderer</td>
+</tr>
+<tr>
+<td><code>OPENUSM_BUILD_TOOLS</code>, <code>OPENUSM_BUILD_TESTS</code></td>
+<td>On</td>
+<td>Tools and tests</td>
+</tr>
+</tbody>
+</table>
+<p><a href="index.html">Browse assets →</a></p></article></main></body></html>

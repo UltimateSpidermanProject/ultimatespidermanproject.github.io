@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mod reference · OpenUSM Modding</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="OpenUSM home"><span>OPEN</span>USM <small>MODDING</small></a>
+<nav aria-label="Modding"><a href="index.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
+<main class="wrap" id="content" tabindex="-1"><article class="paper">
+<a href="guide.html#guides">← All guides</a><h1 id="openusm-mods">OpenUSM mods</h1>
+<details class="contents"><summary>On this page</summary><ul><li><a href="#your-first-five-minutes">Your first five minutes</a></li><li><a href="#a-complete-example">A complete example</a></li><li><a href="#load-order-and-conflicts">Load order and conflicts</a></li><li><a href="#resource-types">Resource types</a></li><li><a href="#character-costumes">Character costumes</a></li><li><a href="#custom-music">Custom music</a></li><li><a href="#remaster-loading-screens">Remaster loading screens</a></li><li><a href="#collectors-edition">Collector's Edition</a></li><li><a href="#using-one-mesh-in-several-scenes">Using one mesh in several scenes</a></li><li><a href="#testing-without-changing-your-profile">Testing without changing your profile</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#mod-manager">OpenUSM Mods</a></li><li><a href="#sound-aliases-and-direct-requests">Sound aliases and direct requests</a></li><li><a href="#customizing-extras">Customizing extras</a></li><li><a href="#reloading-models">Reloading models</a></li><li><a href="#glb-model-materials">GLB model materials</a></li></ul></details>
+<p><strong>Replacing an image?</strong> Check <a href="shaders.html">Texture shaders and alpha</a> first. The same image can supply a wall mask, a character highlight or an opaque street surface, depending on its material. In the <a href="index.html#q=STR_STREETMID&amp;type=Textures&amp;pack=CITY_ARENA">asset browser</a>, select a texture and open <strong>Shaders &amp; materials</strong>. A texture change inherits the existing shader. A <code>shader</code> field in <code>mod.json</code> is invalid.</p>
+<p>Use the <a href="index.html">Asset browser</a> to look up resource names, IDs and packs. For audio, start with <a href="index.html#q=FE_MM_ACCEPT">Sound lookup</a>. The index links each request alias to the wave and banks it uses.</p>
+<h2 id="your-first-five-minutes">Your first five minutes</h2>
+<ol>
+<li>In OpenUSM Mods, open <strong>Examples</strong> and click <strong>Install</strong> on <code>example_text</code>. You can also copy that folder from <code>openusm/mods_examples</code> into <code>openusm/mods</code>. A standalone viewer launched without the launcher looks for <code>mods</code> beside its executable. Check that you have <code>mods/example_text/mod.json</code>. Leave <code>_source</code> outside the active library.</li>
+<li>Open <strong>Mods</strong> from the main menu. You can also press <strong>M</strong> on the main menu or while paused. On a controller, press <strong>Y</strong> while paused.</li>
+<li>Select a mod with <strong>Up</strong> or <strong>Down</strong> and press <strong>Space</strong> to toggle it. In Remaster, press <strong>Down</strong> on the last mod to enter the <strong>2 × 6 action grid</strong> below the list. <strong>Left</strong> or <strong>Right</strong> also moves focus from the list to the actions. Navigate the grid with the arrow keys or D-pad and press <strong>Enter</strong> or <strong>A</strong> to run the selected action. A vertical move past the outer edge returns to the selected mod. You can also click a row or button.</li>
+<li>Press <strong>R</strong> to apply your changes. <strong>Escape</strong> closes the menu and discards any unapplied edits. With the English text example active, look for <strong>KEEP PLAYING</strong> and <strong>NEW ADVENTURE</strong>. The Spanish version displays “SEGUIR JUGANDO” and “NUEVA AVENTURA”.</li>
+<li>Edit <code>en.json</code> or <code>es.json</code> in the installed copy, save it as UTF-8 and press <strong>F5</strong> or choose <strong>Apply</strong>. <strong>F6</strong> also requests a model reload. A key assigned under <strong>Controls</strong> retains its gameplay function.</li>
+</ol>
+<p>Mods start disabled. The game opens original assets read-only. Mod preferences live in <code>mods.json</code> beside <code>graphics.txt</code>. Runs with <code>--hidden</code> leave those preferences unchanged. To try another library, pass <code>--mods-dir &quot;D:\my mods&quot;</code>. To start without loading mods, use <code>--no-mods</code>. If OpenUSM closes unexpectedly with mods active, choose <strong>Start without mods</strong> to check the game for one session or <strong>Start with mods</strong> to load your usual selection. Enter starts without mods. Both options keep your saved preferences.</p>
+<h2 id="a-complete-example">A complete example</h2>
+<p>Save this manifest as <code>mod.json</code> and place <code>road.png</code> in the same folder.</p>
+<pre><code class="language-json">{
+  &quot;format&quot;: 1,
+  &quot;id&quot;: &quot;workshop.road&quot;,
+  &quot;name&quot;: &quot;Turquoise road&quot;,
+  &quot;author&quot;: &quot;Workshop&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;type&quot;: &quot;texture&quot;,
+  &quot;description&quot;: {&quot;es&quot;: &quot;Cambia la calzada.&quot;, &quot;en&quot;: &quot;Changes the road.&quot;},
+  &quot;editions&quot;: [&quot;original&quot;, &quot;remaster&quot;],
+  &quot;tags&quot;: [&quot;city&quot;],
+  &quot;requires&quot;: [],
+  &quot;load_after&quot;: [],
+  &quot;incompatible&quot;: [],
+  &quot;changes&quot;: [
+    {&quot;kind&quot;: &quot;texture&quot;, &quot;target&quot;: &quot;STR_STREETMID&quot;, &quot;file&quot;: &quot;road.png&quot;, &quot;pack&quot;: &quot;CITY_ARENA&quot;}
+  ]
+}
+</code></pre>
+<p>A mod ID can contain lowercase letters, digits, periods, hyphens and underscores. Every change needs a <code>kind</code>, a <code>target</code> and a <code>file</code>. The target can be a resource name or an eight-digit hexadecimal hash such as <code>0x1234ABCD</code>. Add <code>preview.png</code> to the mod folder for a thumbnail. A description can be a plain string or an object with localized strings keyed by <code>es</code>, <code>en</code>, <code>fr</code>, <code>de</code> and <code>it</code>.</p>
+<h2 id="load-order-and-conflicts">Load order and conflicts</h2>
+<p>Press <strong>U</strong> to move a mod up and <strong>J</strong> to move it down. When two changes overlap, the last one applied wins. A change without a <code>pack</code> overlaps a pack-specific change to the same resource. A complete pack can override earlier changes. Press <strong>C</strong> to list affected mods. The game checks pack names and texture targets in the background. Warnings about missing targets may appear after the list opens. Use the detail pages to review changes and warnings.</p>
+<p>To see how priority works, install <code>example_conflict_a</code> and <code>example_conflict_b</code>. Both change the daytime sky. Enable both, apply the changes, reverse their order and apply again.</p>
+<table>
+<thead>
+<tr>
+<th>Manifest field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requires</code></td>
+<td>All listed mod IDs must be present and enabled.</td>
+</tr>
+<tr>
+<td><code>load_after</code></td>
+<td>The mod loads after each listed mod that is present and enabled.</td>
+</tr>
+<tr>
+<td><code>incompatible</code></td>
+<td>The listed combinations cannot load together.</td>
+</tr>
+</tbody>
+</table>
+<p>A disabled dependency, a dependency cycle or a duplicate ID produces an error. <strong>Create a new mod</strong> prepares an empty folder and a manifest. <strong>Editing mode</strong> watches active files during play and waits for writes to finish before reloading them.</p>
+<h2 id="resource-types">Resource types</h2>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Files and scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>texture</code></td>
+<td>RGBA PNG or compatible DDS. Vulkan generates mipmaps for replacement scene images when the GPU supports filtering. Images can be up to 8,192 pixels on each side. Each input file can be up to 64 MiB, with a shared budget of 384 MiB. <strong>Export textures</strong> saves the hero's textures as PNGs named by hash in <code>mods/_exportado</code> and skips existing files.</td>
+</tr>
+<tr>
+<td><code>ui</code></td>
+<td>A PNG targeted by the panel texture ID.</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>GLB 2.0 with an internal BIN chunk, indexed triangles, positions, normals and UV0. Apply transforms before export. Characters require <code>JOINTS_0</code> and <code>WEIGHTS_0</code>, up to four normalized floating-point weights per vertex, named bones and a compatible pose. The importer splits parts that exceed 20 bones. Specify the pack and mesh name, such as <code>mailboxa000</code> in <code>CITY_ARENA</code>.</td>
+</tr>
+<tr>
+<td><code>font</code></td>
+<td>A private TTF or OTF, or a PNG with a matching TXT file of the same base name. Each line contains five space-separated integers in this order — Windows-1252 character code, x, y, width and height. Omitted glyphs and the original font metrics remain unchanged.</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>One JSON file per language. For example, target <code>es</code> and supply an object whose keys are text IDs and whose values are translations.</td>
+</tr>
+<tr>
+<td><code>pack</code></td>
+<td>A complete PCPACK applied in memory. Use the pack name as the target.</td>
+</tr>
+<tr>
+<td><code>music</code></td>
+<td>A 16-bit PCM WAV. See <a href="#custom-music">Custom music</a>.</td>
+</tr>
+<tr>
+<td><code>sound</code></td>
+<td>A 16-bit PCM WAV targeted by the requested alias or effect name. See <a href="#sound-aliases-and-direct-requests">Sound aliases and direct requests</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="character-costumes">Character costumes</h2>
+<p>Enable the packages under <strong>Mods</strong> and press <strong>R</strong> to apply them. A short sound marks a selection change. A confirmation sound signals success and a lower-pitched sound indicates an error. Check the status message at the bottom of the menu. <strong>F5</strong> reloads images and fonts. Use <strong>F6</strong> for models.</p>
+<p>In free roam, open <strong>Pause → Unlockables → Costumes</strong>, choose a variant for the current hero and press <strong>Enter</strong> or <strong>A</strong>. The <strong>gold check mark</strong> identifies the equipped costume. You can enable several variants at once and wear one per hero. The game saves this choice with your mod preferences and preserves progress on the original costumes. To restore the regular model, choose a built-in costume or the Venom entry, as appropriate.</p>
+<p>Use <code>&quot;type&quot;: &quot;skin&quot;</code> to group textures and models or <code>&quot;type&quot;: &quot;model&quot;</code> for a GLB. The loader recognizes Spider-Man and Venom packs. To make your intent explicit, set <code>&quot;character&quot;: &quot;spiderman&quot;</code> or <code>&quot;character&quot;: &quot;venom&quot;</code> together with <code>&quot;mode&quot;: &quot;add&quot;</code>. A skin with no character specified defaults to Spider-Man if the loader cannot identify Venom. Use <code>&quot;mode&quot;: &quot;replace&quot;</code> for changes that should always apply while the mod is enabled. Object models replace their resources directly. The costume gallery can make its own portrait for an added Spider-Man suit.</p>
+<h3 id="automatic-costume-portraits">Automatic costume portraits</h3>
+<p>For Spider-Man skins and models in <strong>add</strong> mode, leave out <code>preview.png</code> to show a portrait of the model wearing the new textures in <strong>Unlockables → Costumes</strong>. The game renders the head and chest from the idle pose. Highlight a tile to inspect the rotating model before equipping it. The gold check stays on the worn suit.</p>
+<p>For custom artwork, place a valid <code>preview.png</code> beside <code>mod.json</code>. It takes priority in the tile and appears in the large Remaster preview before equipping. Keep important details near the center. The Remaster tile is 164 × 116 design units. The generated portrait is 328 × 232 and stays in memory. OpenUSM never writes it to the mod folder.</p>
+<p>After editing the texture, press <strong>F5</strong>. After changing a GLB, press <strong>F6</strong> and reopen Costumes. For a quick test, enable two added suits that change the same body texture. The two tiles should show different colors, and switching the highlighted tile should leave the equipped model unchanged.</p>
+<h2 id="custom-music">Custom music</h2>
+<p>Place a 16-bit PCM WAV in your mod folder. The file can be mono or stereo, with a sample rate from 8 to 96 kHz and a maximum size of 64 MiB. A music change uses the music channel, respects its volume setting and matches the track name or alias the game requests. Omit <code>pack</code>. This example replaces the main menu track when you put <code>menu.wav</code> beside <code>mod.json</code>.</p>
+<pre><code class="language-json">{
+  &quot;format&quot;: 1,
+  &quot;id&quot;: &quot;local.menu&quot;,
+  &quot;name&quot;: &quot;My menu theme&quot;,
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;author&quot;: &quot;Local&quot;,
+  &quot;type&quot;: &quot;music&quot;,
+  &quot;changes&quot;: [
+    { &quot;kind&quot;: &quot;music&quot;, &quot;target&quot;: &quot;FE_MUSIC_MAINMENU&quot;, &quot;file&quot;: &quot;menu.wav&quot; }
+  ]
+}
+</code></pre>
+<p>Other targets include <code>FE_MUSIC_CREDITS</code> and <code>CIT_01SH01_MUS_Cityloop_1</code> through <code>CIT_01SH01_MUS_Cityloop_4</code>. Apply the mod while the track is playing to change the sample without restarting the mission. The playback position adjusts to the replacement file's duration.</p>
+<h2 id="remaster-loading-screens">Remaster loading screens</h2>
+<p>The <code>loading</code> UI target replaces the entire image. For a specific mission, append the script ID to <code>loading_</code>, as in <code>loading_s02_workout</code>. A mission-specific cover takes priority over the general one. To change the lettering, target the <code>remaster</code> or <code>i_upupandaway</code> font. Test the two changes separately with <code>example_interface</code> and <code>example_font</code>.</p>
+<pre><code class="language-json">[
+  { &quot;kind&quot;: &quot;ui&quot;, &quot;target&quot;: &quot;loading&quot;, &quot;file&quot;: &quot;portada.png&quot; },
+  { &quot;kind&quot;: &quot;font&quot;, &quot;target&quot;: &quot;remaster&quot;, &quot;file&quot;: &quot;letras.ttf&quot; }
+]
+</code></pre>
+<h2 id="collectors-edition">Collector's Edition</h2>
+<p>Extras are available under <strong>Unlockables</strong> from the start, including on existing saves. In Remaster, open the <strong>Extras</strong> tab. In Original, use the two entries at the bottom of the menu. <strong>Enter</strong> or <strong>A</strong> starts and stops playback. <strong>Escape</strong> or <strong>B</strong> also exits a video. Collector's Edition flags are applied in memory and leave campaign rewards locked until you earn them.</p>
+<p>With your own PS2 disc image, you can watch the video for each extra and the X-Men trailer. The player looks for the ISO in the <code>ps2</code> folder alongside <code>pc</code> and uses a local installation of 64-bit VLC 3. If the ISO is elsewhere, set <code>OPENUSM_COLLECTOR_ISO</code> to its full path. The player reads the original video and audio directly from the disc image without extracting files. If video playback cannot start, the player tries the PC audio. The G4 entry plays the full interview from the disc or the first part of the PC audio. Parts 2, 3 and 4 of the PC audio have separate entries.</p>
+<h2 id="using-one-mesh-in-several-scenes">Using one mesh in several scenes</h2>
+<p>Street gameplay and a cutscene can load the same character from different packs. The rigged model example, <code>example_rigged_model</code>, declares two changes to <code>ultimate_spiderman000</code> that both use <code>model.glb</code>. One targets <code>ULTIMATE_SPIDERMAN</code> and the other targets <code>PK_V03_THROW_DOWN</code>.</p>
+<p>For a different scene, run <code>pack_model list</code> on its pack to find the actual mesh name. In this version, specify the pack for each model change. If you omit it, the loader tries to infer the pack by stripping trailing digits from the mesh name. That search can miss copies.</p>
+<p>A primitive without an assigned GLB material inherits the material of the mesh it replaces. To change the donor artwork, add a <code>texture</code> change. Omit <code>pack</code> from that change to reach copies with the same texture name. If the artwork also appears on other characters, restrict the texture change to the pack you need.</p>
+<h2 id="testing-without-changing-your-profile">Testing without changing your profile</h2>
+<p>In PowerShell, set <code>$testDir</code> to an existing temporary directory. Set <code>$viewer</code> to the viewer executable, <code>$packs</code> to the PC pack directory and <code>$examples</code> to the examples directory. Run the commands in a separate PowerShell session so the temporary environment stays isolated.</p>
+<p>The first viewer command tests the menu and checks the Spanish labels in the text example. Repeat it with <code>--remaster-ui --picture 3</code> to test the other edition. The second mounts the model and costume examples, draws a reference frame and runs 100 alternating reloads.</p>
+<pre><code class="language-powershell">$env:LOCALAPPDATA = Join-Path $testDir 'profile'
+$env:TEMP = $env:TMP = $testDir
+&amp; $viewer --game $packs --language spanish --hidden --frames 2 --mods-dir $examples --mods-test
+&amp; $viewer --pack (Join-Path $packs 'ULTIMATE_SPIDERMAN.PCPACK') --mesh-row 0 --mesh 0 --auto-texture --renderer vulkan --hidden --frames 2 --mods-dir $examples --mods-test
+</code></pre>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li>Check the filename and line number in the error message. The manifest parser rejects JSON comments, trailing commas and duplicate keys.</li>
+<li>Use paths relative to the mod folder. Avoid links, drive letters, reserved Windows names and <code>..</code>. Mods contain data only. The loader never runs the example generator or code supplied by a mod.</li>
+<li>If a damaged file interrupts a reload, the previous working version stays active. Fix the file and apply the changes again.</li>
+<li>A topology change can prevent facial expressions from working. An existing mesh instance may need a scene reload. Geometry-only replacements use the donor materials.</li>
+<li>Share only your own files. Keep private exports and original game packs out of the examples.</li>
+</ul>
+<h2 id="mod-manager">OpenUSM Mods</h2>
+<p>From the repository root, run <strong>Mods.cmd</strong> to open the manager. If it has not been built yet, run <a href="building.html#on-windows-build.bat">BUILD.bat</a> first. <strong>Play.cmd</strong> opens the game. Both use the library in <code>openusm/mods</code> and the profile in <code>%LOCALAPPDATA%\OpenUSM</code>.</p>
+<p>The examples are embedded in the manager and available in <code>openusm/mods_examples</code>. Collector's Edition extras work with every example disabled. To try a package, install it from <strong>Examples</strong>, enable it in <strong>Library</strong> and click <strong>Save</strong>. If you install and enable both conflict examples, the later row takes priority. Open <strong>Conflicts</strong> to check the result after reordering them.</p>
+<h2 id="sound-aliases-and-direct-requests">Sound aliases and direct requests</h2>
+<p>Start with <a href="index.html#q=FE_MM_ACCEPT">Sound lookup</a>. Search for <code>FE_MM_ACCEPT</code> or <code>aliased_sound_fe_mm_accept</code>. Both searches lead to the same wave in <code>CITY_ARENA.WBK</code>, at index 33. The <strong>requested name</strong> determines which replacement plays.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>ID</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ALIASED_SOUND_FE_MM_ACCEPT</code></td>
+<td><code>0x4EEDD2AD</code></td>
+<td>The Mods menu requests this wave directly for its confirmation sound. Use this target to test <code>example_sound</code>.</td>
+</tr>
+<tr>
+<td><code>FE_MM_ACCEPT</code></td>
+<td><code>0x49D2C453</code></td>
+<td>Use this target when the caller requests the alias. Its GLOBAL record selects the same wave with a gain multiplier of 0.5 and a pitch multiplier of 1.</td>
+</tr>
+</tbody>
+</table>
+<p>OpenUSM checks for a direct wave first. If it finds none, it resolves one alias through the GLOBAL table in <code>GAME.PCPACK</code>. The mod lookup uses the original request ID. A replacement for the wave therefore leaves requests made through <code>FE_MM_ACCEPT</code> unchanged, and replacing that alias leaves direct requests unchanged. Other aliases that share the wave keep their own behavior.</p>
+<p>The shipped <code>example_sound</code> example uses a short test click for the direct request.</p>
+<pre><code class="language-json">{&quot;kind&quot;:&quot;sound&quot;,&quot;target&quot;:&quot;ALIASED_SOUND_FE_MM_ACCEPT&quot;,&quot;file&quot;:&quot;sample.wav&quot;}
+</code></pre>
+<p>To replace only requests through the alias, use the following change. To cover both request names, include both objects in <code>changes</code>.</p>
+<pre><code class="language-json">{&quot;kind&quot;:&quot;sound&quot;,&quot;target&quot;:&quot;FE_MM_ACCEPT&quot;,&quot;file&quot;:&quot;sample.wav&quot;}
+</code></pre>
+<p>Original first requests <code>ALIASED_SOUND_FE_PS_ACCEPT</code> when confirming from pause. This name has no separate wave in the reference installation, so the menu falls back to <code>ALIASED_SOUND_FE_MM_ACCEPT</code>. The alias <code>FE_PS_ACCEPT</code> points to the same wave and only affects requests made under that alias. Test the direct main-menu cue by applying the example from <strong>Mods</strong> on the main menu.</p>
+<p>The engine keeps the bank and alias settings for gain, pitch, spatial position and distance. After a reload, the new sample plays the next time the game requests that sound. The optional <code>pack</code> field limits the change to a WBK bank. Use the on-disk filename without its extension, such as <code>CITY_ARENA</code>.</p>
+<p>Use a 16-bit PCM WAV with the same limits as <a href="#custom-music">Custom music</a>. The <code>example_music</code> example includes one second of silence to test <code>FE_MUSIC_MAINMENU</code>. Replace <code>sample.wav</code> with your own WAV. A manifest entry can replace an existing request, but it cannot make the game play a missing resource.</p>
+<h2 id="customizing-extras">Customizing extras</h2>
+<p>The <code>example_collection</code> mod replaces the Remaster <strong>Extras</strong> tab banner with a PNG using <code>kind</code> set to <code>ui</code> and <code>target</code> set to <code>collector</code>. The recommended size is 632 × 184 pixels. The example installs no videos, voice tracks or disc files. The <code>example_font</code> example supplies a font atlas and its metrics. The <code>example_interface</code> example demonstrates loading screen artwork.</p>
+<h2 id="reloading-models">Reloading models</h2>
+<p><strong>F6</strong> waits for a district load or cutscene to finish before making the new model active. If you request another reload, the latest request wins. Switching characters or exiting cancels the pending request.</p>
+<p>To equip a model or skin in <code>add</code> mode, pause the game and open <strong>Unlockables → Suits</strong>. The main menu lets you inspect variants. To return to the base model, use the same tab while paused whenever variants are available.</p>
+<h2 id="glb-model-materials">GLB model materials</h2>
+<p>Each primitive with a material index retains its color, texture and alpha when the importer splits it into bone palettes. The index identifies the material even when several materials share a name. Primitives without a material keep the materials of the object they replace.</p>
+<ul>
+<li><strong>Base color.</strong> The loader supports <code>pbrMetallicRoughness.baseColorTexture</code> with a PNG embedded in the BIN chunk and <code>TEXCOORD_0</code>. The RGBA components of <code>baseColorFactor</code> must be between 0 and 1. They work with or without a texture. RGB factors are applied in linear color space. Alpha is applied separately.</li>
+<li><strong>Transparency and wrapping.</strong> <code>OPAQUE</code> ignores alpha. <code>MASK</code> uses <code>alphaCutoff</code> between 0 and 1, with a default of 0.5. <code>BLEND</code> uses the translucent pass. The loader reads <code>doubleSided</code> and supports <code>REPEAT</code> and <code>CLAMP_TO_EDGE</code> for <code>wrapS</code> and <code>wrapT</code>. Masking happens before filtering.</li>
+<li><strong>Rendering limits.</strong> The engine retains the donor rig, comic-style lighting and character reflections. It does not implement PBR shading, metallic or roughness properties, normal maps, emission or per-texture filter selection. The importer rejects UV sets other than 0, <code>KHR_texture_transform</code> and <code>MIRRORED_REPEAT</code>. Character passes and the D3D9 viewer retain their face-culling and transparency-sorting limitations.</li>
+<li><strong>Reload behavior.</strong> The model and its maps become active together. <strong>F5</strong> keeps both when it reuses the pack. <strong>F6</strong> validates and replaces the model and its materials. The change becomes visible when the new scene loads. A failed reload leaves the previously active package in place.</li>
+</ul>
+<p><a href="index.html">Browse assets →</a></p></article></main></body></html>

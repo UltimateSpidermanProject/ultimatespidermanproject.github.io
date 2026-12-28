@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model guide · OpenUSM Modding</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="OpenUSM home"><span>OPEN</span>USM <small>MODDING</small></a>
+<nav aria-label="Modding"><a href="index.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
+<main class="wrap" id="content" tabindex="-1"><article class="paper">
+<a href="guide.html#guides">← All guides</a><h1 id="replacing-pc-models">Replacing PC models</h1>
+<details class="contents"><summary>On this page</summary><ul><li><a href="#exporting-spider-mans-rig">Exporting Spider-Man's rig</a></li><li><a href="#exporting-bones-from-other-models">Exporting bones from other models</a></li><li><a href="#fitting-another-characters-mesh">Fitting another character's mesh</a></li><li><a href="#compiling-cj-for-the-game">Compiling CJ for the game</a></li></ul></details>
+<p>Read <a href="shaders.html">Texture shaders and alpha</a> before changing a material. An OpenUSM GLB primitive can use the donor material or supply an embedded base color. A body map and a sphere map serve different purposes. Check the mesh in motion and in both editions.</p>
+<p><strong>Status as of 2026-11-14 — PARTIAL.</strong> <code>pack_model</code> exports geometry to OBJ
+and imports edited positions and normals back into the donor PCMESH while
+keeping the pack size fixed. OpenUSM decoded and animated the modified copy.
+The user confirmed that the head silhouette changed in the original game.</p>
+<p><code>ULTIMATE_SPIDERMAN.PCPACK</code> declares five TL2 entries containing eleven meshes.
+TL2 row <strong>0</strong> contains <code>ultimate_spiderman000</code>, <code>001</code> and <code>002</code>. The first
+mesh has <strong>4,761 vertices</strong>, <strong>7,108 triangles</strong> after expansion, <strong>10 sections</strong>,
+<strong>66 declared bones</strong> and <strong>2 LOD references</strong>. The other rows include effects
+and interface elements. Selecting the exact row prevents the importer from
+replacing those elements along with the body. [<code>PCPACK_DIRECTORY</code>, <code>DIFFERENTIAL</code>]</p>
+<pre><code class="language-powershell">&amp; $modelTool list $pack --row 0
+&amp; $modelTool export-obj $pack --row 0 --mesh 0 --flip-winding |
+    Set-Content -Encoding utf8 &quot;$work\ultimate_spiderman000.obj&quot;
+</code></pre>
+<p>The OBJ retains the file's coordinates and UVs. <code>--flip-winding</code> reverses
+the vertex order of each face for inspection in editors that use the opposite
+winding convention. Geometry is grouped by section. The OBJ serves as an
+editing reference. It omits the rig, skin weights, runtime materials, LODs
+and morph targets. The user confirmed that the exported OBJ of the main mesh
+looks correct. An animated replacement still relies on the donor PCMESH and
+skeleton for those data. See the mesh reader.</p>
+<p>USMM DECOMPILER locates the meshes in the TL2 vector and selects the PCSKEL
+by its TL11 identity. The classic, black, Arachno-Man and Wrestling suits
+each exported 66 bones. Peter Parker and hooded Peter each exported 67,
+including the second neck bone. Venom exported the 60 bones in his mesh
+palette. His PCSKEL declares 91 outputs, and the exporter retains the ones
+the PCMESH uses. All three GLBs passed glTF Validator.</p>
+<p>Beetle exports 55 bones, including his IK arms and weapon mounts. For the
+viewer pack, the test compared all 55 bind matrices and the normalized weights
+of all 8,894 vertices against the PCMESH. The GLB passed glTF Validator.</p>
+<p>For skins with no TL2 entry, the tool checks the prerequisites in
+<code>amalga_PC.PAK</code> and compares the texture hashes against the materials'
+diffuse map hashes. If the catalog and materials cannot identify a unique
+donor, the interface lets you choose the parent PCPACK. This selection was
+tested with the <code>UNLOCKABLES_CHARS_COSTUMES</code> texture pack and an explicit
+selection of the classic PCPACK. [<code>PCPACK_DIRECTORY</code>, <code>DIFFERENTIAL</code>]</p>
+<h2 id="exporting-spider-mans-rig">Exporting Spider-Man's rig</h2>
+<p><code>export-glb</code> combines the PCMESH (TL2) with the PCSKEL (TL11) of the same
+character. The GLB contains the mesh, material groups and UVs, the <strong>66 named
+bones</strong> with their hierarchy and bind matrices, and up to four weights per
+vertex mapped to skeleton indices. The leg hierarchy follows the anatomy
+for editing in Blender. The game computes leg IK in pelvis space. The
+exporter supports the classic Ultimate Spider-Man PC rig. It exports one mesh
+at a time and omits textures, LODs and animation clips.
+[<code>PCPACK_DIRECTORY</code>, <code>SOURCE_CODE</code>, <code>DIFFERENTIAL</code>]</p>
+<pre><code class="language-powershell">$pack = Join-Path $packDir 'ULTIMATE_SPIDERMAN.PCPACK'
+$rigPack = Join-Path $packDir 'GAME.PCPACK'
+&amp; $modelTool export-glb $pack --row 0 --mesh 0 --skeleton-pack $rigPack `
+    --skeleton-row 2 --flip-winding --out &quot;$env:TEMP/Spider-Man-rig.glb&quot;
+</code></pre>
+<p>Set <code>$packDir</code> to the PC pack directory and <code>$modelTool</code> to the <code>pack_model</code>
+executable. Choose a new output filename in the temporary directory.
+In Blender, use <strong>File → Import → glTF 2.0</strong> to import the GLB and select
+the armature in <strong>Pose Mode</strong>. Use the GLB as a template to fit another
+mesh to this skeleton.</p>
+<p>The original game's source corpus documents two approaches. Its loader
+looks for loose PCMESH files in <code>extra</code> and accepts OBJ, FBX and GLB files,
+adapting their scale and weights from a donor. The source also describes
+mapping an external rig using bind matrices and verified bone correspondences.
+This implementation provides source code evidence. Running the importer
+in the original game remains untested in this study. OpenUSM does not
+include that loader. See the importer documentation.</p>
+<p><code>import-obj</code> applies the edits to the donor pack. The importer requires
+the indices and face order produced by <code>export-obj</code>, identical UV values,
+unit-length normals and edited positions inside the model's bounding sphere.
+Keep each vertex associated with its original index during editing. If you
+exported with <code>--flip-winding</code>, use the same flag on import.</p>
+<pre><code class="language-powershell">&amp; $modelTool import-obj $pack --row 0 --mesh 0 --obj &quot;$work\editado.obj&quot; --out &quot;$work\ULTIMATE_SPIDERMAN.PCPACK&quot; --flip-winding
+</code></pre>
+<p>The test copy raised the top of the head by 0.16 units and blended the change
+smoothly into the neck on all three meshes. The edit affected <strong>814, 158 and
+66 vertices</strong> in <code>000</code>, <code>001</code> and <code>002</code> respectively. An independent comparison
+found <strong>11,944 changed bytes</strong>, all in positions or normals. The weights,
+bones, indices, materials, textures and bounds remained byte-identical.
+Exporting and reimporting the unedited OBJ produced an identical pack.
+As a negative control, the importer rejected an OBJ with one reordered face.
+[DIFFERENTIAL]</p>
+<p>The OpenUSM evaluator compared the original and edited models using <code>usmidl</code>,
+<code>usmrun</code> and three variants of <code>usmswingnorm</code>. All five clips moved all 4,761
+vertices of the main mesh, retained coverage of all 66 bones and propagated
+the geometry change only to the 814 edited vertices. In the original game,
+the user observed the enlarged head.
+[<code>DIFFERENTIAL</code> for OpenUSM. User observation for the original game.]</p>
+<h2 id="exporting-bones-from-other-models">Exporting bones from other models</h2>
+<p>Both of Electro's PCSKEL files, with and without the suit, store zero in the
+count field at <code>+0x60</code>. Their components enumerate all 59 PCMESH bone slots.
+The exporter checks every slot and reads the hierarchy from the PCSKEL.
+Pedestrians use the 21 output slots of their <code>0x500</code> variant and the chains
+from the OpenUSM evaluator. For other characters with IK arms, the exporter
+checks the clavicle and wrist matrices before treating the output slots as
+direct PCMESH indices. [<code>PCPACK_DIRECTORY</code>, <code>SOURCE_CODE</code>, <code>DIFFERENTIAL</code>]</p>
+<p><code>pack_model export-glb-bind PACK --row N --mesh N --out MODELO.glb</code> exports
+the bind and inverse bind matrices of each bone together with the vertex
+influences. Bone indices follow the PCMESH order. The nodes have numbered
+names, and the GLB sets <code>skins[0].extras.hierarchy</code> to <code>bind-only</code>.
+USMM DECOMPILER uses this path when it cannot find a compatible hierarchy.
+[<code>SOURCE_CODE</code>]</p>
+<p>The scan of 618 PC PCPACK files tested all 2,088 skinned meshes in the
+inventory, including LOD variants and copies in different packs. Every mesh
+had at least one recognized geometry section. The exporter produced 773
+meshes with a hierarchy and 1,315 with the PCMESH bind pose. The test first
+tried a PCSKEL with a matching identity, preferring one from the same pack.
+The glTF validator processed one output for each of the 388 observed
+combinations of identity, mesh name, bone count and section layout.
+It reported zero errors. [<code>PCPACK_DIRECTORY</code>, <code>DIFFERENTIAL</code>]</p>
+<h2 id="fitting-another-characters-mesh">Fitting another character's mesh</h2>
+<p>CJ was fitted to the exported rig's bind pose. The process preserved his
+topology, UVs and four textures. It remapped the leg, foot and hand weights
+to Spider-Man's bones, assigned head weights and blended the weights across
+the neck, torso and arms. The hands follow the wrist bones. Reproducing
+finger animations requires individual finger weights. [<code>DIFFERENTIAL</code>]</p>
+<p>Blender imported the 66 bones, all five parts of CJ and the four embedded
+textures. Each vertex has between one and four weights that sum to one.
+Posing the head, forearms and thigh confirmed movement across all five parts.
+The editing project was saved in the bind pose. [<code>DIFFERENTIAL</code>]</p>
+<h2 id="compiling-cj-for-the-game">Compiling CJ for the game</h2>
+<p><code>compile_classic_model.py</code> reads the fitted GLB, checks the bind matrices
+against the donor and writes <code>usperson</code> vertices, 16-bit indices and
+per-section bone palettes. It reuses the identities, global bounding
+spheres, LOD links and matrices of the classic PCMESH. All three CJ
+LODs use the same geometry of <strong>1,721 vertices and 2,332 triangles</strong>.
+A 512 × 256 DXT1 DDS combines the four textures. The UVs are adjusted
+to fit the atlas. [<code>PCPACK_DIRECTORY</code>, <code>SOURCE_CODE</code>, <code>DIFFERENTIAL</code>]</p>
+<pre><code class="language-powershell">python openusm/tools/compile_classic_model.py --pack $pack --glb $cjGlb --rig $rigGlb `
+    --model-tool $modelTool --texture-tool $textureTool --texconv $texconv
+</code></pre>
+<p>The compiler requires NumPy, Pillow and DirectXTex <code>texconv</code>. Set <code>$rigGlb</code>
+to the output of the rig export command above. The compiler fits CJ's five
+parts into the donor slots and accepts up to 20 bones per part. The command
+prints the path to a new copy of the pack in the temporary directory.
+To test it, install that file as <code>Data/packs/pc/ULTIMATE_SPIDERMAN.PCPACK</code>
+in a separate copy of the game and select the classic suit.</p>
+<p>A file comparison confirmed that the size remained <strong>1,314,816 bytes</strong>.
+Only the PCMESH entry and the body texture mipmaps changed.
+The <code>amalga_PC.PAK</code> catalog remained byte-identical. In OpenUSM, all three
+LODs animated all 1,721 vertices during idle, running and swinging. The
+OpenUSM city scene now loads the classic mesh and material from the gameplay
+pack and retains the viewer's ALS and clip bank. Loading the ALS from the
+gameplay pack as well failed with the identifier <code>ultimate_spiderman_vwr</code>.
+With the corrected selection, two separate runs rendered the city with CJ
+and with the original model. The copy of the original executable passed
+the startup test. In-game inspection of the model in the original game
+remains pending. [<code>DIFFERENTIAL</code>]</p>
+<p><a href="index.html">Browse assets →</a></p></article></main></body></html>

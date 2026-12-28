@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenUSM — Ultimate Spider-Man for PC</title>
+  <meta name="description" content="Watch the OpenUSM trailer, compare Original and Remaster gameplay from the same recording, and search the Ultimate Spider-Man modding wiki.">
+  <link rel="canonical" href="https://ultimatespidermanproject.github.io/">
+  <meta property="og:title" content="OpenUSM — Original vs. Remaster">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ultimatespidermanproject.github.io/">
+  <meta property="og:description" content="Watch the trailer and compare four scenes from Ultimate Spider-Man on PC.">
+  <meta property="og:image" content="https://ultimatespidermanproject.github.io/media/screenshots/workout.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#050e20">
+  <link rel="icon" href="media/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="project.css">
+  <script defer src="project.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="OpenUSM home"><img src="media/wordmark.svg" width="646" height="125" alt="OpenUSM"></a>
+      <nav aria-label="Project">
+        <a href="#trailer">Trailer</a>
+        <a href="#editions">Compare</a>
+        <a href="#progress">Progress</a>
+        <a class="wiki" href="modding/index.html">Modding wiki <span aria-hidden="true">↗</span></a>
+      </nav>
+      <a class="github" href="https://github.com/UltimateSpidermanProject/ultimatespidermanproject.github.io" aria-label="OpenUSM website on GitHub">
+        <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.63 22.42c.58.11.78-.25.78-.56v-2.14c-3.21.7-3.88-1.35-3.88-1.35-.52-1.35-1.29-1.7-1.29-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.71 1.26 3.37.97.1-.75.41-1.26.74-1.55-2.56-.28-5.26-1.27-5.26-5.68 0-1.25.45-2.29 1.19-3.09-.12-.28-.52-1.45.11-3.03 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.21-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.03a4.44 4.44 0 0 1 1.19 3.09c0 4.43-2.71 5.4-5.28 5.68.43.36.79 1.06.79 2.15v3.12c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <img class="cover" src="media/screenshots/rooftop.jpg" width="1124" height="976" alt="Spider-Man on a rooftop in the Remaster menu" fetchpriority="high">
+      <div class="wrap">
+        <div class="intro">
+          <div class="title-lockup">
+            <p>Ultimate Spider-Man <span> / </span> PC</p>
+            <h1 id="title">OpenUSM</h1>
+          </div>
+          <p class="lead">A fan-made engine for the 2005 PC game. Play with the original visuals or switch to the Remaster and keep your save.</p>
+          <div class="actions">
+            <a class="button" href="#trailer"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1 13 8 1 15Z"/></svg>Watch trailer</a>
+            <a class="link" href="https://discord.gg/X2FwyUnru">Join Discord <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="editions" class="wrap section" aria-labelledby="compare-title">
+      <div class="heading">
+        <h2 id="compare-title">Original <em>vs.</em> Remaster</h2>
+        <p>One recorded run, replayed in both editions.<br> Drag the divider to compare the same frame.</p>
+      </div>
+      <div class="showcase">
+        <figure class="stage">
+          <div class="compare">
+            <img id="remaster" src="media/screenshots/sunset-remaster.jpg" width="1600" height="900" alt="Spider-Man swings past a water tower at sunset in Remaster">
+            <img id="original" src="media/screenshots/sunset-original.jpg" width="1600" height="900" alt="Spider-Man swings past a water tower at sunset in Original">
+            <span class="label left">Original</span><span class="label right">Remaster</span>
+            <span class="rule" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="3" d="M16 13 9 20 16 27 M24 13 31 20 24 27"/></svg></span>
+            <input type="range" min="0" max="100" value="58" aria-label="Original share of the screenshot" aria-describedby="scene">
+          </div>
+          <figcaption id="scene" aria-live="polite"><span>Spider-Man swings past a water tower at sunset</span><span class="files"><a href="media/screenshots/sunset-original.jpg">Original ↗</a><a href="media/screenshots/sunset-remaster.jpg">Remaster ↗</a></span></figcaption>
+        </figure>
+        <div class="scenes" role="group" aria-label="Choose a scene">
+          <button type="button" data-scene="sunset" data-caption="Spider-Man swings past a water tower at sunset" aria-pressed="true">
+            <img src="media/screenshots/sunset-remaster.jpg" alt="" width="1600" height="900" loading="lazy">
+            <span><strong>Sunset swing</strong><small>Skyline & draw distance</small></span>
+          </button>
+          <button type="button" data-scene="waterfront" data-caption="Spider-Man leaps over the river beside the bridge" aria-pressed="false">
+            <img src="media/screenshots/waterfront-remaster.jpg" alt="" width="1600" height="900" loading="lazy">
+            <span><strong>Moonlit river</strong><small>Reflections & lights</small></span>
+          </button>
+          <button type="button" data-scene="venom" data-caption="Peter faces Venom in the rain on the football field" aria-pressed="false">
+            <img src="media/screenshots/venom-remaster.jpg" alt="" width="1600" height="900" loading="lazy">
+            <span><strong>Father’s Pride</strong><small>Rain & character lighting</small></span>
+          </button>
+          <button type="button" data-scene="shocker" data-caption="Spider-Man dodges Shocker near an overturned car" aria-pressed="false">
+            <img src="media/screenshots/shocker-remaster.jpg" alt="" width="1600" height="900" loading="lazy">
+            <span><strong>Workout</strong><small>Combat & interface</small></span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <div class="dark">
+      <div class="wrap section play">
+        <section id="trailer" aria-labelledby="trailer-title">
+          <div class="film-title"><h2 id="trailer-title">Gameplay trailer</h2><a class="link" href="https://youtu.be/a978XMII-P0">YouTube ↗</a></div>
+          <div class="film">
+            <iframe title="Ultimate Spider-Man (2005) – Original vs. Remaster | OpenUSM Trailer" width="960" height="540"
+              src="https://www.youtube-nocookie.com/embed/a978XMII-P0?rel=0&amp;playsinline=1"
+              loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+          </div>
+        </section>
+        <section id="progress" aria-labelledby="progress-title">
+          <h2 id="progress-title">Work in progress</h2>
+          <div class="score"><strong>73%</strong> Game fidelity checklist</div>
+          <progress value="70" max="96" aria-label="Game fidelity checklist">70 of 96</progress>
+          <p>We’ve completed 70 of 96 checks against the original PC game. Another 23 are partly complete and 3 remain open.</p>
+          <p>OpenUSM is still in private testing. Playing requires your own PC copy of <strong>Ultimate Spider-Man</strong>, 64-bit Windows 10 or 11 and a Vulkan graphics card.</p>
+          <a class="link" href="https://discord.gg/X2FwyUnru">Follow development on Discord <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+    </div>
+    <section class="wrap section modding" id="modding" aria-labelledby="wiki-title">
+      <div>
+        <h2 id="wiki-title">Modding wiki</h2>
+        <p>Search the game’s assets by name, pack or ID. Find the sound behind a menu button, check a texture’s shader or start with one of twelve example mods.</p>
+        <a class="button" href="modding/index.html">Browse assets <span aria-hidden="true">↗</span></a>
+        <div class="guides">
+          <a href="modding/guide.html">Your first mod</a>
+          <a href="modding/index.html#q=FE_MM_ACCEPT">Sound aliases</a>
+          <a href="modding/shaders.html">Texture shaders</a>
+          <a href="modding/examples.html">Example packs</a>
+        </div>
+      </div>
+      <a class="manager" href="modding/modtool.html"><img src="media/mod-manager.png" alt="Open the mod manager manual. Screenshot of the library and asset tools in OpenUSM Mods." width="1280" height="780" loading="lazy"></a>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <a class="brand" href="#top" aria-label="Back to top"><img src="media/wordmark.svg" width="646" height="125" alt="OpenUSM"></a>
+    <p>Work in progress. OpenUSM is an unofficial fan project. Game files are not included. All trademarks belong to their respective owners.</p>
+    <a class="link" href="https://discord.gg/X2FwyUnru">Join Discord ↗</a>
+  </div></footer>
+</body>
+</html>

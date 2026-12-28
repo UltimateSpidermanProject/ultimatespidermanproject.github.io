@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Texture guide · OpenUSM Modding</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="OpenUSM home"><span>OPEN</span>USM <small>MODDING</small></a>
+<nav aria-label="Modding"><a href="index.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
+<main class="wrap" id="content" tabindex="-1"><article class="paper">
+<a href="guide.html#guides">← All guides</a><h1 id="shared-texture-tools-for-the-original-game-and-openusm">Shared texture tools for the original game and OpenUSM</h1>
+<details class="contents"><summary>On this page</summary><ul><li><a href="#compatibility-requirements">Compatibility requirements</a></li><li><a href="#building">Building</a></li><li><a href="#using-the-tools-on-windows">Using the tools on Windows</a></li><li><a href="#testing-both-runtimes">Testing both runtimes</a></li><li><a href="#reproducing-the-validation">Reproducing the validation</a></li><li><a href="#corrections-made-during-implementation">Corrections made during implementation</a></li><li><a href="#testing-at-double-resolution">Testing at double resolution</a></li><li><a href="#models">Models</a></li></ul></details>
+<p>Before editing the DDS, find its pack and target in the <a href="index.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">asset browser</a>. Check the source format, shader, map role and alpha behavior in <strong>Shaders &amp; materials</strong>. See <a href="shaders.html">Texture shaders and alpha</a> for a suit, a street and a window example. For a regular OpenUSM mod, use a texture change and leave the installed pack intact.</p>
+<p><strong>Status as of 2026-11-13 — PARTIAL.</strong> Evidence comes from <code>SOURCE_CODE</code>,
+<code>PCPACK_DIRECTORY</code> and <code>DIFFERENTIAL</code>. This first release extracts DDS files
+and edits their image data in copies of PCPACK files. The 2026-11-14 test
+adds an experimental method for increasing DDS dimensions.</p>
+<p>Visual confirmation of the fixed-size replacement is <strong>PARTIAL — confirmed
+by the user</strong>. On 2026-11-13 the user reported that Spider-Man's body appeared
+pink in the modified copy. The agent did not independently inspect the result.
+Area transitions, reloading and stability remain untested.</p>
+<h2 id="compatibility-requirements">Compatibility requirements</h2>
+<p><code>pack_texture</code> links only to <code>openusm_core</code> and uses <code>parse_pcpack_directory</code>.
+In fixed-size mode, the output PCPACK retains its original length, directory,
+entry order, resource identities, offsets, DDS headers and every byte outside
+the selected image. Only the compressed mipmap data of a DXT1, DXT3 or DXT5
+DDS may change.</p>
+<p>OpenUSM reads the generated pack with its existing readers. It requires no
+separate mod format. The automated test reads the written file back, compares
+<strong>every byte</strong> and decodes <strong>every mip level</strong> with <code>decode_dds_image</code>.
+This verifies reader and decoder compatibility. Visual rendering and a full
+campaign playthrough remain outside the scope of this test.</p>
+<p>Select a resource by <strong>pack + TL type 1 + vector ordinal</strong>. The tool records
+the hash, but duplicate names make the hash alone insufficient for selection.
+The ordinal corresponds to the <code>vector_index</code> field in the manifest.</p>
+<h2 id="building">Building</h2>
+<p>Build the tools as part of the normal project. The build requires neither
+the reference source corpus nor the retail executable.</p>
+<pre><code class="language-text">cmake -S openusm -B &lt;build&gt; -DOPENUSM_BUILD_TOOLS=ON
+cmake --build &lt;build&gt; --target pack_texture pack_model openusm_tests
+</code></pre>
+<p>The tested Windows i686 binary uses MinGW with the <code>win32</code> thread model
+and its matching DLLs. If you move the dynamically linked executable to
+another folder, include <code>libgcc_s_dw2-1.dll</code>, <code>libstdc++-6.dll</code> and
+<code>libwinpthread-1.dll</code> from the same toolchain.</p>
+<h2 id="using-the-tools-on-windows">Using the tools on Windows</h2>
+<p>Supply input paths explicitly. All output paths must be <strong>new</strong>, under
+<code>%TEMP%</code> and outside the repository. The tools reject existing paths,
+attempts to overwrite the original, and paths that resolve outside the
+permitted location. Junction and symbolic link tests require permission
+to create the test link. In this run, Windows denied link creation and
+Linux allowed it.</p>
+<p>In the following PowerShell session, replace the <code>PATH</code> placeholders in
+<code>$tool</code>, <code>$pack</code> and <code>$dictionary</code> with your paths.</p>
+<pre><code class="language-powershell">$tool = 'PATH\pack_texture.exe'
+$pack = 'PATH\ULTIMATE_SPIDERMAN.PCPACK'
+$dictionary = 'PATH\string_hash_dictionary.txt'
+$work = Join-Path $env:TEMP ('usm-textures-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $work | Out-Null
+
+# List entries. Names are optional for extraction and replacement.
+&amp; $tool list $pack --dictionary $dictionary
+
+# Extract all recognized DDS files and manifest.json.
+&amp; $tool extract $pack --out &quot;$work\textures&quot; --dictionary $dictionary
+
+# Use the vector ordinal shown in the listing. The hash and global TL row cannot select the texture.
+$row = 0
+&amp; $tool preview $pack --row $row --out &quot;$work\original.bmp&quot;
+
+# Visible positive control. Fill every mipmap with opaque magenta.
+&amp; $tool diagnostic $pack --row $row --out &quot;$work\magenta.dds&quot;
+&amp; $tool replace $pack --row $row --dds &quot;$work\magenta.dds&quot; --out &quot;$work\ULTIMATE_SPIDERMAN.PCPACK&quot;
+&amp; $tool verify $pack --row $row --modified &quot;$work\ULTIMATE_SPIDERMAN.PCPACK&quot;
+&amp; $tool preview &quot;$work\ULTIMATE_SPIDERMAN.PCPACK&quot; --row $row --out &quot;$work\modified.bmp&quot;
+</code></pre>
+<p><code>extract --row N</code> exports one texture. The manifest records the pack and
+its size, resource hash, domains, ordinal, record location, payload offset
+and size, format, dimensions, mipmap count and any reason the editor rejected
+the entry. Missing names appear as <code>null</code>. The tool never invents names or
+uses dictionary names as output paths.</p>
+<p>The TL1 vector also contains non-DDS entries. The tool reports them through
+<code>dds_error</code> and skips them during image extraction. Explicitly selecting
+one with <code>--row</code> stops extraction and displays an explanation.</p>
+<p>For artwork edits, start with the extracted DDS and preserve its DXT format,
+dimensions and mipmap count. Use a DDS editor or
+<a href="https://github.com/microsoft/DirectXTex/wiki/texconv">Microsoft texconv</a>.
+When converting from PNG, explicitly select the compression format and
+mip count listed in the manifest. PNG and BMP alone cannot preserve all
+DDS requirements, particularly alpha. <code>replace</code> validates the metadata
+and retains the original header. It discards editor-generated flags,
+capability fields and reserved values.</p>
+<h2 id="testing-both-runtimes">Testing both runtimes</h2>
+<p>Create a <strong>complete, separate copy</strong> of the installation outside the
+repository. Replace the pack only in that copy, preserving its filename
+and relative location. Never install generated files over <code>pc/</code>, <code>ps2/</code>
+or the source corpus.</p>
+<ul>
+<li><strong>Original game.</strong> The user confirmed the pink body in the test copy.
+Area transitions, reloading and stability still need testing. The result
+applies only to the tested pack and executable version.</li>
+<li><strong>OpenUSM.</strong> Point <code>--game</code> to <code>Data\packs\pc</code> in the same copy. You can
+also import the pack into the viewer. Keep neighboring packs and
+<code>amalga_PC.PAK</code> in their original relative locations so dependencies
+resolve. Automated tests have verified reading and decoding. Visual
+inspection is still pending.</li>
+</ul>
+<p>All three protected directory trees remained untouched. OpenUSM continues to
+run independently of the retail executable.</p>
+<h2 id="reproducing-the-validation">Reproducing the validation</h2>
+<pre><code class="language-text">python openusm/tests/test_pack_texture_cli.py --tool &lt;pack_texture&gt;
+python openusm/tests/test_pack_texture_cli.py --tool &lt;pack_texture&gt; --corpus &lt;PC_PACK_ROOT&gt; --sample &lt;PCPACK&gt; --row &lt;N&gt;
+</code></pre>
+<p>The first command uses synthetic fixtures. It tests the software and cannot
+establish the actual file format. The second command scans the specified
+corpus and creates a new temporary directory containing the extracted files,
+an unchanged copy, a diagnostic DDS, the modified pack, BMP previews and
+a SHA-256 report. An empty population or a run with zero valid DDS entries
+produces <code>VACUOUS</code> and fails.</p>
+<p>In this <code>PCPACK_DIRECTORY</code> run, the tool read <strong>618/618</strong> packs and found
+<strong>11,470</strong> TL1 rows. It parsed <strong>10,888</strong> DDS files and identified <strong>10,530</strong>
+DXT candidates for this editor. Version 1 cannot replace the remaining
+<strong>358</strong> non-DXT images. These counts come from the current vector reader.
+Historical totals from the heuristic scanner used a different counting method.</p>
+<p>The <code>DIFFERENTIAL</code> test used <code>ULTIMATE_SPIDERMAN.PCPACK</code>, TL1 ordinal 0,
+<code>US_BODY_HIGH</code>, hash <code>0x02eb5fd4</code>, 512 × 256, DXT1, five mip levels.
+The unchanged copy matched the original byte for byte. The diagnostic edit
+changed <strong>82,800</strong> image bytes and <strong>0</strong> bytes outside the image. All five
+mip levels decoded, and every pixel in the control BMP was opaque magenta.
+The input pack's SHA-256 remained unchanged. The reproduced summary is in
+raw/pcpack-texture-tool-v1.json.</p>
+<p>All six new C++ tests passed on native Linux and Windows i686. They cover
+selection among duplicate hashes, all mip levels, exact aliasing, overlaps,
+rejection without mutation and detection of external changes. The initial
+full suite recorded <strong>474 passed / 1 failed / 2 skipped</strong> on Linux and
+<strong>476 passed / 1 failed / 0 skipped</strong> on Windows. Both runs contained 477
+cases, before the sixth new case was added.</p>
+<p>The failing test was
+<code>PcanimChannelsCorpus.venom_torso_and_legs_change_relative_vertex_positions</code>.
+It found 91 animated bones and expected 60. This work left the affected
+files untouched. A Linux control build linked the same existing objects
+with the new module and test excluded. It reproduced the identical failure,
+with <strong>471 passed / 1 failed / 0 skipped</strong> across 472 cases. The failure
+therefore predates the editor. A full build with Werror also reports
+a pre-existing <code>-Wshadow</code> warning at <code>pc_panel.cpp:117</code>. The normal build
+completes successfully.</p>
+<h2 id="corrections-made-during-implementation">Corrections made during implementation</h2>
+<p>The initial policy rejected every overlap between generic resources and TL
+entries. It left <strong>0</strong> candidates even when the DDS data was valid. An
+independent check with <code>analysis/p2_n8_vector_audit.py</code> across the 618 packs
+found <strong>10,888</strong> generic type 6 views whose hash, offset and size matched
+their TL1 rows exactly. A further <strong>582</strong> exact matches were generic type 8
+entries, identified as <code>IFL</code> in the <code>SOURCE_CODE</code> terminology. These entries
+contain no DDS images.</p>
+<p>The editor now permits only exact type 6 aliases and records their count.
+It keeps the numerical domains separate and rejects partial overlaps and
+matches based only on proximity. Negative controls change the hash, type
+and size independently. The editor must reject each one.</p>
+<p>The first Python self-check used <code>hashlib.file_digest</code>, which is unavailable
+in Python 3.10 on WSL. The test harness now computes SHA-256 in chunks.
+The control was rerun on Linux and Windows. The original error was confined
+to the harness and yielded no evidence about the corpus.</p>
+<h2 id="testing-at-double-resolution">Testing at double resolution</h2>
+<p>Two variants of <code>US_BODY_HIGH</code> were prepared, both <strong>1024 × 512, DXT1,
+five mipmaps</strong>. One uses opaque cyan to identify which DDS the game loaded.
+The other upscales the original texture with cubic filtering in
+<a href="https://github.com/microsoft/DirectXTex/wiki/texconv">DirectXTex</a>. It retains
+the original design so you can evaluate sampling and compression at the
+larger size.</p>
+<p><code>relocate</code> appends the new DDS at a 2,048-byte boundary, redirects the
+TL1 entry and its generic type 6 view, and retains the previous DDS.
+<code>resize-index</code> updates the read size in the copy of <code>amalga_PC.PAK</code>.
+For this hero pack, <code>--fit-hero-slot</code> also expands the reserved slot
+in the memory maps and adjusts total capacity. Install the new pack and
+the corrected index together.</p>
+<pre><code class="language-powershell">&amp; $tool relocate $pack --row $row --dds &quot;$work\edited-2x.dds&quot; --out &quot;$work\ULTIMATE_SPIDERMAN.PCPACK&quot;
+&amp; $tool verify-relocated $pack --row $row --modified &quot;$work\ULTIMATE_SPIDERMAN.PCPACK&quot;
+&amp; $tool resize-index $index --source-pack $pack --modified &quot;$work\ULTIMATE_SPIDERMAN.PCPACK&quot; --row $row --out &quot;$work\amalga_PC.PAK&quot; --fit-hero-slot
+</code></pre>
+<p>Set <code>$index</code> to the original <code>amalga_PC.PAK</code>. In the test installation,
+put the pack in <code>Data\packs\pc</code> and the index in <code>Data\packs</code>. Start
+<code>USM.exe</code> from that copy with its own folder as the working directory.
+Use the classic suit for the first check. If the body appears cyan,
+test an area transition and a reload. In OpenUSM, open the same pack
+in the viewer or point <code>--game</code> to the pack directory in the test copy.</p>
+<p><strong>VERIFIED (<code>PCPACK_DIRECTORY</code>, <code>DIFFERENTIAL</code>).</strong> OpenUSM read and decoded
+all five mipmaps in both variants. The pack grew from 1,314,816 to 1,665,024
+bytes. An independent comparison confirmed that all existing bytes remained
+intact except for four words storing sizes and offsets.</p>
+<p>The first cyan build exited before reaching the menu. <strong>VERIFIED</strong> in
+three <code>USM.exe</code> dumps (<code>DIFFERENTIAL</code>, <code>SOURCE_CODE</code>). The loader read a
+1,665,024-byte pack into a 1,466,368-byte hero slot. The excess 198,656
+bytes spilled into the adjacent language partition. In all three dumps,
+<code>FEText::SetText</code> read the invalid pointer <code>0x7FF</code> at offset <code>0x5FE0</code> in
+that partition. The same value occurs at offset <code>0x16BFE0</code> in the cyan
+pack, inside the appended DDS. Updating the read size alone in the index
+was insufficient.</p>
+<p>The corrected copy reserves 1,667,072 bytes for the hero in all five maps
+and 36,720,640 bytes of memory overall. An index comparison confirmed
+that only the read size, the five slot sizes and the total capacity changed.
+On 2026-11-14 the user confirmed that the body appeared cyan in the corrected
+copy. This confirms that the original game loaded the 1024 × 512 DDS.
+The area transition and reload tests remain open. A second test copy used
+the same corrected index and the upscaled DDS in the classic colors.
+The user confirmed that this variant also looked correct. [DIFFERENTIAL]</p>
+<p>The first DirectXTex test exposed two reader defects. The reader rejected
+2D DDS files that declared a depth of one without volume flags, and it read
+<code>dwCaps</code> and <code>dwCaps2</code> from reserved words. Both issues were fixed and
+the DDS header survey was repeated. See the DDS analysis.</p>
+<h2 id="models">Models</h2>
+<p><code>pack_model list</code> scans TL2 entries with the OpenUSM readers.
+<code>export-obj</code> exports positions, UVs, normals and faces for the selected mesh.
+For the procedure and the Spider-Man data, see the
+<a href="models.html">model replacement guide</a>.</p>
+<p><a href="index.html">Browse assets →</a></p></article></main></body></html>

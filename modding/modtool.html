@@ -1,0 +1,384 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenUSM Mods · OpenUSM Modding</title><link rel="stylesheet" href="site.css"></head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="OpenUSM home"><span>OPEN</span>USM <small>MODDING</small></a>
+<nav aria-label="Modding"><a href="index.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
+<main class="wrap" id="content" tabindex="-1"><article class="paper">
+<a href="guide.html#guides">← All guides</a><h1 id="openusm-mods">OpenUSM Mods</h1>
+<details class="contents"><summary>On this page</summary><ul><li><a href="#the-window">The window</a></li><li><a href="#getting-started">Getting started</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#choosing-an-example">Choosing an example</a></li><li><a href="#mod-profiles">Mod profiles</a></li><li><a href="#load-order-and-conflicts">Load order and conflicts</a></li><li><a href="#creating-and-editing-mods">Creating and editing mods</a></li><li><a href="#original-game-viewer">Original game viewer</a></li><li><a href="#data-and-recovery">Data and recovery</a></li><li><a href="#building-and-testing">Building and testing</a></li><li><a href="#interface-code">Interface code</a></li><li><a href="#credits">Credits</a></li></ul></details>
+<p>To choose an image for a texture mod, open the <a href="index.html">asset browser</a>, choose the source pack and check <strong>Shaders &amp; materials</strong>. See <a href="shaders.html">Texture shaders and alpha</a> for the channel layout, shared materials and differences between Original and Remaster.</p>
+<p>OpenUSM Mods brings the OpenUSM mod library, profiles, conflict resolution, mod creation and viewers for models, animations and textures into one window.</p>
+<p>Run <code>Mods.cmd</code> in the OpenUSM folder or open <code>modtool\bin\OpenUSMMods.exe</code>. You need 64-bit Windows with .NET Framework 4.7.2 or later. Keep <code>OpenUSMMods.exe</code>, <code>usm_anim.dll</code> (used by the animation viewer) and <code>LICENSE</code> together.</p>
+<p>On first launch, OpenUSM Mods uses your Windows display language when available and falls back to English. Choose <strong>English</strong>, <strong>Español</strong>, <strong>Deutsch</strong>, <strong>Français</strong> or <strong>Italiano</strong> in the language selector next to the <strong>Settings</strong> gear at the top right. Your choice takes effect immediately and is saved for the next launch. This guide uses the English labels.</p>
+<h2 id="the-window">The window</h2>
+<p>Hover over an icon in the top toolbar to see its name and what it does. From left to right, the tools are grouped by task.</p>
+<table>
+<thead>
+<tr>
+<th>Toolbar icons</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New mod</strong></td>
+<td>Create a mod from your own files.</td>
+</tr>
+<tr>
+<td><strong>Import a mod</strong></td>
+<td>Add a ZIP archive or a <code>mod.json</code> file.</td>
+</tr>
+<tr>
+<td><strong>Import folder</strong></td>
+<td>Add a folder containing <code>mod.json</code>.</td>
+</tr>
+<tr>
+<td><strong>Open mods folder</strong></td>
+<td>Open the installed mods in File Explorer.</td>
+</tr>
+<tr>
+<td><strong>Models</strong>, <strong>Animations</strong>, <strong>Textures</strong></td>
+<td>Inspect original game assets in the read-only viewer.</td>
+</tr>
+<tr>
+<td><strong>Back up everything</strong></td>
+<td>Save a copy of the mod list and a ZIP for each mod.</td>
+</tr>
+<tr>
+<td><strong>Restore mod</strong></td>
+<td>Open <strong>Settings › Backups</strong> to select a removed mod and return it to the library.</td>
+</tr>
+<tr>
+<td><strong>Open the backups</strong></td>
+<td>Open your backup folder in File Explorer.</td>
+</tr>
+<tr>
+<td><strong>Refresh library</strong></td>
+<td>Check the mods folder for changes. You can also press <strong>F5</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Settings</strong> gear opens the language, theme and folder options. Its other tabs cover backups, activity, keyboard shortcuts and credits.</p>
+<p>The row below the toolbar has four tabs.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What you'll find</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Library</strong></td>
+<td>Installed mods in load order, each with a thumbnail, status and on/off switch. Select one to see details on the right.</td>
+</tr>
+<tr>
+<td><strong>Examples</strong></td>
+<td>Sample mods you can install as disabled copies in your library.</td>
+</tr>
+<tr>
+<td><strong>Profiles</strong></td>
+<td>Saved combinations of mods, load order and game edition.</td>
+</tr>
+<tr>
+<td><strong>Conflicts</strong></td>
+<td>Errors, overlapping changes and controls for choosing which mod takes priority.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Save</strong> and <strong>Play</strong> are on the right of the tab row. The <strong>Original</strong> and <strong>Remaster</strong> selector appears only in builds that include Remaster.</p>
+<p>Notifications appear at the bottom and disappear automatically. Error messages stay until you dismiss them. When you can reverse an action, the notification includes an <strong>Undo</strong> button. <strong>Settings › Activity</strong> keeps a record of these actions.</p>
+<h2 id="getting-started">Getting started</h2>
+<ol>
+<li>In <strong>Examples</strong>, choose a mod and click <strong>Install</strong>. The app opens this tab when the library is empty.</li>
+<li>To add your own mod or one you downloaded, use <strong>Import a mod</strong> for a ZIP or <code>mod.json</code>, or <strong>Import folder</strong> for an unpacked mod. You can also drop several files or folders onto the window at once. Each mod needs a unique ID. Dropping a texture, model or sound opens <strong>New mod</strong> with that file.</li>
+<li>In <strong>Library</strong>, switch on the mods you want. Search checks the name, author, ID, tags, target, pack and file.</li>
+<li>Clear the search and set the filter to <strong>All</strong> to drag rows into load order. You can also select a mod and press <strong>Alt + ↑</strong> or <strong>Alt + ↓</strong>, or use the arrow buttons below the list. When two enabled mods change the same resource, the one lower in the list wins.</li>
+<li>Choose the edition if the selector is visible, then click <strong>Play</strong>. This saves the list and runs <code>Play.cmd</code> with that edition. Use <strong>Save</strong> to keep your changes without launching the game. If OpenUSM was already open, restart it to apply all changes.</li>
+<li>Select added suit variants in the game's <strong>Costumes</strong> tab. The mod manager keeps your selection.</li>
+</ol>
+<h2 id="shortcuts">Shortcuts</h2>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + S</strong></td>
+<td>Save the load order and enabled mods. In the editor, save <code>mod.json</code>.</td>
+</tr>
+<tr>
+<td><strong>F5</strong></td>
+<td>Reload the library</td>
+</tr>
+<tr>
+<td><strong>Ctrl + F</strong></td>
+<td>Search</td>
+</tr>
+<tr>
+<td><strong>Ctrl + P</strong></td>
+<td>Open profiles</td>
+</tr>
+<tr>
+<td><strong>Alt + ↑</strong> and <strong>Alt + ↓</strong></td>
+<td>Change the selected mod's priority</td>
+</tr>
+<tr>
+<td><strong>Space</strong>, <strong>Enter</strong> or double-click</td>
+<td>Enable or disable the selected mod</td>
+</tr>
+<tr>
+<td><strong>Space</strong> in Animations</td>
+<td>Play or pause</td>
+</tr>
+<tr>
+<td><strong>Ctrl + O</strong></td>
+<td>Import a ZIP or <code>mod.json</code></td>
+</tr>
+<tr>
+<td><strong>Ctrl + N</strong></td>
+<td>Create a new mod</td>
+</tr>
+<tr>
+<td><strong>Ctrl + 1</strong> through <strong>Ctrl + 9</strong></td>
+<td>Open Library, Examples, Profiles, Conflicts, New mod, Models, Animations, Textures or Settings, in that order</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Close a notification or prompt</td>
+</tr>
+</tbody>
+</table>
+<p>Use <strong>Tab</strong> and the arrow keys to navigate the entire app. When the 3D model has focus, the arrows rotate it, <strong>+</strong> and <strong>−</strong> zoom in and out, and <strong>Home</strong> centers it.</p>
+<p>If the game or another window changes the mod list, OpenUSM Mods reloads it when the window regains focus. If you also have unsaved changes, it warns you and leaves them untouched.</p>
+<h2 id="choosing-an-example">Choosing an example</h2>
+<p>In <strong>Examples</strong>, choose a mod and click <strong>Install</strong>. <strong>See JSON</strong> displays its manifest. To make changes, edit the copy in your library. When you disable the mod and save, the game goes back to the resource that takes priority in the remaining list.</p>
+<table>
+<thead>
+<tr>
+<th>Example and manifest</th>
+<th>Where to check it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="examples.html#example_skin">Midnight</a></td>
+<td>Select the suit variant with blue and gold stripes.</td>
+</tr>
+<tr>
+<td><a href="examples.html#example_rigged_model">Jointed Mannequin</a></td>
+<td>Try the character model under <strong>Costumes</strong>. Return to the base suit to undo the change.</td>
+</tr>
+<tr>
+<td><a href="examples.html#example_model">Box Mailbox</a></td>
+<td>Replaces the city's <code>mailboxa000</code> object.</td>
+</tr>
+<tr>
+<td><a href="examples.html#example_texture">Street Grid</a></td>
+<td>Look for a turquoise grid on the road.</td>
+</tr>
+<tr>
+<td><a href="examples.html#example_interface">Diamond and Skyline</a></td>
+<td>Check the health indicator and the nighttime loading background in Remaster.</td>
+</tr>
+<tr>
+<td><a href="examples.html#example_font">Scoreboard Letters</a></td>
+<td>Check the vowels and the letters in MODS.</td>
+</tr>
+<tr>
+<td><a href="examples.html#example_collection">Cinema Pass</a></td>
+<td>Changes the Extras header in Remaster. The extras are already enabled.</td>
+</tr>
+<tr>
+<td><a href="examples.html#example_sound">Confirm Click</a></td>
+<td>Listen for the sound when you confirm a menu option.</td>
+</tr>
+<tr>
+<td><a href="examples.html#example_music">Silent Menu</a></td>
+<td>Replace <code>sample.wav</code> with <a href="manual.html#custom-music">your own 16-bit PCM audio</a> to hear your music.</td>
+</tr>
+<tr>
+<td><a href="examples.html#example_text">Menu Wording</a></td>
+<td>Look for two changed options in the Spanish menu.</td>
+</tr>
+<tr>
+<td><a href="examples.html#example_conflict_a">Day Sky A</a> and <a href="examples.html#example_conflict_b">Day Sky B</a></td>
+<td>Enable both and check the conflict over the daytime sky. Reverse their order in Library. The later of the two rows takes priority for that resource.</td>
+</tr>
+</tbody>
+</table>
+<p>To add your own character variant, use <code>&quot;mode&quot;: &quot;add&quot;</code> together with the <code>character</code> field. The <a href="manual.html#character-costumes">character costume guide</a> explains how this differs from a direct replacement.</p>
+<h2 id="mod-profiles">Mod profiles</h2>
+<p>Open <strong>Profiles</strong> or press <strong>Ctrl + P</strong>. Enter a name and choose <strong>Save the current list</strong> to keep the load order, enabled mods and selected edition. You can save a selection before applying it to the game. Each file goes in <code>modtool/Perfiles</code>.</p>
+<p><strong>Load in the library</strong> displays the new order. Review any conflicts and use <strong>Save</strong> or <strong>Play</strong> to apply it. If an enabled mod is missing, install it before loading the profile. Mods installed since the profile was saved appear at the end of the list, switched off. If there's an incompatibility, the app restores the previous selection. Your saved game and in-game suit choices stay intact.</p>
+<p><strong>Export JSON</strong> saves a copy of the ID list in <code>modtool/Exportaciones</code>. Share the actual assets separately. <strong>Import JSON</strong> lets you read that file in another library or restore a combination archived in <code>modtool/Respaldos/Perfiles</code>. Use <strong>Import a mod</strong> or <strong>Import folder</strong> on the toolbar to add the mod files themselves. <strong>Archive</strong> moves a profile into the archive folder. You can undo this from the notification.</p>
+<h2 id="load-order-and-conflicts">Load order and conflicts</h2>
+<p><strong>Conflicts</strong> lists errors and overlapping changes. When two mods overlap, you'll see them side by side, the current winner and buttons to give the other mod priority or disable one. To try this, install and enable <strong>Day Sky A</strong> and <strong>Day Sky B</strong>. Both change <code>NAT_SKY_DAY</code>.</p>
+<ul>
+<li>The app resolves <code>requires</code> and <code>load_after</code> first. When two applicable changes target the same resource, the last one in the resulting order wins.</li>
+<li>The check compares the target type and hash, whether you specified a name or <code>0x</code> followed by eight hexadecimal digits. An empty pack field matches every pack. A whole-pack replacement is also checked against any individual changes that could affect that pack.</li>
+<li>Suit variants only compete when in use. Duplicate files inside one mod produce a warning.</li>
+<li>Errors include a missing or disabled requirement, explicit incompatibility, wrong edition, duplicate ID, dependency cycle or missing asset. Errors in an enabled mod block saving. Priority conflicts still allow you to save.</li>
+</ul>
+<h2 id="creating-and-editing-mods">Creating and editing mods</h2>
+<p>Click <strong>New mod</strong> on the toolbar, enter a name and author, then add or drop your files. Choose a type, the target to replace and, where applicable, a pack for each file. Missing information appears in red. Use <strong>Is it a suit?</strong> to specify a new Spider-Man or Venom variant. You can also create an empty mod and fill in paths under <strong>Edit JSON</strong>. The editor validates the manifest when you save, points to the line containing any error and backs up the previous version. Examples stay read-only until you install a copy.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>File</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>texture</code></td>
+<td>PNG, DDS</td>
+<td>Texture name or hash</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>GLB</td>
+<td>Mesh name and optional pack</td>
+</tr>
+<tr>
+<td><code>ui</code></td>
+<td>PNG</td>
+<td>Interface elements, including <code>loading</code></td>
+</tr>
+<tr>
+<td><code>font</code></td>
+<td>TTF, OTF, PNG</td>
+<td>A PNG atlas requires a TXT file with the same base name</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>JSON</td>
+<td>Target language</td>
+</tr>
+<tr>
+<td><code>music</code></td>
+<td>WAV</td>
+<td>Music target with no pack</td>
+</tr>
+<tr>
+<td><code>sound</code></td>
+<td>WAV</td>
+<td>Sound effect</td>
+</tr>
+<tr>
+<td><code>pack</code></td>
+<td>PCPACK</td>
+<td>Name of the entire pack</td>
+</tr>
+</tbody>
+</table>
+<p>For an added Spider-Man suit, the in-game Costumes gallery renders a portrait from the model and its textures if you omit the image. To supply your own artwork for the gallery and the mod manager’s details pane, place <code>preview.png</code> beside <code>mod.json</code>. The limits are 4 MiB, 4096 pixels per side and 4,194,304 pixels total. The editor checks keys, types, format version 1, IDs, paths, extensions, file sizes and whether the files exist. OpenUSM checks actual asset compatibility at load time.</p>
+<h2 id="original-game-viewer">Original game viewer</h2>
+<p><strong>Models</strong>, <strong>Animations</strong> and <strong>Textures</strong> share your selection. You can view a character, play its animations and inspect each texture.</p>
+<ul>
+<li>Filter the list to show all models, characters only or packs. Search by name or pack and sort by column.</li>
+<li><strong>Models</strong> shows the mesh, bones, in-game appearance and outline. Export the model as GLB, just the bones or all textures in the pack.</li>
+<li><strong>Animations</strong> lets you search, play, loop, choose one of four speeds and use the timeline to stop at a particular frame.</li>
+<li><strong>Textures</strong> shows textures from the model or the entire pack, with zoom, transparency and PNG export. The preview lists the shaders used by the selected model. Hover over the shader names for the source pack and texture ID. If the model has no matching material, the viewer shows the pack and ID instead. Click <strong>Shader wiki</strong> to open that texture in the offline browser. <strong>Shaders &amp; materials</strong> lists references across models and explains the alpha channel, UVs and estimated Remaster lighting.</li>
+<li><strong>Replace it in a mod…</strong> asks for your file and opens <strong>New mod</strong> with the target filled in.</li>
+</ul>
+<p>The viewer reads the original packs and leaves them unchanged. If it can't find the game, it asks you to choose a folder. You can change this under <strong>Settings › General</strong>. Exports go to <code>modtool\Exportaciones</code>.</p>
+<h2 id="data-and-recovery">Data and recovery</h2>
+<p>Paths are relative to the executable's location. <code>&lt;OpenUSM&gt;</code> is the folder containing <code>modtool</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Folder or file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Library</td>
+<td><code>&lt;OpenUSM&gt;\openusm\mods</code></td>
+</tr>
+<tr>
+<td>Mod list read by the game</td>
+<td><code>%LOCALAPPDATA%\OpenUSM\mods.json</code></td>
+</tr>
+<tr>
+<td>This app's language, theme and game folder</td>
+<td><code>%LOCALAPPDATA%\OpenUSM\modtool.json</code></td>
+</tr>
+<tr>
+<td>Original game, read-only</td>
+<td><code>&lt;OpenUSM&gt;\pc\Ultimate Spider-Man</code> or the folder selected in Settings</td>
+</tr>
+<tr>
+<td>Profiles</td>
+<td><code>&lt;OpenUSM&gt;\modtool\Perfiles</code></td>
+</tr>
+<tr>
+<td>Backups and removed mods</td>
+<td><code>&lt;OpenUSM&gt;\modtool\Respaldos</code></td>
+</tr>
+<tr>
+<td>ZIP archives and exported assets</td>
+<td><code>&lt;OpenUSM&gt;\modtool\Exportaciones</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Remove from the library</strong> moves a disabled mod's entire folder into <code>Respaldos\Retirados</code>. Click <strong>Restore mod</strong> on the toolbar to open <strong>Settings › Backups</strong>. Select a removed mod and click <strong>Put it back in the library</strong>. It returns disabled if its ID is available. The editor and profile saver back up the previous version before replacing it.</p>
+<p><strong>Export ZIP</strong> includes the manifest and declared files. Use <strong>Back up everything</strong> on the toolbar or <strong>Back up now</strong> under <strong>Settings › Backups</strong> to create a ZIP for each mod and copy the mod list if it exists. The preview and standard documents <code>LEEME.txt</code>, <code>README.md</code>, <code>README.txt</code> and <code>LICENSE.txt</code> are included when present. Keep your other working files separately. To restore a package, remove it first if its ID is still installed, then import its ZIP. To restore the profile, close the game and copy the backed-up <code>mods.json</code> to the profile path.</p>
+<p>The importer accepts a single manifest at the ZIP root or inside one folder. It limits input to 1024 files, 384 MiB total and 256 MiB per file, with lower limits for some types. It rejects absolute paths, reserved names, paths outside the folder, links, duplicates and undeclared ZIP entries other than TXT or Markdown documents. Only use packages from trusted sources.</p>
+<h2 id="building-and-testing">Building and testing</h2>
+<p><code>BUILD.bat</code> in the repository root builds the game and the tool. To build and test only the tool, run</p>
+<pre><code class="language-powershell">powershell -ExecutionPolicy Bypass -File modtool\build.ps1 -Test
+</code></pre>
+<p>The build uses the C# compiler from Visual Studio or its Build Tools and the .NET Framework libraries included with Windows. It downloads nothing. The executable goes into <code>modtool\bin</code>, alongside <code>usm_anim.dll</code> if you've already built the game. Animation playback requires this library. The examples from <code>openusm\mods_examples</code> are embedded in the executable. Rebuild the tool when they change.</p>
+<p><code>-Test</code> runs <code>OpenUSMMods.exe --self-test</code> without opening any windows. It uses a separate library and profile in <code>build\modtool</code> and writes the result to <code>build\modtool\test.log</code>. To capture every page, use <code>--captures --size 1280x780 --scale 1.5 --lang en --theme dark --out FOLDER</code>. <strong>Do not publish screenshots from the viewer</strong> because they contain game material.</p>
+<h2 id="interface-code">Interface code</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/Gui/Theme.cs</code></td>
+<td>Colors, typography and spacing</td>
+</tr>
+<tr>
+<td><code>src/Gui/Controls.cs</code></td>
+<td>Buttons, lists, fields and other controls</td>
+</tr>
+<tr>
+<td><code>src/Gui/Shell.cs</code></td>
+<td>Window navigation, notifications and keyboard shortcuts</td>
+</tr>
+<tr>
+<td><code>src/Gui/StudioBar.cs</code></td>
+<td>Top toolbar, tabs, language and edition selectors</td>
+</tr>
+<tr>
+<td><code>src/Gui/ToolSymbols.cs</code></td>
+<td>Vector artwork for the toolbar icons</td>
+</tr>
+<tr>
+<td><code>src/Gui/ToolLabels.cs</code></td>
+<td>Toolbar labels and hover help in five languages</td>
+</tr>
+<tr>
+<td><code>src/Gui/*Page.cs</code></td>
+<td>One page per file</td>
+</tr>
+<tr>
+<td><code>src/Gui/LangTable.cs</code></td>
+<td>Shared interface text in five languages, one row per string</td>
+</tr>
+</tbody>
+</table>
+<p>The toolbar draws its own icons. Other controls use Windows fonts. No external icon library is required.</p>
+<h2 id="credits">Credits</h2>
+<p>Adapted from <strong>USM Mod Tool</strong>, copyright © 2026 USM Mod Tool contributors, under the MIT license included in <code>LICENSE</code> and <code>bin\LICENSE</code>. OpenUSM Mods retains the viewer, pack reader, exporter, icon, Windows manifest and animation library. This version manages mods through the OpenUSM library.</p>
+<p><a href="index.html">Browse assets →</a></p></article></main></body></html>

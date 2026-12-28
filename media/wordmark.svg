@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 646 125" width="646" height="125" role="img">
+<title>OpenUSM</title>
+<g transform="translate(27 5) skewX(-10)" fill-rule="evenodd" stroke-linejoin="round" stroke="#081327" stroke-width="8" paint-order="stroke"><path transform="translate(0 0)" fill="#fff7dc" d="M14 0H68L82 13V99L68 112H14L0 99V13ZM28 23V89H54V23Z"/>
+<path transform="translate(89 0)" fill="#fff7dc" d="M0 0H65L78 13V57L65 71H28V112H0ZM28 22V49H50V22Z"/>
+<path transform="translate(174 0)" fill="#fff7dc" d="M0 0H65V23H28V43H59V66H28V89H65V112H0Z"/>
+<path transform="translate(246 0)" fill="#fff7dc" d="M0 0H27L55 56V0H82V112H55L27 57V112H0Z"/>
+<path transform="translate(335 0)" fill="#ff343b" d="M0 0H28V89H54V0H82V98L68 112H14L0 98Z"/>
+<path transform="translate(424 0)" fill="#ff343b" d="M14 0H64L77 13V35H50V22H27V41L63 47L77 60V99L64 112H14L0 99V76H27V90H50V70L14 64L0 51V13Z"/>
+<path transform="translate(508 0)" fill="#ff343b" d="M0 0H30L52 49L74 0H104V112H77V52L58 94H46L27 52V112H0Z"/>
+</g>
+</svg>
