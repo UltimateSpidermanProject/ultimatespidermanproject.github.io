@@ -96,7 +96,7 @@ function draw(){
     row.setAttribute('aria-current',String(selected===k));
     row.title=[r.name,r.source,r.type].join(' · ');
     first.append(el('b',r.name),el('small',(r.hash===r.name?'Unresolved name':r.hash||r.group)+(r.kind?'   /   '+r.kind:'   /   reference')));
-    row.append(first,el('span',r.source||'OpenUSM'),el('span',r.type));
+    row.append(first,el('span',r.source||'USMProject'),el('span',r.type));
     row.onclick=()=>{
       selected=k;saveSearch();for(const node of $rows.children)node.setAttribute('aria-current',String(node===row));
       show(r);
@@ -276,7 +276,7 @@ function show(r){
     if(r.name===r.hash)info.append(el('p','No verified name. This hexadecimal ID identifies the directory record.'));
   }
   if(r.meta)renderTexture(info,dl,r);
-  else if(r.name==='ALIASED_SOUND_FE_MM_ACCEPT')info.append(el('p','OpenUSM calls this name directly for menu confirmation. Try the supplied click from example_sound or put your own click.wav next to mod.json.'));
+  else if(r.name==='ALIASED_SOUND_FE_MM_ACCEPT')info.append(el('p','USMProject calls this name directly for menu confirmation. Try the supplied click from example_sound or put your own click.wav next to mod.json.'));
   else if(r.name==='FE_MM_ACCEPT')info.append(el('p','Looking for the Mods menu confirmation? Select the wave above. The menu calls ALIASED_SOUND_FE_MM_ACCEPT directly.'));
   else info.append(el('p',describe[r.kind]||'Directory reference only. Search this pack for a replaceable mesh or texture. An entry in this directory does not guarantee a mod hook.'));
   if(r.kind==='texture')info.append(el('p','Use an RGBA PNG or compatible DDS. Keep pack to restrict the replacement.'));

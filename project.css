@@ -19,7 +19,8 @@ header,footer,.hero,.dark{color:#fffaf6;background:var(--ink)}
 header{border-bottom:1px solid #ffffff24}
 .bar,nav,.link,.github,.actions,.button,.heading,footer .wrap,figcaption,.files,.film-title{display:flex;align-items:center}
 .bar{min-height:73px;gap:clamp(20px,3vw,50px)}
-.brand{display:block;width:150px}
+.brand{display:inline-block;color:#fff7dc;text-decoration:none;white-space:nowrap;font:italic 900 27px/1 var(--display);letter-spacing:-.045em}
+.brand span{color:#ff474f}
 nav{margin-left:auto;gap:clamp(20px,3vw,50px)}
 nav a,.github,.link,.button,.files a{font-weight:700;text-decoration:none}
 nav a,.github{font-size:16px}
@@ -33,10 +34,10 @@ nav .wiki span,.link span,.dark .link,.wiki:hover,header a:hover,footer a:hover,
 .intro{padding-block:clamp(76px,7.7vw,134px);width:52%}
 .title-lockup{border-left:5px solid var(--blue);padding-left:clamp(14px,1.45vw,24px);padding-bottom:1px}
 .title-lockup p,h1,h2,.button,.label,.scenes strong,ol li:before{font-family:var(--display);font-weight:700;font-stretch:condensed}
-.title-lockup p,.button,.label,h1,h2,ol li:before{text-transform:uppercase}
+.title-lockup p,.button,.label,h2,ol li:before{text-transform:uppercase}
 .title-lockup p{color:var(--blue);font-size:clamp(18px,1.8vw,30px);line-height:1.05;letter-spacing:.055em}
 .title-lockup p span{opacity:.65;margin:0 .12em}
-h1{font-size:clamp(74px,8.8vw,124px);line-height:.86;letter-spacing:-.035em;margin:.16em 0 0 -.035em}
+h1{font-size:clamp(47px,7.65vw,99px);line-height:1;letter-spacing:-.035em;margin:.16em 0 0 -.035em}
 .lead{max-width:465px;margin-top:29px;font-size:clamp(18px,1.4vw,22px);color:#e9eef7;line-height:1.5;width:86%}
 .actions{gap:32px;margin-top:34px;flex-wrap:wrap}
 .actions a{white-space:nowrap}
@@ -80,6 +81,7 @@ figcaption{margin:17px 0 0;font-size:14px;line-height:1.4;flex-wrap:wrap;gap:8px
 #trailer,#progress{scroll-margin-top:48px}
 .dark h2,.modding h2{font-size:clamp(36px,3.6vw,54px)}
 .film-title{margin-bottom:22px}
+.film-title h2{text-transform:none;font-size:clamp(33px,3.3vw,49px)}
 .film,.film iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#000}
 .film{outline:1px solid #fff3}
 .direct{display:block;position:relative;width:100%;height:100%}
@@ -95,11 +97,12 @@ progress::-webkit-progress-value{background:var(--blue)}
 progress::-moz-progress-bar{background:var(--blue)}
 .modding{grid-template-columns:.84fr 1.16fr}
 .guides{display:grid;grid-template-columns:1fr 1fr;font-size:16px;gap:12px 20px;margin-top:27px;font-weight:600}
-.manager img{border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}
-.manager:hover img{box-shadow:7px 7px 0 var(--red)}
+.manager{display:block;overflow:hidden;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}
+.manager img{width:100%;height:auto}
+.manager:hover{box-shadow:7px 7px 0 var(--red)}
 footer .wrap{padding-block:34px;justify-content:space-between;gap:34px}
 footer p{max-width:515px;color:#c2cadd;font-size:14px}
-footer .brand{width:133px}
+footer .brand{font-size:24px}
 footer a{flex-shrink:0}
 @media(min-width:1700px){
   .hero .cover{width:1020px;right:calc((100vw - 1700px)/2)}
@@ -123,7 +126,7 @@ footer a{flex-shrink:0}
 }
 @media(max-width:850px){
   .wrap{width:90%}
-  .brand{width:126px}
+  .brand{font-size:23px}
   .lead{width:90%;font-size:17px}
   .title-lockup p{font-size:17px}
   .actions{gap:20px}
@@ -148,7 +151,7 @@ footer a{flex-shrink:0}
   .hero:after{display:none}
   .intro{width:100%;padding:clamp(205px,58vw,338px) 0 34px}
   .title-lockup{text-shadow:0 2px 12px #050e20}
-  h1{font-size:clamp(57px,16vw,91px)}
+  h1{font-size:clamp(36px,14vw,85px)}
   .lead{width:100%;margin-top:19px}
   .actions{margin-top:23px;gap:24px}
   .button{font-size:16px}
@@ -169,10 +172,10 @@ footer a{flex-shrink:0}
   .scenes{grid-template-columns:repeat(2,1fr)}
   .scenes strong{font-size:17px}
   .heading h2{font-size:clamp(27px,8.2vw,34px)}
-  footer .brand{width:108px}
+  footer .brand{font-size:21px}
   footer .link{font-size:14px}
 }
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  .button,.manager img,a{transition:color .16s,box-shadow .16s,background-color .16s}
+  .button,a{transition:color .16s,box-shadow .16s,background-color .16s}
 }

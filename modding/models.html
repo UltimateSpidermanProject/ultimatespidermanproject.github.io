@@ -1,14 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model guide · OpenUSM Modding</title><link rel="stylesheet" href="site.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model guide · USMProject Modding</title><link rel="icon" type="image/svg+xml" href="../media/usmproject.svg"><link rel="stylesheet" href="site.css"></head><body>
 <a class="skip" href="#content">Skip to content</a>
-<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="OpenUSM home"><span>OPEN</span>USM <small>MODDING</small></a>
+<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="USMProject home"><span>USM</span>Project <small>MODDING</small></a>
 <nav aria-label="Modding"><a href="index.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
 <main class="wrap" id="content" tabindex="-1"><article class="paper">
 <a href="guide.html#guides">← All guides</a><h1 id="replacing-pc-models">Replacing PC models</h1>
 <details class="contents"><summary>On this page</summary><ul><li><a href="#exporting-spider-mans-rig">Exporting Spider-Man's rig</a></li><li><a href="#exporting-bones-from-other-models">Exporting bones from other models</a></li><li><a href="#fitting-another-characters-mesh">Fitting another character's mesh</a></li><li><a href="#compiling-cj-for-the-game">Compiling CJ for the game</a></li></ul></details>
-<p>Read <a href="shaders.html">Texture shaders and alpha</a> before changing a material. An OpenUSM GLB primitive can use the donor material or supply an embedded base color. A body map and a sphere map serve different purposes. Check the mesh in motion and in both editions.</p>
+<p>Read <a href="shaders.html">Texture shaders and alpha</a> before changing a material. A USMProject GLB primitive can use the donor material or supply an embedded base color. A body map and a sphere map serve different purposes. Check the mesh in motion and in both editions.</p>
 <p><strong>Status as of 2026-11-14 — PARTIAL.</strong> <code>pack_model</code> exports geometry to OBJ
 and imports edited positions and normals back into the donor PCMESH while
-keeping the pack size fixed. OpenUSM decoded and animated the modified copy.
+keeping the pack size fixed. USMProject decoded and animated the modified copy.
 The user confirmed that the head silhouette changed in the original game.</p>
 <p><code>ULTIMATE_SPIDERMAN.PCPACK</code> declares five TL2 entries containing eleven meshes.
 TL2 row <strong>0</strong> contains <code>ultimate_spiderman000</code>, <code>001</code> and <code>002</code>. The first
@@ -66,7 +66,7 @@ looks for loose PCMESH files in <code>extra</code> and accepts OBJ, FBX and GLB 
 adapting their scale and weights from a donor. The source also describes
 mapping an external rig using bind matrices and verified bone correspondences.
 This implementation provides source code evidence. Running the importer
-in the original game remains untested in this study. OpenUSM does not
+in the original game remains untested in this study. USMProject does not
 include that loader. See the importer documentation.</p>
 <p><code>import-obj</code> applies the edits to the donor pack. The importer requires
 the indices and face order produced by <code>export-obj</code>, identical UV values,
@@ -83,18 +83,18 @@ bones, indices, materials, textures and bounds remained byte-identical.
 Exporting and reimporting the unedited OBJ produced an identical pack.
 As a negative control, the importer rejected an OBJ with one reordered face.
 [DIFFERENTIAL]</p>
-<p>The OpenUSM evaluator compared the original and edited models using <code>usmidl</code>,
+<p>The USMProject evaluator compared the original and edited models using <code>usmidl</code>,
 <code>usmrun</code> and three variants of <code>usmswingnorm</code>. All five clips moved all 4,761
 vertices of the main mesh, retained coverage of all 66 bones and propagated
 the geometry change only to the 814 edited vertices. In the original game,
 the user observed the enlarged head.
-[<code>DIFFERENTIAL</code> for OpenUSM. User observation for the original game.]</p>
+[<code>DIFFERENTIAL</code> for USMProject. User observation for the original game.]</p>
 <h2 id="exporting-bones-from-other-models">Exporting bones from other models</h2>
 <p>Both of Electro's PCSKEL files, with and without the suit, store zero in the
 count field at <code>+0x60</code>. Their components enumerate all 59 PCMESH bone slots.
 The exporter checks every slot and reads the hierarchy from the PCSKEL.
 Pedestrians use the 21 output slots of their <code>0x500</code> variant and the chains
-from the OpenUSM evaluator. For other characters with IK arms, the exporter
+from the USMProject evaluator. For other characters with IK arms, the exporter
 checks the clavicle and wrist matrices before treating the output slots as
 direct PCMESH indices. [<code>PCPACK_DIRECTORY</code>, <code>SOURCE_CODE</code>, <code>DIFFERENTIAL</code>]</p>
 <p><code>pack_model export-glb-bind PACK --row N --mesh N --out MODELO.glb</code> exports
@@ -140,9 +140,9 @@ To test it, install that file as <code>Data/packs/pc/ULTIMATE_SPIDERMAN.PCPACK</
 in a separate copy of the game and select the classic suit.</p>
 <p>A file comparison confirmed that the size remained <strong>1,314,816 bytes</strong>.
 Only the PCMESH entry and the body texture mipmaps changed.
-The <code>amalga_PC.PAK</code> catalog remained byte-identical. In OpenUSM, all three
+The <code>amalga_PC.PAK</code> catalog remained byte-identical. In USMProject, all three
 LODs animated all 1,721 vertices during idle, running and swinging. The
-OpenUSM city scene now loads the classic mesh and material from the gameplay
+USMProject city scene now loads the classic mesh and material from the gameplay
 pack and retains the viewer's ALS and clip bank. Loading the ALS from the
 gameplay pack as well failed with the identifier <code>ultimate_spiderman_vwr</code>.
 With the corrected selection, two separate runs rendered the city with CJ

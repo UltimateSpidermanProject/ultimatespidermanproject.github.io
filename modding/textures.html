@@ -1,11 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Texture guide · OpenUSM Modding</title><link rel="stylesheet" href="site.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Texture guide · USMProject Modding</title><link rel="icon" type="image/svg+xml" href="../media/usmproject.svg"><link rel="stylesheet" href="site.css"></head><body>
 <a class="skip" href="#content">Skip to content</a>
-<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="OpenUSM home"><span>OPEN</span>USM <small>MODDING</small></a>
+<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="USMProject home"><span>USM</span>Project <small>MODDING</small></a>
 <nav aria-label="Modding"><a href="index.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
 <main class="wrap" id="content" tabindex="-1"><article class="paper">
-<a href="guide.html#guides">← All guides</a><h1 id="shared-texture-tools-for-the-original-game-and-openusm">Shared texture tools for the original game and OpenUSM</h1>
+<a href="guide.html#guides">← All guides</a><h1 id="shared-texture-tools-for-the-original-game-and-openusm">Shared texture tools for the original game and USMProject</h1>
 <details class="contents"><summary>On this page</summary><ul><li><a href="#compatibility-requirements">Compatibility requirements</a></li><li><a href="#building">Building</a></li><li><a href="#using-the-tools-on-windows">Using the tools on Windows</a></li><li><a href="#testing-both-runtimes">Testing both runtimes</a></li><li><a href="#reproducing-the-validation">Reproducing the validation</a></li><li><a href="#corrections-made-during-implementation">Corrections made during implementation</a></li><li><a href="#testing-at-double-resolution">Testing at double resolution</a></li><li><a href="#models">Models</a></li></ul></details>
-<p>Before editing the DDS, find its pack and target in the <a href="index.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">asset browser</a>. Check the source format, shader, map role and alpha behavior in <strong>Shaders &amp; materials</strong>. See <a href="shaders.html">Texture shaders and alpha</a> for a suit, a street and a window example. For a regular OpenUSM mod, use a texture change and leave the installed pack intact.</p>
+<p>Before editing the DDS, find its pack and target in the <a href="index.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">asset browser</a>. Check the source format, shader, map role and alpha behavior in <strong>Shaders &amp; materials</strong>. See <a href="shaders.html">Texture shaders and alpha</a> for a suit, a street and a window example. For a regular USMProject mod, use a texture change and leave the installed pack intact.</p>
 <p><strong>Status as of 2026-11-13 — PARTIAL.</strong> Evidence comes from <code>SOURCE_CODE</code>,
 <code>PCPACK_DIRECTORY</code> and <code>DIFFERENTIAL</code>. This first release extracts DDS files
 and edits their image data in copies of PCPACK files. The 2026-11-14 test
@@ -20,7 +20,7 @@ In fixed-size mode, the output PCPACK retains its original length, directory,
 entry order, resource identities, offsets, DDS headers and every byte outside
 the selected image. Only the compressed mipmap data of a DXT1, DXT3 or DXT5
 DDS may change.</p>
-<p>OpenUSM reads the generated pack with its existing readers. It requires no
+<p>USMProject reads the generated pack with its existing readers. It requires no
 separate mod format. The automated test reads the written file back, compares
 <strong>every byte</strong> and decodes <strong>every mip level</strong> with <code>decode_dds_image</code>.
 This verifies reader and decoder compatibility. Visual rendering and a full
@@ -94,13 +94,13 @@ or the source corpus.</p>
 <li><strong>Original game.</strong> The user confirmed the pink body in the test copy.
 Area transitions, reloading and stability still need testing. The result
 applies only to the tested pack and executable version.</li>
-<li><strong>OpenUSM.</strong> Point <code>--game</code> to <code>Data\packs\pc</code> in the same copy. You can
+<li><strong>USMProject.</strong> Point <code>--game</code> to <code>Data\packs\pc</code> in the same copy. You can
 also import the pack into the viewer. Keep neighboring packs and
 <code>amalga_PC.PAK</code> in their original relative locations so dependencies
 resolve. Automated tests have verified reading and decoding. Visual
 inspection is still pending.</li>
 </ul>
-<p>All three protected directory trees remained untouched. OpenUSM continues to
+<p>All three protected directory trees remained untouched. USMProject continues to
 run independently of the retail executable.</p>
 <h2 id="reproducing-the-validation">Reproducing the validation</h2>
 <pre><code class="language-text">python openusm/tests/test_pack_texture_cli.py --tool &lt;pack_texture&gt;
@@ -176,9 +176,9 @@ the corrected index together.</p>
 put the pack in <code>Data\packs\pc</code> and the index in <code>Data\packs</code>. Start
 <code>USM.exe</code> from that copy with its own folder as the working directory.
 Use the classic suit for the first check. If the body appears cyan,
-test an area transition and a reload. In OpenUSM, open the same pack
+test an area transition and a reload. In USMProject, open the same pack
 in the viewer or point <code>--game</code> to the pack directory in the test copy.</p>
-<p><strong>VERIFIED (<code>PCPACK_DIRECTORY</code>, <code>DIFFERENTIAL</code>).</strong> OpenUSM read and decoded
+<p><strong>VERIFIED (<code>PCPACK_DIRECTORY</code>, <code>DIFFERENTIAL</code>).</strong> USMProject read and decoded
 all five mipmaps in both variants. The pack grew from 1,314,816 to 1,665,024
 bytes. An independent comparison confirmed that all existing bytes remained
 intact except for four words storing sizes and offsets.</p>
@@ -203,7 +203,7 @@ The user confirmed that this variant also looked correct. [DIFFERENTIAL]</p>
 <code>dwCaps</code> and <code>dwCaps2</code> from reserved words. Both issues were fixed and
 the DDS header survey was repeated. See the DDS analysis.</p>
 <h2 id="models">Models</h2>
-<p><code>pack_model list</code> scans TL2 entries with the OpenUSM readers.
+<p><code>pack_model list</code> scans TL2 entries with the USMProject readers.
 <code>export-obj</code> exports positions, UVs, normals and faces for the selected mesh.
 For the procedure and the Spider-Man data, see the
 <a href="models.html">model replacement guide</a>.</p>

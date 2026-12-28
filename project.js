@@ -43,14 +43,15 @@ for (const button of buttons) {
   button.addEventListener("click", () => showScene(button));
 }
 
-// A local file has no HTTP referrer for the YouTube player.
-if (location.protocol === "file:") {
-  const preview = document.createElement("a");
-  preview.className = "direct";
-  preview.href = document.querySelector(".film-title a").href;
-  const still = new Image();
-  still.src = "media/screenshots/workout.jpg";
-  still.alt = "Watch the OpenUSM trailer on YouTube";
-  preview.append(still);
-  document.querySelector(".film iframe").replaceWith(preview);
+// Keep the direct link for local previews, modified clicks and browsers without JS.
+const trailer = document.querySelector(".film .direct");
+const player = document.querySelector(".film template");
+if (location.protocol !== "file:" && trailer && player?.content) {
+  trailer.addEventListener("click", event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const frame = player.content.querySelector("iframe").cloneNode(true);
+    event.preventDefault();
+    trailer.replaceWith(frame);
+    frame.focus();
+  });
 }

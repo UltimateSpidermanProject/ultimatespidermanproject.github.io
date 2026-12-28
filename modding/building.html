@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Building · OpenUSM Modding</title><link rel="stylesheet" href="site.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Building · USMProject Modding</title><link rel="icon" type="image/svg+xml" href="../media/usmproject.svg"><link rel="stylesheet" href="site.css"></head><body>
 <a class="skip" href="#content">Skip to content</a>
-<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="OpenUSM home"><span>OPEN</span>USM <small>MODDING</small></a>
+<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="USMProject home"><span>USM</span>Project <small>MODDING</small></a>
 <nav aria-label="Modding"><a href="index.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
 <main class="wrap" id="content" tabindex="-1"><article class="paper">
 <a href="guide.html#guides">← All guides</a><h1 id="building-and-testing">Building and testing</h1>
-<p><a href="https://github.com/UltimateSpidermanProject/OpenUSM/archive/refs/heads/main.zip">Download the source ZIP</a> and extract it to a writable folder, or clone the <a href="https://github.com/UltimateSpidermanProject/OpenUSM">OpenUSM repository</a>. The main branch includes both Original and Remaster.</p>
+<p><a href="https://github.com/UltimateSpidermanProject/USMProject/archive/refs/heads/main.zip">Download the source ZIP</a> and extract it to a writable folder, or clone the <a href="https://github.com/UltimateSpidermanProject/USMProject">USMProject repository</a>. The main branch includes both Original and Remaster.</p>
 <details class="contents"><summary>On this page</summary><ul><li><a href="#on-windows-build.bat">On Windows: BUILD.bat</a></li><li><a href="#changing-a-shader">Changing a shader</a></li><li><a href="#from-linux-or-wsl">From Linux or WSL</a></li><li><a href="#where-the-game-is">Where the game is</a></li><li><a href="#tests">Tests</a></li><li><a href="#game-files-stay-on-your-pc">Game files stay on your PC</a></li><li><a href="#options-of-the-cmake-project">Options of the CMake project</a></li></ul></details>
 <p>Building never needs game data. Playing does, and so do some of the tests, which are skipped without it.</p>
 <h2 id="on-windows-build.bat">On Windows: BUILD.bat</h2>
@@ -98,7 +98,7 @@ refuses to run a script, start it with <code>powershell -ExecutionPolicy Bypass 
 <li><code>pc\</code></li>
 <li>any folder directly inside <code>pc\</code></li>
 </ol>
-<p>Git ignores <code>game_folder.txt</code> and <code>pc\</code>. OpenUSM opens those files for reading only. The mod manager can use another folder, chosen in its settings.</p>
+<p>Git ignores <code>game_folder.txt</code> and <code>pc\</code>. USMProject opens those files for reading only. The mod manager can use another folder, chosen in its settings.</p>
 <h2 id="tests">Tests</h2>
 <p><code>scripts\test.ps1</code> runs on Windows, after <code>BUILD.bat all</code> or <code>scripts\build.ps1 windows</code>: the unit tests plus hidden runs of the game itself (city, Venom,
 first mission, a cut scene, menus). It uses its own profile in <code>build\windows\test</code>, so it does not touch your saves. Without game data the
