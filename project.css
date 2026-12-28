@@ -86,7 +86,7 @@ figcaption{margin:17px 0 0;font-size:14px;line-height:1.4;flex-wrap:wrap;gap:8px
 .film{outline:1px solid #fff3}
 .direct{display:block;position:relative;width:100%;height:100%}
 .direct img{width:100%;height:100%;object-fit:contain}
-.direct:after{position:absolute;content:"▶";padding:10px 25px;line-height:1.35;font-size:22px;color:white;border-radius:12px;background:var(--red);top:50%;left:50%;transform:translate(-50%,-50%)}
+.direct:after{position:absolute;content:"▶";display:grid;place-items:center;right:4%;bottom:7%;width:13%;max-width:76px;min-width:44px;aspect-ratio:1.42;font-size:clamp(16px,2vw,22px);line-height:1;color:white;border-radius:9px;background:var(--red);box-shadow:0 2px 10px #0006}
 .dark p,.modding p{margin:18px 0 24px;max-width:460px}
 .dark p{color:#e0e6f0}
 .score{display:flex;align-items:baseline;gap:12px;margin-block:18px 6px;font-weight:600}
