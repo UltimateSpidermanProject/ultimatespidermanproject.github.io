@@ -4,13 +4,17 @@ Watch the [USMProject trailer](https://youtu.be/joiFiHivtjc), compare the same g
 
 This repository hosts the static website for USMProject, an unofficial fan project for the PC edition of *Ultimate Spider-Man* (2005). The [engine and tools](https://github.com/UltimateSpidermanProject/USMProject) are available as source code. Playing requires your own PC copy of the game.
 
-[Download the source ZIP](https://github.com/UltimateSpidermanProject/USMProject/archive/refs/heads/main.zip) · [Build instructions](https://ultimatespidermanproject.github.io/modding/building.html) · [Engine license](https://github.com/UltimateSpidermanProject/USMProject/blob/main/LICENSE)
+[Download for Windows](https://github.com/UltimateSpidermanProject/USMProject/releases/latest/download/USMProject-Windows.zip) · [Original only](https://github.com/UltimateSpidermanProject/USMProject/releases/latest/download/USMProject-Original.zip) · [Latest release](https://github.com/UltimateSpidermanProject/USMProject/releases/latest)
+
+[Source code](https://github.com/UltimateSpidermanProject/USMProject/tree/main) · [Build instructions](https://ultimatespidermanproject.github.io/modding/building.html) · [Engine license](https://github.com/UltimateSpidermanProject/USMProject/blob/main/LICENSE)
 
 [Join Discord](https://discord.gg/N8xvCjch9Y) for development updates.
 
 ## Website
 
 GitHub Pages serves this branch directly. Open `index.html` for a local preview, or run `python -m http.server 8000 --bind 127.0.0.1` in the repository and visit [localhost](http://127.0.0.1:8000/) to use the embedded player.
+
+The homepage follows the latest stable GitHub release. It prefers the `-Portable.zip` package for each edition when available. The standard Windows and Original links work without JavaScript. A new release with the same package names needs no site edit.
 
 The asset browser indexes identifiers and format metadata. It does not supply the corresponding sounds, textures or models. The screenshots show gameplay from a PC installation. All third-party names, trademarks and game artwork belong to their respective owners. This project is independent of the original developers and publisher.
 

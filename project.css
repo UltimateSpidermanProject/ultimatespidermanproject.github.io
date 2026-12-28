@@ -41,6 +41,9 @@ h1{font-size:clamp(47px,7.65vw,99px);line-height:1;letter-spacing:-.035em;margin
 .lead{max-width:465px;margin-top:29px;font-size:clamp(18px,1.4vw,22px);color:#e9eef7;line-height:1.5;width:86%}
 .actions{gap:32px;margin-top:34px;flex-wrap:wrap}
 .actions a{white-space:nowrap}
+.release-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px;font-size:15px;color:#c2cadd}
+.release-links a:hover,.release-links a:first-child{color:var(--blue)}
+.release-links a:first-child:hover{color:white}
 .button,.link{width:fit-content;gap:12px}
 .button{font-size:19px;letter-spacing:.045em;line-height:1;padding:19px 28px 17px;background:var(--red);color:#fff;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
 .button:hover,.button:focus-visible{background:#e31336;color:white}
@@ -169,6 +172,7 @@ footer a{flex-shrink:0}
 @media(max-width:410px){
   .button{padding-inline:14px;gap:8px}
   .actions{gap:17px}
+  .release-links{gap:6px 14px;font-size:14px}
   .scenes{grid-template-columns:repeat(2,1fr)}
   .scenes strong{font-size:17px}
   .heading h2{font-size:clamp(27px,8.2vw,34px)}

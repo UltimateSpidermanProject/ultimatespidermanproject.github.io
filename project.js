@@ -1,3 +1,30 @@
+// The static links also follow GitHub's latest release without JavaScript.
+// Prefer the new-install packages when a release also ships updater ZIPs.
+async function updateDownloads() {
+  const latest = document.getElementById("latest-release");
+  if (!latest) return;
+  try {
+    const response = await fetch("https://api.github.com/repos/UltimateSpidermanProject/USMProject/releases/latest", {
+      credentials: "omit", cache: "no-cache"
+    });
+    if (!response.ok) return;
+    const release = await response.json();
+    if (release.draft || release.prerelease || !Array.isArray(release.assets)) return;
+    const files = new Set(release.assets
+      .filter(asset => asset.state === "uploaded" && asset.size > 0)
+      .map(asset => asset.name));
+    for (const link of document.querySelectorAll("[data-package]")) {
+      const base = "USMProject-" + link.dataset.package;
+      const file = [base + "-Portable.zip", base + ".zip"].find(name => files.has(name));
+      link.href = file ? latest.href + "/download/" + file : latest.href;
+    }
+    if (release.tag_name) latest.textContent = "Release " + release.tag_name;
+  } catch {
+    // GitHub may be unreachable or rate-limited. Keep the HTML links usable.
+  }
+}
+updateDownloads();
+
 const stage = document.querySelector(".compare");
 const slider = stage.querySelector("input");
 function moveDivider() {
