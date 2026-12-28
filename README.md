@@ -11,3 +11,9 @@ This repository hosts the static website for OpenUSM, an unofficial fan project 
 GitHub Pages serves this branch directly. Open `index.html` for a local preview, or run `python -m http.server 8000 --bind 127.0.0.1` in the repository and visit [localhost](http://127.0.0.1:8000/) to use the embedded player.
 
 The asset browser indexes identifiers and format metadata. It does not supply the corresponding sounds, textures or models. The screenshots show gameplay from a PC installation. All third-party names, trademarks and game artwork belong to their respective owners. This project is independent of the original developers and publisher.
+
+## Reuse
+
+The [OpenUSM Noncommercial License](LICENSE) applies to the original site code and documentation made available under it. You can adapt and share those contributions for free for noncommercial purposes. Keep the license, credit the contributors and identify your changes.
+
+The [mod manager guide](https://ultimatespidermanproject.github.io/modding/modtool.html) credits the USM Mod Tool contributors. Their work retains its [MIT terms](Mod-manager-MIT.txt). The site license does not grant rights to the original game, artwork, screenshots, footage, asset metadata or other third-party material. The engine is distributed separately from this website.
