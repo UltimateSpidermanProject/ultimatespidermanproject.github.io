@@ -1,6 +1,6 @@
 # [USMProject](https://ultimatespidermanproject.github.io/)
 
-Watch the [USMProject trailer](https://youtu.be/a978XMII-P0), compare the same gameplay in [Original and Remaster](https://ultimatespidermanproject.github.io/#editions), or search the [modding wiki](https://ultimatespidermanproject.github.io/modding/).
+Watch the [USMProject trailer](https://youtu.be/joiFiHivtjc), compare the same gameplay in [Original and Remaster](https://ultimatespidermanproject.github.io/#editions), or search the [modding wiki](https://ultimatespidermanproject.github.io/modding/).
 
 This repository hosts the static website for USMProject, an unofficial fan project for the PC edition of *Ultimate Spider-Man* (2005). The [engine and tools](https://github.com/UltimateSpidermanProject/USMProject) are available as source code. Playing requires your own PC copy of the game.
 
