@@ -14,8 +14,8 @@
 <body>
 <a class="skip" href="#content">Saltar al contenido</a>
 <header><div class="wrap top">
-  <a href="../index.html" class="brand"><span>USM</span>Project <small>MODDING</small></a>
-  <nav aria-label="Modding"><a href="index.html">Catálogo</a><a aria-current="page" href="texmod.html">TexMod</a><a href="shaders-modelos.html">Shaders</a><a href="idiomas.html">Idiomas</a><a class="home" href="guide.html#guides">Todas las guías</a></nav>
+  <a href="index.html" class="brand" aria-label="Modding wiki"><span>USM</span>Project <small>MODDING</small></a>
+  <nav aria-label="Modding"><a href="assets.html">Catálogo</a><a aria-current="page" href="texmod.html">TexMod</a><a href="shaders-modelos.html">Shaders</a><a href="idiomas.html">Idiomas</a><a class="home" href="guide.html#guides">Todas las guías</a></nav>
 </div></header>
 <main class="wrap" id="content" tabindex="-1"><article class="paper tutorial">
   <h1>Pasar un mod de TexMod a USMProject</h1>
@@ -40,9 +40,9 @@
   <figure><a href="tutoriales/gestor-importar.webp"><img src="tutoriales/gestor-importar.webp" width="1160" height="710" loading="lazy" alt="Biblioteca del gestor y barra de herramientas con el botón de importación"></a><figcaption>Desde la biblioteca podés importar con <kbd>Ctrl</kbd> + <kbd>O</kbd> o arrastrar archivos a la ventana.</figcaption></figure>
 
   <h2 id="destino">3. Resolvé los destinos pendientes</h2>
-  <p>El ID de TexMod identifica el contenido de una textura original. En <strong>Qué reemplaza (nombre o hash 0x)</strong> va el nombre del recurso del juego o su hash de nombre. Si hay varias coincidencias o falta el destino, mirá las sugerencias del borrador. Buscá el modelo y su textura en <strong>Texturas</strong> del gestor o en el <a href="index.html">catálogo</a>. Copiá el nombre del recurso y su pack de origen a <strong>Solo en este pack</strong>.</p>
+  <p>El ID de TexMod identifica el contenido de una textura original. En <strong>Qué reemplaza (nombre o hash 0x)</strong> va el nombre del recurso del juego o su hash de nombre. Si hay varias coincidencias o falta el destino, mirá las sugerencias del borrador. Buscá el modelo y su textura en <strong>Texturas</strong> del gestor o en el <a href="assets.html">catálogo</a>. Copiá el nombre del recurso y su pack de origen a <strong>Solo en este pack</strong>.</p>
   <figure><a href="tutoriales/gestor-texmod-pendiente.webp"><img src="tutoriales/gestor-texmod-pendiente.webp" width="1160" height="710" loading="lazy" alt="Borrador TexMod con un destino pendiente, el campo de destino vacío y Crear mod desactivado"></a><figcaption>Con un destino pendiente, completá el campo o quitá esa fila si el mod no la necesita.</figcaption></figure>
-  <p>En este ejemplo, la textura del cuerpo es <a href="index.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN"><code>US_BODY_HIGH</code> en <code>ULTIMATE_SPIDERMAN</code></a>. Dejá vacío <strong>Solo en este pack</strong> únicamente si querés que el reemplazo se aplique a todas las copias de ese recurso.</p>
+  <p>En este ejemplo, la textura del cuerpo es <a href="assets.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN"><code>US_BODY_HIGH</code> en <code>ULTIMATE_SPIDERMAN</code></a>. Dejá vacío <strong>Solo en este pack</strong> únicamente si querés que el reemplazo se aplique a todas las copias de ese recurso.</p>
   <figure><a href="tutoriales/gestor-texmod-destino.webp"><img src="tutoriales/gestor-texmod-destino.webp" width="1160" height="710" loading="lazy" alt="Borrador TexMod con US_BODY_HIGH y ULTIMATE_SPIDERMAN como destino del traje de prueba"></a><figcaption>El borrador ya tiene destino, pack y autor. El nombre del PNG conserva el ID de TexMod como referencia.</figcaption></figure>
 
   <h2 id="activar">4. Creá, activá y probá el mod</h2>

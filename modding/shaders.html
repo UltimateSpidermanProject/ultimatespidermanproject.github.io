@@ -3,14 +3,14 @@
 <script defer src="../i18n/site-language.js"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
-<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="USMProject home"><span>USM</span>Project <small>MODDING</small></a>
-<nav aria-label="Modding"><a href="index.html">Asset browser</a><a href="guide.html">First mod</a><a aria-current="page" href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
+<header><div class="wrap top"><a href="index.html" class="brand" aria-label="Modding wiki"><span>USM</span>Project <small>MODDING</small></a>
+<nav aria-label="Modding"><a href="assets.html">Asset browser</a><a href="guide.html">First mod</a><a aria-current="page" href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
 <main class="wrap" id="content" tabindex="-1"><article class="paper">
 <a href="guide.html#guides">← All guides</a><h1 id="which-shader-will-my-texture-use">Which shader will my texture use?</h1>
 <p lang="es"><a href="shaders-modelos.html">Ver la guía de shaders con capturas sobre modelos</a></p>
 <details class="contents"><summary>On this page</summary><ul><li><a href="#read-a-texture-card">Read a texture card</a></li><li><a href="#try-these-real-targets">Try these real targets</a></li><li><a href="#make-a-road-replacement">Make a road replacement</a></li><li><a href="#how-to-paint-alpha">How to paint alpha</a></li><li><a href="#animated-textures-and-shared-packs">Animated textures and shared packs</a></li><li><a href="#models-menus-and-custom-shaders">Models, menus and custom shaders</a></li><li><a href="#what-the-index-can-verify">What the index can verify</a></li></ul></details>
 <p>A texture replacement supplies new pixels to an existing material. The material on each mesh section determines how USMProject reads those pixels. One image can feed several shaders. A new filename, a suffix such as <code>_normal</code>, or a different PNG resolution cannot select a shader.</p>
-<p><strong>Start with the target.</strong> In the <a href="index.html">asset browser</a>, search for the original name or hexadecimal ID. Pick the source pack, then open <strong>Shaders &amp; materials</strong>. Use the <strong>All shaders</strong> filter to find textures by shader. Choose <strong>Mod targets only</strong> to hide frame lists and other references.</p>
+<p><strong>Start with the target.</strong> In the <a href="assets.html">asset browser</a>, search for the original name or hexadecimal ID. Pick the source pack, then open <strong>Shaders &amp; materials</strong>. Use the <strong>All shaders</strong> filter to find textures by shader. Choose <strong>Mod targets only</strong> to hide frame lists and other references.</p>
 <h2 id="read-a-texture-card">Read a texture card</h2>
 <ul>
 <li><strong>Source</strong> gives the original width, height and DDS format. These dimensions help preserve proportions. USMProject can scale a mod image. Direct edits to a PCPACK have stricter requirements.</li>
@@ -30,27 +30,27 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="index.html#q=STR_STREETMID&amp;type=Textures&amp;pack=CITY_ARENA">STR_STREETMID</a> in <code>CITY_ARENA</code></td>
+<td><a href="assets.html#q=STR_STREETMID&amp;type=Textures&amp;pack=CITY_ARENA">STR_STREETMID</a> in <code>CITY_ARENA</code></td>
 <td><code>usstreet</code> and <code>smsimple</code> both use the same 256 × 128 base image. Remaster classifies both as ground. The street references receive projected shadows.</td>
 <td>Start with a 2:1 pattern. Match all repeating edges and keep the road opaque. Inspect seams from street level and above.</td>
 </tr>
 <tr>
-<td><a href="index.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">US_BODY_HIGH</a> in <code>ULTIMATE_SPIDERMAN</code></td>
+<td><a href="assets.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">US_BODY_HIGH</a> in <code>ULTIMATE_SPIDERMAN</code></td>
 <td><code>usperson</code> and <code>uspersonsolid</code> use a 512 × 256 body image. Several sections pair it with different sphere maps.</td>
 <td>Paint fabric and markings in the existing UV layout. Let the material add highlights, ink and the outline. Check the suit in motion and at night.</td>
 </tr>
 <tr>
-<td><a href="index.html#q=US_CHAR_SPHEREMAP_NOINK_3&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">US_CHAR_SPHEREMAP_NOINK_3</a> in <code>ULTIMATE_SPIDERMAN</code></td>
+<td><a href="assets.html#q=US_CHAR_SPHEREMAP_NOINK_3&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">US_CHAR_SPHEREMAP_NOINK_3</a> in <code>ULTIMATE_SPIDERMAN</code></td>
 <td>A 64 × 64 sphere map. For sections with both flags enabled, RGB supplies highlights and alpha controls ink strength.</td>
 <td>Edit RGB and alpha separately. Compare the body from two viewing angles. The filename alone cannot tell you which flags are active.</td>
 </tr>
 <tr>
-<td><a href="index.html#q=BLG_BRK_SIDE_11&amp;type=Textures&amp;pack=CITY_ARENA">BLG_BRK_SIDE_11</a> in <code>CITY_ARENA</code></td>
+<td><a href="assets.html#q=BLG_BRK_SIDE_11&amp;type=Textures&amp;pack=CITY_ARENA">BLG_BRK_SIDE_11</a> in <code>CITY_ARENA</code></td>
 <td>The <code>usm_building</code> references pair this facade with <code>BLG_WINDOWS_TOD</code>. Other references use different shaders.</td>
 <td>On the paired facade, alpha 0 reveals the window image and 255 shows the wall. Preserve this mask. Check the other uses before releasing the edit.</td>
 </tr>
 <tr>
-<td><a href="index.html#q=CE_DOCK_CARGOLOGOA&amp;type=Textures&amp;pack=CE">CE_DOCK_CARGOLOGOA</a> in <code>CE</code></td>
+<td><a href="assets.html#q=CE_DOCK_CARGOLOGOA&amp;type=Textures&amp;pack=CE">CE_DOCK_CARGOLOGOA</a> in <code>CE</code></td>
 <td><code>smsimple</code> with cutout enabled.</td>
 <td>Use alpha 0 for empty areas and 255 for the logo. Extend edge colors into transparent pixels to reduce distant halos.</td>
 </tr>
@@ -122,7 +122,7 @@
 </table>
 <p><strong>Test at two distances.</strong> Mipmaps can thin a cutout or reveal a dark border. For a crisp silhouette, use a binary mask and carry the neighboring RGB color under the transparent edge. For glass, smoke and glow, preserve gradual alpha where the material expects it.</p>
 <h2 id="animated-textures-and-shared-packs">Animated textures and shared packs</h2>
-<p><a href="index.html#q=BLG_WINDOWS_TOD&amp;type=Textures&amp;pack=CITY_ARENA">BLG_WINDOWS_TOD</a> is an IFL frame list. Open it and choose the actual image, for example <a href="index.html#q=BLG_WINDOWS_N&amp;type=Textures&amp;pack=CITY_ARENA">BLG_WINDOWS_N</a>. The list shows distinct images. Playback order, timing and the active time of day come from the game. Test the relevant time or animation state. Replacing a shared window image can change many buildings.</p>
+<p><a href="assets.html#q=BLG_WINDOWS_TOD&amp;type=Textures&amp;pack=CITY_ARENA">BLG_WINDOWS_TOD</a> is an IFL frame list. Open it and choose the actual image, for example <a href="assets.html#q=BLG_WINDOWS_N&amp;type=Textures&amp;pack=CITY_ARENA">BLG_WINDOWS_N</a>. The list shows distinct images. Playback order, timing and the active time of day come from the game. Test the relevant time or animation state. Replacing a shared window image can change many buildings.</p>
 <h2 id="models-menus-and-custom-shaders">Models, menus and custom shaders</h2>
 <ul>
 <li>A GLB primitive without a material keeps the donor material. A primitive with an imported material uses its own base color and embedded PNG. A replacement for the donor diffuse texture may then have no visible effect. A character can still use its donor sphere map.</li>
@@ -133,4 +133,4 @@
 <h2 id="what-the-index-can-verify">What the index can verify</h2>
 <p>The PC reference scan covers 618 packs and 34,472 material records. It links 7,746 of 10,888 source DDS images to at least one material reference. Of those images, 1,994 have multiple shader names. It also identifies 582 frame lists. Counts use one rendering entry per pack and ID. A generic directory row can describe the same image again.</p>
 <p>The index follows local files, pack dependencies and shared banks. It records material references and possible frames. The game can skip unused sections, select a different frame, substitute a model or bind a texture directly in code. <strong>No resolved shader</strong> means the scan found no matching reference for that pack. Keep the original channels and verify the effect in the relevant scene.</p>
-<p><a href="index.html">Browse assets →</a></p></article></main></body></html>
+<p><a href="assets.html">Browse assets →</a></p></article></main></body></html>

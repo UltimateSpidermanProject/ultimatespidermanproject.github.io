@@ -14,8 +14,8 @@
 <body>
 <a class="skip" href="#content">Saltar al contenido</a>
 <header><div class="wrap top">
-  <a href="../index.html" class="brand"><span>USM</span>Project <small>MODDING</small></a>
-  <nav aria-label="Modding"><a href="index.html">Catálogo</a><a href="texmod.html">TexMod</a><a aria-current="page" href="shaders-modelos.html">Shaders</a><a href="idiomas.html">Idiomas</a><a class="home" href="guide.html#guides">Todas las guías</a></nav>
+  <a href="index.html" class="brand" aria-label="Modding wiki"><span>USM</span>Project <small>MODDING</small></a>
+  <nav aria-label="Modding"><a href="assets.html">Catálogo</a><a href="texmod.html">TexMod</a><a aria-current="page" href="shaders-modelos.html">Shaders</a><a href="idiomas.html">Idiomas</a><a class="home" href="guide.html#guides">Todas las guías</a></nav>
 </div></header>
 <main class="wrap" id="content" tabindex="-1"><article class="paper tutorial">
   <h1>Shaders sobre modelos</h1>
@@ -31,7 +31,7 @@
     <figure><a href="tutoriales/shader-on.webp"><img src="tutoriales/shader-on.webp" width="960" height="720" loading="lazy" alt="Modelo de Spider-Man con el sombreado y el contorno de los materiales del juego"></a><figcaption><strong>Shaders del juego activados.</strong> Mirá el contorno y la tinta en los brazos, el torso y las piernas.</figcaption></figure>
     <figure><a href="tutoriales/shader-off.webp"><img src="tutoriales/shader-off.webp" width="960" height="720" loading="lazy" alt="El mismo modelo de Spider-Man en la misma pose sin el sombreado de personaje"></a><figcaption><strong>Shaders del juego desactivados.</strong> La iluminación simple del visor permite revisar el color y las UV.</figcaption></figure>
   </div>
-  <p>Las capturas usan <code>ultimate_spiderman000</code>, la misma vista y la misma textura. En ese modelo, el material <code>muscle</code> usa <code>usperson</code> y <code>solid blue spidey</code> usa <code>uspersonsolid</code>. Ambos toman el color de <a href="index.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN"><code>US_BODY_HIGH</code></a>. Sus mapas esféricos son distintos. Una edición del color base alcanza a las dos secciones.</p>
+  <p>Las capturas usan <code>ultimate_spiderman000</code>, la misma vista y la misma textura. En ese modelo, el material <code>muscle</code> usa <code>usperson</code> y <code>solid blue spidey</code> usa <code>uspersonsolid</code>. Ambos toman el color de <a href="assets.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN"><code>US_BODY_HIGH</code></a>. Sus mapas esféricos son distintos. Una edición del color base alcanza a las dos secciones.</p>
   <ul>
     <li><strong>Color y UV.</strong> Pintá el tejido, la trama y los símbolos en la textura del cuerpo. Conservá su relación 2:1 y la distribución UV.</li>
     <li><strong>Mapa esférico.</strong> Si el material tiene brillo y tinta habilitados, los canales RGB de la <em>sphere map</em> alimentan el brillo y su alfa controla la tinta. Revisá las banderas del material antes de editar los canales.</li>
@@ -49,7 +49,7 @@
 
   <h2 id="comprobar">Cómo comprobar tu cambio</h2>
   <ol>
-    <li>Buscá el recurso en el <a href="index.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">catálogo</a>. Abrí <strong>Shaders &amp; materials</strong> y mirá <strong>Base map</strong>, <strong>Window map</strong> o <strong>Sphere map</strong>. Usá el pack de <strong>Source</strong> para el manifiesto.</li>
+    <li>Buscá el recurso en el <a href="assets.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">catálogo</a>. Abrí <strong>Shaders &amp; materials</strong> y mirá <strong>Base map</strong>, <strong>Window map</strong> o <strong>Sphere map</strong>. Usá el pack de <strong>Source</strong> para el manifiesto.</li>
     <li>En el gestor, abrí <strong>Modelos</strong> y elegí el recurso. En <strong>Texturas</strong> podés revisar la imagen y su transparencia. Prepará un mod de textura con <code>target</code>, <code>pack</code> y tu PNG. El shader lo elige el material de la malla.</li>
     <li>Activá el mod y compará el mismo lugar en Original y Remaster, de cerca y de lejos. Pulsá <kbd>F5</kbd> en el juego para releer texturas y texto. Para probar cambios a un modelo, usá <kbd>F6</kbd> y recargá la escena.</li>
   </ol>

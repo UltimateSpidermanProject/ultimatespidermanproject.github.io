@@ -1,39 +1,118 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Asset browser · USMProject Modding Wiki</title>
-<link rel="icon" type="image/svg+xml" href="../media/usmproject.svg"><link rel="stylesheet" href="site.css">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install mods for Ultimate Spider-Man with USMProject. Find TexMod conversion guides, costumes, character textures and your first mod tutorial.">
+  <title>USMProject Modding Wiki · Install and create mods</title>
+  <link rel="canonical" href="https://ultimatespidermanproject.github.io/modding/">
+  <link rel="icon" type="image/svg+xml" href="../media/usmproject.svg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="../i18n/site-language.css">
+  <script>
+    // Preserve old resource links from the wiki, launcher and community guides.
+    function openOldResource() {
+      const oldSearch = new URLSearchParams(location.hash.slice(1));
+      if (['q', 'type', 'pack', 'shader', 'targets', 'entry', 'record'].some(key => oldSearch.has(key))) {
+        location.replace('assets.html' + location.search + location.hash);
+      }
+    }
+    window.addEventListener('hashchange', openOldResource);
+    openOldResource();
+  </script>
+  <script defer src="../i18n/site-language.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header><div class="wrap top">
+    <a href="index.html" class="brand" aria-label="Modding wiki"><span>USM</span>Project <small>MODDING</small></a>
+    <nav aria-label="Modding">
+      <a href="index.html" aria-current="page">Wiki home</a>
+      <a href="#install">Install a mod</a>
+      <a href="#learn">Tutorials</a>
+      <a href="assets.html">Asset browser</a>
+      <a class="home" href="../index.html">Project home</a>
+    </nav>
+  </div></header>
 
-<link rel="stylesheet" href="../i18n/site-language.css">
-<script defer src="../i18n/site-language.js"></script>
-</head><body>
-<a class="skip" href="#content">Skip to content</a>
-<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="USMProject home"><span>USM</span>Project <small>MODDING</small></a>
-<nav aria-label="Modding"><a aria-current="page" href="index.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
-<main class="wrap" id="content" tabindex="-1">
-<div class="head"><div><span class="issue">MODDING WIKI &nbsp; / &nbsp; ORIGINAL + REMASTER</span><h1>Asset browser</h1></div>
-<div class="stats"><p><b>618</b>PC packs</p><p><b>12,068</b>Bank entries</p><p><b>2,148</b>Sound aliases</p></div></div>
-<nav class="asset-views" aria-label="Catalog views"><a href="index.html" aria-current="page">All assets</a><a href="characters.html" lang="es">Personajes</a></nav>
-<div class="tutorial-nav" lang="es"><strong>Tutoriales ilustrados</strong><a href="texmod.html">Importar mods de TexMod</a><a href="shaders-modelos.html">Shaders sobre modelos</a><a href="idiomas.html">Idiomas y mods de texto</a></div>
-<div class="tools">
-<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-<input id="search" type="search" placeholder="Name, hash, shader, pack or bank" aria-label="Search the asset catalog" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
-<select data-i18n-dynamic id="group" aria-label="Resource category"></select>
-<select data-i18n-dynamic id="shader" aria-label="Texture shader"></select>
-<select data-i18n-dynamic id="pack" aria-label="Pack or bank"></select>
-</div>
-<div class="samples">Try <button data-i18n-ignore>FE_MM_ACCEPT</button><button data-i18n-ignore>US_BODY_HIGH</button><button data-i18n-ignore>STR_STREETMID</button><button data-i18n-ignore>BLG_BRK_SIDE_11</button><button data-i18n-ignore>mailboxa000</button><button data-i18n-ignore>loading</button><button id="reset">Reset</button></div>
-<div class="layout">
-<section class="list" aria-label="Results">
-<div class="count"><strong data-i18n-dynamic id="found" aria-live="polite">Loading local index…</strong><label><input type="checkbox" id="only"> Mod targets only</label></div>
-<div class="columns"><span>Resource</span><span>Source</span><span>Type</span></div>
-<div data-i18n-dynamic id="rows"></div>
-<div class="pager"><button id="prev">← Prev</button><span id="page"></span><button id="next">Next →</button></div>
-</section>
-<aside data-i18n-dynamic id="detail" aria-label="Selected resource"></aside>
-</div>
-<footer>USMProject Modding &nbsp; / &nbsp; PC reference copy. Directory rows can share names or reference other rows. Counts include repeated entries. <a href="guide.html#coverage">How this index works</a></footer>
-<noscript>Enable JavaScript to browse the local index, or read the <a href="guide.html">modding guide</a>.</noscript>
-</main>
-<script defer src="assets.js"></script><script defer src="sounds.js"></script><script defer src="materials.js"></script><script defer src="characters-data.js"></script><script defer src="browse.js"></script>
-</body></html>
+  <main class="landing" id="content" tabindex="-1">
+    <section class="wiki-hero" aria-labelledby="wiki-title">
+      <div class="wrap wiki-hero-content">
+        <h1 id="wiki-title">Mods for Ultimate <span>Spider-Man</span></h1>
+        <p>Install new costumes, bring over a TexMod pack, or create a mod for Original and Remaster.</p>
+        <div class="wiki-actions">
+          <a class="wiki-button" href="#install">Install a mod <span aria-hidden="true">↓</span></a>
+          <a class="wiki-button outline" href="characters.html">Browse characters <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="wiki-hero-art">
+        <img src="../media/screenshots/rooftop.jpg" width="1124" height="976" alt="Spider-Man on a rooftop in Ultimate Spider-Man" fetchpriority="high">
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="wiki-paths" aria-label="Find a modding guide">
+        <a href="texmod.html"><strong>Convert a TexMod pack</strong><span>Import a .tpf and review its texture targets.</span><b aria-hidden="true">→</b></a>
+        <a href="assets.html"><strong>Find a game resource</strong><span>Search textures, models, sounds, and packs.</span><b aria-hidden="true">→</b></a>
+        <a href="guide.html"><strong>Create your first mod</strong><span>Start by changing a sound in the game menu.</span><b aria-hidden="true">→</b></a>
+      </nav>
+
+      <section class="wiki-section" id="install" aria-labelledby="install-title">
+        <div class="wiki-install">
+          <div>
+            <h2 id="install-title">Install a mod</h2>
+            <ol class="wiki-steps">
+              <li><div><h3>Open the mod manager</h3><p>Choose <strong>Mods</strong> in the USMProject launcher or run <code>Mods.cmd</code>.</p></div></li>
+              <li><div><h3>Import your mod</h3><p>Use <strong>Import a mod</strong> for a ZIP or a mod.json file. For an unpacked mod, use <strong>Import folder</strong>.</p></div></li>
+              <li><div><h3>Enable it and play</h3><p>Turn on the mod in <strong>Library</strong>, choose your edition and click <strong>Play</strong>. If the game is already open, restart it after saving.</p></div></li>
+            </ol>
+            <div class="wiki-install-links">
+              <a href="modtool.html#getting-started">Read the mod manager guide <span aria-hidden="true">→</span></a>
+              <a href="examples.html">Try the included examples</a>
+            </div>
+          </div>
+          <figure>
+            <a href="tutoriales/gestor-texmod-activo.webp"><img src="tutoriales/gestor-texmod-activo.webp" width="1160" height="710" loading="lazy" alt="The mod manager library with a costume mod enabled"></a>
+            <figcaption>Use the switch beside the mod to enable it.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wiki-section" id="learn" aria-labelledby="learn-title">
+        <h2 id="learn-title">Tutorials and examples</h2>
+        <div class="wiki-guides">
+          <a href="texmod.html"><img src="tutoriales/gestor-texmod-destino.webp" width="1160" height="710" loading="lazy" alt=""><div><strong>TexMod texture import</strong><span>Match each image to the right resource and pack.</span></div><b aria-hidden="true">→</b></a>
+          <a href="shaders-modelos.html"><img src="tutoriales/shader-on.webp" width="960" height="720" loading="lazy" alt=""><div><strong>Shaders on models</strong><span>Compare how character materials respond to a texture.</span></div><b aria-hidden="true">→</b></a>
+          <a href="idiomas.html"><img src="tutoriales/idioma-launcher.webp" width="1120" height="630" loading="lazy" alt=""><div><strong>Languages and text mods</strong><span>Set the game language or replace menu text.</span></div><b aria-hidden="true">→</b></a>
+        </div>
+        <nav class="wiki-reference" aria-label="Mod creation reference">
+          <a href="examples.html">Example packs</a>
+          <a href="textures.html">Replace a texture</a>
+          <a href="models.html">Replace a model</a>
+          <a href="manual.html">Manifest reference</a>
+        </nav>
+      </section>
+
+      <section class="wiki-section wiki-help" id="help" aria-labelledby="help-title">
+        <h2 id="help-title">Need help?</h2>
+        <details>
+          <summary>Where is my new costume?</summary>
+          <p>Enter free roam with the right character and open <strong>Pause → Unlockables → Costumes</strong>. Choose the added costume there.</p>
+        </details>
+        <details>
+          <summary>Why did my mod have no effect?</summary>
+          <p>Check that the mod is enabled, that it supports your edition and that your changes are saved. If another mod replaces the same resource, check <strong>Conflicts</strong>. The mod lower in the library takes priority.</p>
+          <a href="manual.html#troubleshooting">Troubleshoot a mod</a>
+        </details>
+        <details>
+          <summary>What do I need to start?</summary>
+          <p>Install USMProject and point the launcher to your own PC copy of Ultimate Spider-Man.</p>
+          <a href="../index.html#progress">USMProject setup instructions</a>
+        </details>
+      </section>
+      <footer><a href="../index.html">Project home</a> · <a href="https://github.com/UltimateSpidermanProject/USMProject">USMProject on GitHub</a></footer>
+    </div>
+  </main>
+</body>
+</html>

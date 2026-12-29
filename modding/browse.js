@@ -221,7 +221,7 @@ function renderTexture(info,dl,r){
     section.append(ui('p','This list selects images. Choose a frame below to get its texture target and pack. Each distinct image is listed once.'));
     const list=el('div',null,'frames');
     for(const [source,key,name] of frames){
-      const a=el('a',name+' · '+source);a.href=localizedUrl('index.html#'+new URLSearchParams({q:'0x'+key,type:'Textures',pack:source,targets:'1'}));
+      const a=el('a',name+' · '+source);a.href=localizedUrl('assets.html#'+new URLSearchParams({q:'0x'+key,type:'Textures',pack:source,targets:'1'}));
       list.append(a);
     }
     section.append(list);

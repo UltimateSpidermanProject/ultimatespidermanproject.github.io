@@ -3,8 +3,8 @@
 <script defer src="../i18n/site-language.js"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
-<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="USMProject home"><span>USM</span>Project <small>MODDING</small></a>
-<nav aria-label="Modding"><a href="index.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
+<header><div class="wrap top"><a href="index.html" class="brand" aria-label="Modding wiki"><span>USM</span>Project <small>MODDING</small></a>
+<nav aria-label="Modding"><a href="assets.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
 <main class="wrap" id="content" tabindex="-1"><article class="paper">
 <a href="guide.html#guides">← All guides</a><h1>Example mods</h1><p>Open an example to see the exact manifest and test steps. Duplicate the example folder into your mods directory to try it.</p><a class="example" href="#example_collection">Cinema Pass</a> <a class="example" href="#example_conflict_a">Day Sky A</a> <a class="example" href="#example_conflict_b">Day Sky B</a> <a class="example" href="#example_font">Scoreboard Letters</a> <a class="example" href="#example_interface">Diamond and Skyline</a> <a class="example" href="#example_model">Box Mailbox</a> <a class="example" href="#example_rigged_model">Jointed Mannequin</a> <a class="example" href="#example_music">Silent Menu</a> <a class="example" href="#example_skin">Midnight</a> <a class="example" href="#example_sound">Confirm Click</a> <a class="example" href="#example_text">Menu Wording</a> <a class="example" href="#example_texture">Street Grid</a> <section id="example_collection"><h2>Cinema Pass</h2>
 <p>Adds a filmstrip banner to the Extras tab in the Remaster gallery.</p>
@@ -38,7 +38,7 @@
   ]
 }
 </code></pre>
-<p><a href="index.html">USMProject modding guide</a></p>
+<p><a href="assets.html">USMProject modding guide</a></p>
 </section><section id="example_conflict_a"><h2>Day Sky A</h2>
 <p>Adds red bands to the daytime sky. Enable Day Sky B to compare load order.</p>
 <h2>Try it in the game</h2>
@@ -71,7 +71,7 @@
   ]
 }
 </code></pre>
-<p><a href="index.html">USMProject modding guide</a></p>
+<p><a href="assets.html">USMProject modding guide</a></p>
 </section><section id="example_conflict_b"><h2>Day Sky B</h2>
 <p>Adds green bands to the daytime sky. Enable Day Sky A to compare load order.</p>
 <h2>Try it in the game</h2>
@@ -104,7 +104,7 @@
   ]
 }
 </code></pre>
-<p><a href="index.html">USMProject modding guide</a></p>
+<p><a href="assets.html">USMProject modding guide</a></p>
 </section><section id="example_font"><h2>Scoreboard Letters</h2>
 <p>Redraws vowels and the letters in MODS as pixel shapes in both cases.</p>
 <h2>Try it in the game</h2>
@@ -137,7 +137,7 @@
   ]
 }
 </code></pre>
-<p><a href="index.html">USMProject modding guide</a></p>
+<p><a href="assets.html">USMProject modding guide</a></p>
 </section><section id="example_interface"><h2>Diamond and Skyline</h2>
 <p>Adds a diamond to the health display and a night skyline to Remaster loading screens.</p>
 <h2>Try it in the game</h2>
@@ -155,7 +155,7 @@
 <p>Save your edits and press F5 to reload. Disable the mod and apply to restore the original.</p>
 <h2>Shader and channels</h2>
 <p>These images are drawn by the interface. Keep the icon edges transparent and preview them over dark and bright scenes. For the loading cover, check the full frame and title placement. A world shader cannot be selected for a UI image.</p>
-<p><a href="index.html#q=I_HG_SPIDERMAN_ICON">Inspect the target</a> · <a href="shaders.html">Texture shader guide</a></p>
+<p><a href="assets.html#q=I_HG_SPIDERMAN_ICON">Inspect the target</a> · <a href="shaders.html">Texture shader guide</a></p>
 <h2>Minimal manifest</h2>
 <p>This example keeps the same ID and targets as <code>mod.json</code>. Give a new mod its own unique ID before installing both copies.</p>
 <pre><code class="language-json">{
@@ -179,7 +179,7 @@
   ]
 }
 </code></pre>
-<p><a href="index.html">USMProject modding guide</a></p>
+<p><a href="assets.html">USMProject modding guide</a></p>
 </section><section id="example_model"><h2>Box Mailbox</h2>
 <p>Replaces a street mailbox with a simple two-piece model using the original materials.</p>
 <h2>Try it in the game</h2>
@@ -196,7 +196,7 @@
 <p>Save your edits and press F6 to reload. Disable the mod and apply to restore the original.</p>
 <h2>Shader and channels</h2>
 <p>This GLB keeps the donor materials. Inspect the original base texture before repainting it. If you give a primitive its own embedded base color, edit that image in the GLB and press F6 to reload the model.</p>
-<p><a href="index.html#q=mailboxa000">Inspect the target</a> · <a href="shaders.html">Texture shader guide</a></p>
+<p><a href="assets.html#q=mailboxa000">Inspect the target</a> · <a href="shaders.html">Texture shader guide</a></p>
 <h2>Minimal manifest</h2>
 <p>This example keeps the same ID and targets as <code>mod.json</code>. Give a new mod its own unique ID before installing both copies.</p>
 <pre><code class="language-json">{
@@ -216,7 +216,7 @@
   ]
 }
 </code></pre>
-<p><a href="index.html">USMProject modding guide</a></p>
+<p><a href="assets.html">USMProject modding guide</a></p>
 </section><section id="example_rigged_model"><h2>Jointed Mannequin</h2>
 <p>Adds a block mannequin to the costume list to demonstrate how named joints follow animations.</p>
 <h2>Try it in the game</h2>
@@ -236,7 +236,7 @@
 <p>This example omits preview.png. Open Costumes to see a portrait generated from the model. To use your own image, add preview.png alongside mod.json in your copy, then reload the mod.</p>
 <h2>Shader and channels</h2>
 <p>The character keeps its donor lighting. Put alphaMode inside a GLB material if you need a mask or transparency. The texture manifest cannot select a shader. Press F6 and reload the scene to check model changes.</p>
-<p><a href="index.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">Inspect the target</a> · <a href="shaders.html">Texture shader guide</a></p>
+<p><a href="assets.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">Inspect the target</a> · <a href="shaders.html">Texture shader guide</a></p>
 <h2>Minimal manifest</h2>
 <p>This example keeps the same ID and targets as <code>mod.json</code>. Give a new mod its own unique ID before installing both copies.</p>
 <pre><code class="language-json">{
@@ -262,7 +262,7 @@
   ]
 }
 </code></pre>
-<p><a href="index.html">USMProject modding guide</a></p>
+<p><a href="assets.html">USMProject modding guide</a></p>
 </section><section id="example_music"><h2>Silent Menu</h2>
 <p>Replaces the main menu theme with one second of silence. Menu sound effects remain audible.</p>
 <h2>Try it in the game</h2>
@@ -295,7 +295,7 @@
   ]
 }
 </code></pre>
-<p><a href="index.html">USMProject modding guide</a></p>
+<p><a href="assets.html">USMProject modding guide</a></p>
 </section><section id="example_skin"><h2>Midnight</h2>
 <p>Adds a blue and gold fabric option to the Spider-Man costume list.</p>
 <h2>Try it in the game</h2>
@@ -314,7 +314,7 @@
 <p>To try automatic artwork, rename preview.png in your copy to preview-backup.png and apply the mod again. Open Costumes. The tile shows a model portrait, and the large view lets you inspect the outfit before equipping it. Restore the filename and reload to use the supplied image again.</p>
 <h2>Shader and channels</h2>
 <p>US_BODY_HIGH in ULTIMATE_SPIDERMAN uses usperson and uspersonsolid. Paint the 512 × 256 body UVs. These materials use separate sphere maps for ink and highlights. Try rotating the character to check moving highlights. This example omits pack and can also affect other copies of the image.</p>
-<p><a href="index.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">Inspect the target</a> · <a href="shaders.html">Texture shader guide</a></p>
+<p><a href="assets.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">Inspect the target</a> · <a href="shaders.html">Texture shader guide</a></p>
 <h2>Minimal manifest</h2>
 <p>This example keeps the same ID and targets as <code>mod.json</code>. Give a new mod its own unique ID before installing both copies.</p>
 <pre><code class="language-json">{
@@ -333,7 +333,7 @@
   ]
 }
 </code></pre>
-<p><a href="index.html">USMProject modding guide</a></p>
+<p><a href="assets.html">USMProject modding guide</a></p>
 </section><section id="example_sound"><h2>Confirm Click</h2>
 <p>Plays a short click when you confirm a menu choice.</p>
 <h2>Try it in the game</h2>
@@ -366,7 +366,7 @@
   ]
 }
 </code></pre>
-<p><a href="index.html">USMProject modding guide</a></p>
+<p><a href="assets.html">USMProject modding guide</a></p>
 </section><section id="example_text"><h2>Menu Wording</h2>
 <p>Changes the Continue and New Game labels in English and Spanish.</p>
 <h2>Try it in the game</h2>
@@ -405,7 +405,7 @@
   ]
 }
 </code></pre>
-<p><a href="index.html">USMProject modding guide</a></p>
+<p><a href="assets.html">USMProject modding guide</a></p>
 </section><section id="example_texture"><h2>Street Grid</h2>
 <p>Paints a turquoise grid on the asphalt.</p>
 <h2>Try it in the game</h2>
@@ -422,7 +422,7 @@
 <p>Save your edits and press F5 to reload. Disable the mod and apply to restore the original.</p>
 <h2>Shader and channels</h2>
 <p>STR_STREETMID in CITY_ARENA is a 256 × 128 base map. Both usstreet and smsimple use it. Both repeat along U and V. Paint an opaque tile and compare road seams in Original and Remaster. A filename cannot change the shader.</p>
-<p><a href="index.html#q=STR_STREETMID&amp;type=Textures&amp;pack=CITY_ARENA">Inspect the target</a> · <a href="shaders.html">Texture shader guide</a></p>
+<p><a href="assets.html#q=STR_STREETMID&amp;type=Textures&amp;pack=CITY_ARENA">Inspect the target</a> · <a href="shaders.html">Texture shader guide</a></p>
 <h2>Minimal manifest</h2>
 <p>This example keeps the same ID and targets as <code>mod.json</code>. Give a new mod its own unique ID before installing both copies.</p>
 <pre><code class="language-json">{
@@ -441,5 +441,5 @@
   ]
 }
 </code></pre>
-<p><a href="index.html">USMProject modding guide</a></p>
-</section><p><a href="index.html">Browse assets →</a></p></article></main></body></html>
+<p><a href="assets.html">USMProject modding guide</a></p>
+</section><p><a href="assets.html">Browse assets →</a></p></article></main></body></html>

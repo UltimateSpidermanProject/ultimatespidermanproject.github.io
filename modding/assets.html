@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asset browser · USMProject Modding Wiki</title>
+<link rel="icon" type="image/svg+xml" href="../media/usmproject.svg"><link rel="stylesheet" href="site.css">
+
+<link rel="stylesheet" href="../i18n/site-language.css">
+<script defer src="../i18n/site-language.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap top"><a href="index.html" class="brand" aria-label="Modding wiki"><span>USM</span>Project <small>MODDING</small></a>
+<nav aria-label="Modding"><a href="index.html">Wiki home</a><a aria-current="page" href="assets.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
+<main class="wrap" id="content" tabindex="-1">
+<div class="head"><div><span class="issue">MODDING WIKI &nbsp; / &nbsp; ORIGINAL + REMASTER</span><h1>Asset browser</h1></div>
+<div class="stats"><p><b>618</b>PC packs</p><p><b>12,068</b>Bank entries</p><p><b>2,148</b>Sound aliases</p></div></div>
+<nav class="asset-views" aria-label="Catalog views"><a href="assets.html" aria-current="page">All assets</a><a href="characters.html" lang="es">Personajes</a></nav>
+<div class="tutorial-nav" lang="es"><strong>Tutoriales ilustrados</strong><a href="texmod.html">Importar mods de TexMod</a><a href="shaders-modelos.html">Shaders sobre modelos</a><a href="idiomas.html">Idiomas y mods de texto</a></div>
+<div class="tools">
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input id="search" type="search" placeholder="Name, hash, shader, pack or bank" aria-label="Search the asset catalog" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+<select data-i18n-dynamic id="group" aria-label="Resource category"></select>
+<select data-i18n-dynamic id="shader" aria-label="Texture shader"></select>
+<select data-i18n-dynamic id="pack" aria-label="Pack or bank"></select>
+</div>
+<div class="samples">Try <button data-i18n-ignore>FE_MM_ACCEPT</button><button data-i18n-ignore>US_BODY_HIGH</button><button data-i18n-ignore>STR_STREETMID</button><button data-i18n-ignore>BLG_BRK_SIDE_11</button><button data-i18n-ignore>mailboxa000</button><button data-i18n-ignore>loading</button><button id="reset">Reset</button></div>
+<div class="layout">
+<section class="list" aria-label="Results">
+<div class="count"><strong data-i18n-dynamic id="found" aria-live="polite">Loading local index…</strong><label><input type="checkbox" id="only"> Mod targets only</label></div>
+<div class="columns"><span>Resource</span><span>Source</span><span>Type</span></div>
+<div data-i18n-dynamic id="rows"></div>
+<div class="pager"><button id="prev">← Prev</button><span id="page"></span><button id="next">Next →</button></div>
+</section>
+<aside data-i18n-dynamic id="detail" aria-label="Selected resource"></aside>
+</div>
+<footer>USMProject Modding &nbsp; / &nbsp; PC reference copy. Directory rows can share names or reference other rows. Counts include repeated entries. <a href="guide.html#coverage">How this index works</a></footer>
+<noscript>Enable JavaScript to browse the local index, or read the <a href="guide.html">modding guide</a>.</noscript>
+</main>
+<script defer src="assets.js"></script><script defer src="sounds.js"></script><script defer src="materials.js"></script><script defer src="characters-data.js"></script><script defer src="browse.js"></script>
+</body></html>

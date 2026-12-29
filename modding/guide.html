@@ -3,16 +3,16 @@
 <script defer src="../i18n/site-language.js"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
-<header><div class="wrap top"><a href="../index.html" class="brand" aria-label="USMProject home"><span>USM</span>Project <small>MODDING</small></a>
-<nav aria-label="Modding"><a href="index.html">Asset browser</a><a aria-current="page" href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
+<header><div class="wrap top"><a href="index.html" class="brand" aria-label="Modding wiki"><span>USM</span>Project <small>MODDING</small></a>
+<nav aria-label="Modding"><a href="assets.html">Asset browser</a><a aria-current="page" href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
 <main class="wrap" id="content" tabindex="-1"><article class="paper">
 <span class="issue">First mod &nbsp; / &nbsp; Audio</span><h1>Change the menu click</h1>
 <p>When you press Accept, the Mods menu asks for a sound by name. You can swap the sound for that request without changing a bank or rebuilding the game.</p>
 <h2>1. Find the request</h2>
-<p>Search for <a href="index.html#q=FE_MM_ACCEPT"><code>FE_MM_ACCEPT</code></a>. The browser shows both the alias and the wave it points to. Click the wave name to see its bank, file path and other aliases.</p>
-<ul><li><strong>Direct request.</strong> The Mods menu calls <a href="index.html#q=ALIASED_SOUND_FE_MM_ACCEPT"><code>ALIASED_SOUND_FE_MM_ACCEPT</code></a> at the main menu. Its wave is entry 33 in <code>CITY_ARENA.WBK</code>. Use this target for the example below.</li>
+<p>Search for <a href="assets.html#q=FE_MM_ACCEPT"><code>FE_MM_ACCEPT</code></a>. The browser shows both the alias and the wave it points to. Click the wave name to see its bank, file path and other aliases.</p>
+<ul><li><strong>Direct request.</strong> The Mods menu calls <a href="assets.html#q=ALIASED_SOUND_FE_MM_ACCEPT"><code>ALIASED_SOUND_FE_MM_ACCEPT</code></a> at the main menu. Its wave is entry 33 in <code>CITY_ARENA.WBK</code>. Use this target for the example below.</li>
 <li><strong>Alias.</strong> Use <code>FE_MM_ACCEPT</code> when the caller asks for that alias. The game can use the same wave for several different requests. A shared wave alone does not tell you which request to change.</li>
-<li><strong>Pause.</strong> Original tries a separate pause cue first. With the reference files it falls back to the main menu wave. The <a href="index.html#q=FE_PS_ACCEPT"><code>FE_PS_ACCEPT</code></a> alias also points to that wave. An alias replacement only affects requests under its own name.</li></ul>
+<li><strong>Pause.</strong> Original tries a separate pause cue first. With the reference files it falls back to the main menu wave. The <a href="assets.html#q=FE_PS_ACCEPT"><code>FE_PS_ACCEPT</code></a> alias also points to that wave. An alias replacement only affects requests under its own name.</li></ul>
 <h2 id="install">2. Create your folder</h2>
 <p>Inside <code>openusm/mods</code> create a folder named <code>my_click</code>. Place a 16-bit PCM WAV called <code>click.wav</code> and a UTF-8 file called <code>mod.json</code> directly inside it. Mono and stereo work at 8–96 kHz. Use a short recording you own, or copy <code>sample.wav</code> from the supplied <code>example_sound</code> example and rename the copy.</p>
 <pre>{
@@ -44,7 +44,7 @@
   </ul>
 </div>
 <ul><li><a href="building.html">Build USMProject on Windows or run the tests</a></li>
-<li><a href="index.html">Browse the offline asset catalog</a></li>
+<li><a href="assets.html">Browse the offline asset catalog</a></li>
 <li lang="es"><a href="characters.html">Buscar modelos y texturas por personaje</a></li>
 <li><a href="manual.html">Manifest fields, formats, conflicts and hot reload</a></li>
 <li><a href="modtool.html">USMProject Mods, projects, profiles and previews</a></li>
@@ -55,11 +55,11 @@
 <h3>Find a specific change</h3>
 <p><a href="manual.html#sound-aliases-and-direct-requests">Sound aliases</a> · <a href="manual.html#custom-music">Music</a> · <a href="manual.html#character-costumes">Extra costumes</a> · <a href="manual.html#automatic-costume-portraits">Automatic portraits</a> · <a href="manual.html#load-order-and-conflicts">Conflicts</a> · <a href="manual.html#troubleshooting">Troubleshooting</a></p>
 <h3>More targets to try</h3>
-<p><a href="index.html#q=mailboxa000">Mailbox model</a> · <a href="index.html#q=US_BODY_HIGH">Suit texture</a> · <a href="index.html#q=I_HG_SPIDERMAN_ICON">HUD icon</a> · <a href="index.html#q=FE_MUSIC_MAINMENU">Menu music</a> · <a href="index.html#q=loading">Loading screens</a></p>
+<p><a href="assets.html#q=mailboxa000">Mailbox model</a> · <a href="assets.html#q=US_BODY_HIGH">Suit texture</a> · <a href="assets.html#q=I_HG_SPIDERMAN_ICON">HUD icon</a> · <a href="assets.html#q=FE_MUSIC_MAINMENU">Menu music</a> · <a href="assets.html#q=loading">Loading screens</a></p>
 <p>For an extra suit, set <code>type</code> to <code>skin</code> or <code>model</code>, <code>mode</code> to <code>add</code>, and <code>character</code> to <code>spiderman</code> or <code>venom</code>. Equip it during free roam in Pause → Unlockables → Costumes. For Spider-Man, omit <code>preview.png</code> to use an automatic portrait with the mod’s own texture. Supply that file next to <code>mod.json</code> if you prefer custom artwork. A gold check marks the equipped suit. The blue frame follows the cursor.</p>
 <h2 id="coverage">How the index works</h2>
 <p>The reference PC installation contains 618 PCPACK files with 30,501 generic directory records and 87,841 rendering records. The browser also includes 11 movie filenames, interface and language overrides, and 12,068 sound entries across 128 WBK files. The sound database contains 2,148 aliases. A name can occur in several packs. A row index is local to its directory or bank.</p>
 <p>Codes beginning with <code>G</code> identify generic resources. Codes beginning with <code>T</code> identify rendering resources. A mesh file contains named meshes. Use the individual mesh target such as <code>mailboxa000</code>. A material can have the same name as a texture. Filter by <strong>Mod targets only</strong> to hide records with no direct override. An unresolved row keeps its numeric ID. Verify compatibility with the game before releasing a mod.</p>
 <p>Use the <a href="shaders.html">shader guide</a> to check materials before painting. Frame lists point to their individual images. Use those image targets for texture changes.</p>
 <p>Only metadata is included. The browser works offline and never reads the player's files. All examples use a separate mod folder. Keep your own PC installation intact.</p>
-<a href="index.html">← Browse assets</a></article></main></body></html>
+<a href="assets.html">← Browse assets</a></article></main></body></html>

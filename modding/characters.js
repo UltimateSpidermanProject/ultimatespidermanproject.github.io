@@ -68,7 +68,7 @@
       params.set('record', record);
     }
     params.set('pack', pack);
-    const href = `index.html#${params}`;
+    const href = `assets.html#${params}`;
     return window.USM_I18N?.url(href) ?? href;
   }
 
