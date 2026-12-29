@@ -20,6 +20,8 @@
   <meta name="theme-color" content="#050e20">
   <link rel="icon" href="media/usmproject.svg" type="image/svg+xml">
   <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="i18n/site-language.css">
+  <script defer src="i18n/site-language.js"></script>
   <script defer src="project.js"></script>
 </head>
 <body id="top">
@@ -54,7 +56,7 @@
             <a class="link" href="#trailer"><svg width="12" height="14" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1 13 8 1 15Z"/></svg>Watch trailer</a>
           </div>
           <div class="release-links">
-            <a id="latest-release" href="https://github.com/UltimateSpidermanProject/USMProject/releases/latest">Latest release</a>
+            <a data-i18n-dynamic id="latest-release" href="https://github.com/UltimateSpidermanProject/USMProject/releases/latest">Latest release</a>
             <a data-package="Original" href="https://github.com/UltimateSpidermanProject/USMProject/releases/latest/download/USMProject-Original.zip" aria-label="Download Original only for Windows">Original only</a>
             <a href="https://github.com/UltimateSpidermanProject/USMProject/tree/main">Source code</a>
           </div>
@@ -69,13 +71,13 @@
       <div class="showcase">
         <figure class="stage">
           <div class="compare">
-            <img id="remaster" src="media/screenshots/sunset-remaster.jpg" width="1600" height="900" alt="Spider-Man swings past a water tower at sunset in Remaster">
-            <img id="original" src="media/screenshots/sunset-original.jpg" width="1600" height="900" alt="Spider-Man swings past a water tower at sunset in Original">
+            <img data-i18n-dynamic id="remaster" src="media/screenshots/sunset-remaster.jpg" width="1600" height="900" alt="Spider-Man swings past a water tower at sunset in Remaster">
+            <img data-i18n-dynamic id="original" src="media/screenshots/sunset-original.jpg" width="1600" height="900" alt="Spider-Man swings past a water tower at sunset in Original">
             <span class="label left">Original</span><span class="label right">Remaster</span>
             <span class="rule" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="3" d="M16 13 9 20 16 27 M24 13 31 20 24 27"/></svg></span>
             <input type="range" min="0" max="100" value="58" aria-label="Original share of the screenshot" aria-describedby="scene">
           </div>
-          <figcaption id="scene" aria-live="polite"><span>Spider-Man swings past a water tower at sunset</span><span class="files"><a href="media/screenshots/sunset-original.jpg">Original ↗</a><a href="media/screenshots/sunset-remaster.jpg">Remaster ↗</a></span></figcaption>
+          <figcaption data-i18n-dynamic id="scene" aria-live="polite"><span>Spider-Man swings past a water tower at sunset</span><span class="files"><a href="media/screenshots/sunset-original.jpg">Original ↗</a><a href="media/screenshots/sunset-remaster.jpg">Remaster ↗</a></span></figcaption>
         </figure>
         <div class="scenes" role="group" aria-label="Choose a scene">
           <button type="button" data-scene="sunset" data-caption="Spider-Man swings past a water tower at sunset" aria-pressed="true">
@@ -134,7 +136,7 @@
           <a href="modding/shaders.html">Texture shaders</a>
           <a href="modding/examples.html">Example packs</a>
           <a lang="es" href="modding/characters.html">Personajes y trajes</a>
-          <a lang="es" href="modding/guide.html#tutoriales">Tutoriales ilustrados en español</a>
+          <a lang="es" href="modding/guide.html#tutoriales">Tutoriales ilustrados</a>
         </div>
       </div>
       <a class="manager" href="modding/modtool.html"><img src="media/mod-manager.png" alt="Open the mod manager manual. Library and mod details in USMProject Mods." width="1280" height="780" loading="lazy"></a>

@@ -3,8 +3,11 @@ const byId=id=>document.getElementById(id);
 const $q=byId('search'),$group=byId('group'),$pack=byId('pack'),$only=byId('only'),$rows=byId('rows'),$detail=byId('detail');
 const $shader=byId('shader');
 const audio=window.USM_SOUNDS, data=window.USM_ASSETS;
-const format=n=>n.toLocaleString('en-US');
+const t=(text,values={})=>window.USM_I18N?window.USM_I18N.t(text,values):text?.replace(/\{(\w+)\}/g,(match,key)=>values[key]??match);
+const localizedUrl=href=>window.USM_I18N?.url(href)??href;
+const format=n=>n.toLocaleString(window.USM_I18N?.language||'en-US');
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
+const ui=(tag,text,cls)=>el(tag,t(text),cls);
 const empty=e=>e.replaceChildren();
 const categories=['All categories','Sounds','Aliases','Music','Textures','Models','Animation','UI & fonts','Materials','Packs','Movies','Other'];
 const materialIndex=window.USM_MATERIALS,shaderNames=new Set();
@@ -12,17 +15,20 @@ const characterParts=new Map();
 const characterKey=(pack,name)=>`${pack}/${name.toUpperCase()}`;
 for(const [id,character,,variants] of window.USM_CHARACTERS||[]){
   for(const [variant,label,,mesh,pack,,textures] of variants){
-    const name=variants.length>1&&label!==character?`${character} · ${label}`:character;
     for(const [part,target] of [['Malla principal',mesh],...textures]){
       const key=characterKey(pack,target);
       if(!characterParts.has(key))characterParts.set(key,[]);
-      characterParts.get(key).push({name,part,href:`characters.html#${id}/${variant}`});
+      characterParts.get(key).push({character,variantLabel:variants.length>1&&label!==character?label:'',part,href:`characters.html#${id}/${variant}`});
     }
   }
 }
 if(!audio || !data || !materialIndex){
-  byId('found').textContent='Asset index unavailable';
-  $detail.replaceChildren(el('p','Keep assets.js, materials.js and sounds.js beside this page, then reload. The written guides still work.','info'));
+  const noAssets=()=>{
+    byId('found').textContent=t('Asset index unavailable');
+    $detail.replaceChildren(ui('p','Keep assets.js, materials.js and sounds.js beside this page, then reload. The written guides still work.','info'));
+  };
+  document.addEventListener('usm-languagechange',noAssets);
+  noAssets();
   throw new Error('Missing asset catalog');
 }
 const bankMap=new Map(audio.sounds.map(s=>[s.id,s]));
@@ -97,19 +103,19 @@ function saveSearch(){
 function draw(){
   saveSearch();
   empty($rows);
-  byId('found').textContent=format(hits.length)+(hits.length===1?' result':' results');
+  byId('found').textContent=t(hits.length===1?'{count} result':'{count} results',{count:format(hits.length)});
   byId('page').textContent=hits.length?format(page+1)+' / '+format(Math.ceil(hits.length/size)):'0 / 0';
   byId('prev').disabled=page===0;byId('next').disabled=(page+1)*size>=hits.length;
   if(!hits.length){
-    $rows.append(el('p','No matches. Try a shorter name or clear the filters.','empty'));
-    $detail.replaceChildren(el('p','Search by a pack name, a sound bank or a hexadecimal ID.','info'));return;
+    $rows.append(ui('p','No matches. Try a shorter name or clear the filters.','empty'));
+    $detail.replaceChildren(ui('p','Search by a pack name, a sound bank or a hexadecimal ID.','info'));return;
   }
   for(let k=page*size;k<Math.min(hits.length,(page+1)*size);k++){
     const r=hits[k],row=el('button',null,'row'),first=el('span');
     row.setAttribute('aria-current',String(selected===k));
-    row.title=[r.name,r.source,r.type].join(' · ');
-    first.append(el('b',r.name),el('small',(r.hash===r.name?'Unresolved name':r.hash||r.group)+(r.kind?'   /   '+r.kind:'   /   reference')));
-    row.append(first,el('span',r.source||'USMProject'),el('span',r.type));
+    row.title=[r.name,r.source,t(r.type)].join(' · ');
+    first.append(el('b',r.name),el('small',(r.hash===r.name?t('Unresolved name'):r.hash||t(r.group))+'   /   '+t(r.kind||'reference')));
+    row.append(first,el('span',r.source||'USMProject'),ui('span',r.type));
     row.onclick=()=>{
       selected=k;saveSearch();for(const node of $rows.children)node.setAttribute('aria-current',String(node===row));
       show(r);
@@ -148,7 +154,7 @@ function manifest(r){
   return m;
 }
 function copyBtn(label,content,cls){
-  const b=el('button',label,cls);
+  const b=ui('button',label,cls);
   b.onclick=async()=>{
     let done=false;
     try{await navigator.clipboard.writeText(content);done=true;}catch(e){
@@ -161,11 +167,11 @@ function copyBtn(label,content,cls){
       const box=el('textarea',null,'manual-copy');
       box.value=content;
       box.readOnly=true;
-      box.setAttribute('aria-label',label+' manually');
+      box.setAttribute('aria-label',t('{action} manually',{action:t(label)}));
       b.parentNode.after(box);
       box.focus();box.select();
     }
-    b.textContent=done?'Copied':'Press Ctrl+C or ⌘C';setTimeout(()=>b.textContent=label,2000);
+    b.textContent=t(done?'Copied':'Press Ctrl+C or ⌘C');setTimeout(()=>b.textContent=t(label),2000);
   };
   return b;
 }
@@ -173,7 +179,7 @@ function field(dl,title,value){
   if(value===''||value==null)return;
   const detail=el('dd');
   if(typeof value==='string'||typeof value==='number')detail.textContent=value;else detail.append(value);
-  dl.append(el('dt',title),detail);
+  dl.append(ui('dt',title),detail);
 }
 function jump(text){const b=el('button',text);b.onclick=()=>lookup(text);return b;}
 // Per-texture material references from the PC directories. Group identical
@@ -183,7 +189,7 @@ const surfaceFields=new Set(['usstreet','usfloor','smsimple','ussimpletrilinear'
 function aboutAlpha(use){
   const [s,role,surf,blend,flags,,,pair]=use;
   if(role==='window')return 'The facade’s alpha selects this window image. Preserve its brightness for night lighting.';
-  if(role==='sphere')return [flags&8?'RGB supplies highlights.':'',flags&16?'Alpha controls ink strength.':''].filter(Boolean).join(' ');
+  if(role==='sphere')return [flags&8?t('RGB supplies highlights.'):'',flags&16?t('Alpha controls ink strength.'):''].filter(Boolean).join(' ');
   if(s==='usocean2')return 'Wave alpha weights the reflected light and contributes to coverage. Keep the wave mask.';
   if(s==='usocean')return 'Ocean lookup. Check the dedicated water pass before editing.';
   if(s==='us_frontend')return 'Interface artwork. Keep the original alpha and check it over both light and dark panels.';
@@ -207,33 +213,33 @@ function stateGroups(uses){
 }
 function renderTexture(info,dl,r){
   const [[formatName,w,h],uses,frames]=r.meta;
-  field(dl,'Source',formatName==='IFL'?'IFL · frame list':w+' × '+h+' · '+formatName);
-  const guide=el('a','Read the shader guide →');guide.href='shaders.html';
+  field(dl,'Source',formatName==='IFL'?t('IFL · frame list'):w+' × '+h+' · '+formatName);
+  const guide=ui('a','Read the shader guide →');guide.href=localizedUrl('shaders.html');
   const section=el('section',null,'bindings');
-  section.append(el('h3','Shaders & materials'),guide);
+  section.append(ui('h3','Shaders & materials'),guide);
   if(formatName==='IFL'){
-    section.append(el('p','This list selects images. Choose a frame below to get its texture target and pack. Each distinct image is listed once.'));
+    section.append(ui('p','This list selects images. Choose a frame below to get its texture target and pack. Each distinct image is listed once.'));
     const list=el('div',null,'frames');
     for(const [source,key,name] of frames){
-      const a=el('a',name+' · '+source);a.href='index.html#'+new URLSearchParams({q:'0x'+key,type:'Textures',pack:source,targets:'1'});
+      const a=el('a',name+' · '+source);a.href=localizedUrl('index.html#'+new URLSearchParams({q:'0x'+key,type:'Textures',pack:source,targets:'1'}));
       list.append(a);
     }
     section.append(list);
   }
   if(!uses.length){
-    section.append(el('p','No material reference resolved for this pack. UI, particles and special passes can select images directly. Preserve RGBA and test the actual screen or effect.'));
+    section.append(ui('p','No material reference resolved for this pack. UI, particles and special passes can select images directly. Preserve RGBA and test the actual screen or effect.'));
   }else{
     const groups=stateGroups(uses);
-    if(groups.length>1)section.append(el('p','This image has '+groups.length+' material configurations. A replacement affects every use of this image in the chosen source pack.'));
+    if(groups.length>1)section.append(el('p',t('This image has {count} material configurations. A replacement affects every use of this image in the chosen source pack.',{count:format(groups.length)})));
     if($shader.value)groups.sort((a,b)=>Number(b[0][0]===$shader.value)-Number(a[0][0]===$shader.value));
     for(const [i,items] of groups.entries()){
       const [shader,role,surface,blend,flags,u,v]=items[0];
       const block=el('details',null,'binding'),title=el('summary');
       block.open=i===0;
-      title.append(el('b',shader),el('span',{base:'Base map',window:'Window map',sphere:'Sphere map',fallback:'Name fallback'}[role]));
+      title.append(el('b',shader),ui('span',{base:'Base map',window:'Window map',sphere:'Sphere map',fallback:'Name fallback'}[role]));
       block.append(title);
       const props=el('dl');
-      field(props,'Remaster',(surfaceNames[surface]||surface)+' (estimated)');
+      field(props,'Remaster',t('{surface} (estimated)',{surface:t(surfaceNames[surface]||surface)}));
       const lines=[];
       if(flags&128){
         if(flags&8)lines.push('highlights');
@@ -242,25 +248,25 @@ function renderTexture(info,dl,r){
       }
       if(flags&64)lines.push('receives shadows');
       if(surfaceFields.has(shader)){
-        field(props,'UV','U '+(flags&1?'clamp':'repeat')+' · V '+(flags&2?'clamp':'repeat'));
-        field(props,'Faces',flags&4?'Both sides':'Front only');
+        field(props,'UV','U '+t(flags&1?'clamp':'repeat')+' · V '+t(flags&2?'clamp':'repeat'));
+        field(props,'Faces',t(flags&4?'Both sides':'Front only'));
         if(u||v)field(props,'Scroll',u+', '+v+' UV/s');
       }
-      if(lines.length)field(props,'Features',lines.join(', '));
+      if(lines.length)field(props,'Features',lines.map(line=>t(line)).join(', '));
       for(const [idx,label] of [[8,'Frame list'],[7,role==='base'?'Paired map':'Base map']]){
         const choices=[...new Set(items.map(it=>it[idx]).filter(Boolean))];
         if(choices.length===1)field(props,label,jump(choices[0].toUpperCase()));
-        if(choices.length>1)field(props,label,choices.length+' maps · see uses');
+        if(choices.length>1)field(props,label,t('{count} maps · see uses',{count:format(choices.length)}));
       }
       const refs=el('details',null,'uses');
-      refs.append(el('summary',format(items.length)+(items.length===1?' material reference':' material references')));
+      refs.append(el('summary',t(items.length===1?'{count} material reference':'{count} material references',{count:format(items.length)})));
       refs.ontoggle=()=>{
         if(!refs.open||refs.children.length>1)return;
         const list=el('ul');
         for(const it of items)list.append(el('li',it[9]+' · '+it[10]+' / T'+it[11]+(it[7]?' · '+it[7]:'')+(it[8]?' via '+it[8]:'')));
         refs.append(list);
       };
-      block.append(el('p',aboutAlpha(items[0])),props,refs);section.append(block);
+      block.append(ui('p',aboutAlpha(items[0])),props,refs);section.append(block);
     }
   }
   info.append(section);
@@ -268,12 +274,12 @@ function renderTexture(info,dl,r){
 
 function show(r){
   const info=el('div',null,'info'),dl=el('dl'),v=r.entry;
-  info.append(el('span',r.group+'   /   '+r.type,'category'),el('h2',r.name),dl);
+  info.append(el('span',t(r.group)+'   /   '+t(r.type),'category'),el('h2',r.name),dl);
   field(dl,'ID',r.hash);
   if(r.group==='Aliases'){
     field(dl,'Wave',jump(v.target.toUpperCase()));field(dl,'Wave ID',v.wave);field(dl,'Banks',v.banks.join(', '));
     field(dl,'Gain / pitch',v.volume+' / '+v.pitch);field(dl,'Near / far',v.near+' / '+v.far);
-    info.append(el('p',v.directWins?'This name also matches a direct entry. Check the actual playback request.':'This is an alias. Use it for calls made under this name. Different aliases can resolve to the same wave.'));
+    info.append(ui('p',v.directWins?'This name also matches a direct entry. Check the actual playback request.':'This is an alias. Use it for calls made under this name. Different aliases can resolve to the same wave.'));
   }else if(r.group==='Sounds'||r.group==='Music'){
     field(dl,'Bank',v.bank+'.WBK');field(dl,'Entry',v.index+' · '+v.storage);
     field(dl,'Audio',v.rate+' Hz · '+v.channels+' ch · '+v.seconds.toFixed(2)+' s');
@@ -284,38 +290,38 @@ function show(r){
   }else{
     if(v[0]==='MV')field(dl,'Path','Data/movies/pc/'+r.name);
     else if(r.source)field(dl,'Pack',r.source+'.PCPACK');
-    if(v[4]>=0&&v[0]!=='P0')field(dl,'Directory',v[0]+' · row '+v[4]);
+    if(v[4]>=0&&v[0]!=='P0')field(dl,'Directory',v[0]+' · '+t('row {number}',{number:v[4]}));
     if(v[5])field(dl,'Bytes',format(v[5]));
-    if(r.name===r.hash)info.append(el('p','No verified name. This hexadecimal ID identifies the directory record.'));
+    if(r.name===r.hash)info.append(ui('p','No verified name. This hexadecimal ID identifies the directory record.'));
   }
   if(r.kind==='texture'||r.kind==='model'){
     const parts=characterParts.get(characterKey(r.source,r.name));
     if(parts){
       const list=el('ul',null,'record-characters');
-      list.lang='es';
       for(const part of parts){
-        const row=el('li'),link=el('a',part.name);
-        link.href=part.href;row.append(link,' · '+part.part);list.append(row);
+        const name=t(part.character)+(part.variantLabel?' · '+t(part.variantLabel):'');
+        const row=el('li'),link=el('a',name);
+        link.href=localizedUrl(part.href);row.append(link,' · '+t(part.part));list.append(row);
       }
       field(dl,'Personajes',list);
     }
   }
   if(r.meta)renderTexture(info,dl,r);
-  else if(r.name==='ALIASED_SOUND_FE_MM_ACCEPT')info.append(el('p','USMProject calls this name directly for menu confirmation. Try the supplied click from example_sound or put your own click.wav next to mod.json.'));
-  else if(r.name==='FE_MM_ACCEPT')info.append(el('p','Looking for the Mods menu confirmation? Select the wave above. The menu calls ALIASED_SOUND_FE_MM_ACCEPT directly.'));
-  else info.append(el('p',describe[r.kind]||'Directory reference only. Search this pack for a replaceable mesh or texture. An entry in this directory does not guarantee a mod hook.'));
-  if(r.kind==='texture')info.append(el('p','Use an RGBA PNG or compatible DDS. Keep pack to restrict the replacement.'));
+  else if(r.name==='ALIASED_SOUND_FE_MM_ACCEPT')info.append(ui('p','USMProject calls this name directly for menu confirmation. Try the supplied click from example_sound or put your own click.wav next to mod.json.'));
+  else if(r.name==='FE_MM_ACCEPT')info.append(ui('p','Looking for the Mods menu confirmation? Select the wave above. The menu calls ALIASED_SOUND_FE_MM_ACCEPT directly.'));
+  else info.append(ui('p',describe[r.kind]||'Directory reference only. Search this pack for a replaceable mesh or texture. An entry in this directory does not guarantee a mod hook.'));
+  if(r.kind==='texture')info.append(ui('p','Use an RGBA PNG or compatible DDS. Keep pack to restrict the replacement.'));
   const actions=el('div',null,'actions');
-  actions.append(copyBtn('Copy '+(r.kind?'target':'name'),r.name,'action'));
+  actions.append(copyBtn(r.kind?'Copy target':'Copy name',r.name,'action'));
   if(r.hash)actions.append(copyBtn('Copy ID',r.hash,'action secondary'));
   info.append(actions);$detail.replaceChildren(info);
   if(r.kind){
     const area=el('div',null,'code'),head=el('div',null,'actions');
     const snippet=JSON.stringify(change(r),null,2),full=JSON.stringify(manifest(r),null,2);
     head.append(el('h3','changes[0]'),copyBtn('Copy mod.json',full));
-    const link=el('a','How to install and test →');link.href='guide.html#install';
+    const link=ui('a','How to install and test →');link.href=localizedUrl('guide.html#install');
     const fullText=el('details');
-    fullText.append(el('summary','View full mod.json'),el('pre',full));
+    fullText.append(ui('summary','View full mod.json'),el('pre',full));
     area.append(head,el('pre',snippet),copyBtn('Copy change',snippet),fullText,link);$detail.append(area);
   }
 }
@@ -334,4 +340,11 @@ function readState(){
   $shader.value=params.get('shader')||'';$q.value=params.get('q')||'';$group.value=params.get('type')||'';$pack.value=params.get('pack')||'';$only.checked=params.get('targets')==='1';search(Number(params.get('entry')),params.get('record'));
 }
 window.addEventListener('hashchange',readState);
+document.addEventListener('usm-languagechange',()=>{
+  categories.forEach((name,index)=>$group.options[index].textContent=t(name));
+  $shader.options[0].textContent=t('All shaders');
+  $shader.options[1].textContent=t('No resolved shader');
+  $pack.options[0].textContent=t('All packs & banks');
+  draw();
+});
 readState();

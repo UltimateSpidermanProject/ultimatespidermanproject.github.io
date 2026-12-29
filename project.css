@@ -40,7 +40,8 @@ nav .wiki span,.link span,.dark .link,.wiki:hover,header a:hover,footer a:hover,
 h1{font-size:clamp(47px,7.65vw,99px);line-height:1;letter-spacing:-.035em;margin:.16em 0 0 -.035em}
 .lead{max-width:465px;margin-top:29px;font-size:clamp(18px,1.4vw,22px);color:#e9eef7;line-height:1.5;width:86%}
 .actions{gap:32px;margin-top:34px;flex-wrap:wrap}
-.actions a{white-space:nowrap}
+.actions a{max-width:100%;overflow-wrap:anywhere}
+.actions svg{flex-shrink:0}
 .release-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px;font-size:15px;color:#c2cadd}
 .release-links a:hover,.release-links a:first-child{color:var(--blue)}
 .release-links a:first-child:hover{color:white}

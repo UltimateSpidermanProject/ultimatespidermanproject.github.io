@@ -18,6 +18,8 @@ The homepage follows the latest stable GitHub release. It prefers the `-Portable
 
 The asset browser indexes identifiers and format metadata. It does not supply the corresponding sounds, textures or models. The screenshots show gameplay from a PC installation. All third-party names, trademarks and game artwork belong to their respective owners. This project is independent of the original developers and publisher.
 
+The website language picker covers the homepage, asset browser, character profiles and wiki. The site reads translations from `i18n/` and keeps resource names, pack IDs, commands and manifest examples intact. When editing page text or interface labels, update the matching source keys in the locale files. A link with `?lang=pt-BR` (before any `#` fragment) opens directly in that language.
+
 ## Reuse
 
 The [noncommercial license](LICENSE) applies to the original site code and documentation made available under it. You can adapt and share those contributions for free for noncommercial purposes. Keep the license, credit the contributors and identify your changes.

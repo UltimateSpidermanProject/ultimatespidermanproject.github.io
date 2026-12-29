@@ -3,6 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Asset browser · USMProject Modding Wiki</title>
 <link rel="icon" type="image/svg+xml" href="../media/usmproject.svg"><link rel="stylesheet" href="site.css">
+
+<link rel="stylesheet" href="../i18n/site-language.css">
+<script defer src="../i18n/site-language.js"></script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
 <header><div class="wrap top"><a href="../index.html" class="brand" aria-label="USMProject home"><span>USM</span>Project <small>MODDING</small></a>
@@ -15,22 +18,22 @@
 <div class="tools">
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
 <input id="search" type="search" placeholder="Name, hash, shader, pack or bank" aria-label="Search the asset catalog" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
-<select id="group" aria-label="Resource category"></select>
-<select id="shader" aria-label="Texture shader"></select>
-<select id="pack" aria-label="Pack or bank"></select>
+<select data-i18n-dynamic id="group" aria-label="Resource category"></select>
+<select data-i18n-dynamic id="shader" aria-label="Texture shader"></select>
+<select data-i18n-dynamic id="pack" aria-label="Pack or bank"></select>
 </div>
-<div class="samples">Try <button>FE_MM_ACCEPT</button><button>US_BODY_HIGH</button><button>STR_STREETMID</button><button>BLG_BRK_SIDE_11</button><button>mailboxa000</button><button>loading</button><button id="reset">Reset</button></div>
+<div class="samples">Try <button data-i18n-ignore>FE_MM_ACCEPT</button><button data-i18n-ignore>US_BODY_HIGH</button><button data-i18n-ignore>STR_STREETMID</button><button data-i18n-ignore>BLG_BRK_SIDE_11</button><button data-i18n-ignore>mailboxa000</button><button data-i18n-ignore>loading</button><button id="reset">Reset</button></div>
 <div class="layout">
 <section class="list" aria-label="Results">
-<div class="count"><strong id="found" aria-live="polite">Loading local index…</strong><label><input type="checkbox" id="only"> Mod targets only</label></div>
+<div class="count"><strong data-i18n-dynamic id="found" aria-live="polite">Loading local index…</strong><label><input type="checkbox" id="only"> Mod targets only</label></div>
 <div class="columns"><span>Resource</span><span>Source</span><span>Type</span></div>
-<div id="rows"></div>
+<div data-i18n-dynamic id="rows"></div>
 <div class="pager"><button id="prev">← Prev</button><span id="page"></span><button id="next">Next →</button></div>
 </section>
-<aside id="detail" aria-label="Selected resource"></aside>
+<aside data-i18n-dynamic id="detail" aria-label="Selected resource"></aside>
 </div>
 <footer>USMProject Modding &nbsp; / &nbsp; PC reference copy. Directory rows can share names or reference other rows. Counts include repeated entries. <a href="guide.html#coverage">How this index works</a></footer>
 <noscript>Enable JavaScript to browse the local index, or read the <a href="guide.html">modding guide</a>.</noscript>
 </main>
-<script src="assets.js"></script><script src="sounds.js"></script><script src="materials.js"></script><script src="characters-data.js"></script><script src="browse.js"></script>
+<script defer src="assets.js"></script><script defer src="sounds.js"></script><script defer src="materials.js"></script><script defer src="characters-data.js"></script><script defer src="browse.js"></script>
 </body></html>

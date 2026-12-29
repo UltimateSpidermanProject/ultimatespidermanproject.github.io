@@ -4,9 +4,12 @@
   const characters = window.USM_CHARACTERS;
   const assets = window.USM_ASSETS;
   const detail = document.getElementById('character-detail');
+  const t = (text, values = {}) => window.USM_I18N?.t(text, values) ?? text.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
   if (!characters || !assets) {
     const message = document.createElement('p');
-    message.textContent = 'No se pudo cargar el catálogo de personajes. Volvé a cargar la página.';
+    const showError = () => { message.textContent = t('No se pudo cargar el catálogo de personajes. Volvé a cargar la página.'); };
+    showError();
+    document.addEventListener('usm-languagechange', showError);
     document.querySelector('.character-tools').before(message);
     return;
   }
@@ -40,10 +43,17 @@
   }
 
   const textKey = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  const searchable = new Map(characters.map(character => [character, textKey(character.flat(Infinity).join(' '))]));
+  const searchable = new Map();
+  function indexLabels() {
+    for (const character of characters) {
+      const labels = character.flat(Infinity);
+      searchable.set(character, textKey([...labels, ...labels.map(label => t(label))].join(' ')));
+    }
+  }
+  indexLabels();
   let category = '';
   for (const name of ['', ...new Set(characters.map(character => character[2]))]) {
-    const button = element('button', name || 'Todos');
+    const button = element('button', t(name || 'Todos'));
     button.type = 'button';
     button.dataset.category = name;
     button.onclick = () => { category = name; render(); };
@@ -58,7 +68,8 @@
       params.set('record', record);
     }
     params.set('pack', pack);
-    return `index.html#${params}`;
+    const href = `index.html#${params}`;
+    return window.USM_I18N?.url(href) ?? href;
   }
 
   function portrait(file, alt) {
@@ -74,13 +85,13 @@
   function assetRow(pack, record, target, part) {
     const row = element('li');
     const asset = records.get(key(record, target, pack));
-    row.append(element('span', part, 'character-part'));
+    row.append(element('span', t(part), 'character-part'));
     if (asset) {
       const targetLink = link('', assetUrl(pack, asset[1], record));
       targetLink.append(element('code', asset[1]));
       row.append(targetLink, element('code', `0x${asset[2]}`, 'character-hash'));
     } else {
-      row.append(element('code', target), element('small', 'Sin ficha en este pack'));
+      row.append(element('code', target), element('small', t('Sin ficha en este pack')));
     }
     return row;
   }
@@ -91,15 +102,16 @@
     const intro = element('div', null, 'character-intro');
     const figure = element('figure');
     const full = link('', `personajes/${file}.webp`);
-    full.append(portrait(file, `Modelo de ${variant === variants[0] ? name : `${name} · ${label}`} en el visor de USMProject`));
+    const model = variant === variants[0] ? t(name) : `${t(name)} · ${t(label)}`;
+    full.append(portrait(file, t('Modelo de {name} en el visor de USMProject', {name: model})));
     figure.append(full);
     const title = element('div', null, 'character-title');
-    title.append(element('p', group, 'character-group'), element('h2', name));
+    title.append(element('p', t(group), 'character-group'), element('h2', t(name)));
     if (variants.length > 1) {
       const variantsNav = element('nav', null, 'character-variants');
-      variantsNav.setAttribute('aria-label', 'Variantes del personaje');
+      variantsNav.setAttribute('aria-label', t('Variantes del personaje'));
       for (const item of variants) {
-        const variantLink = link(item[1], `#${id}/${item[0]}`);
+        const variantLink = link(t(item[1]), `#${id}/${item[0]}`);
         variantLink.dataset.variant = item[0];
         if (item[0] === variantId) variantLink.setAttribute('aria-current', 'true');
         variantsNav.append(variantLink);
@@ -109,7 +121,7 @@
     const info = element('dl', null, 'character-source');
     const packValue = element('dd');
     packValue.append(link(`${pack}.PCPACK`, assetUrl(pack)));
-    info.append(element('dt', 'Dónde se usa'), element('dd', context), element('dt', 'Pack de referencia'), packValue);
+    info.append(element('dt', t('Dónde se usa')), element('dd', t(context)), element('dt', t('Pack de referencia')), packValue);
     title.append(info);
     intro.append(figure, title);
 
@@ -118,7 +130,7 @@
     geometry.append(assetRow(pack, 'T3', mesh, 'Malla principal'));
     const maps = element('ul', null, 'character-assets');
     for (const [part, target] of textures) maps.append(assetRow(pack, 'T1', target, part));
-    references.append(element('h3', 'Modelo'), geometry, element('h3', 'Texturas por parte o uso'), maps);
+    references.append(element('h3', t('Modelo')), geometry, element('h3', t('Texturas por parte o uso')), maps);
     const otherPacks = [...(meshPacks.get(mesh) || [])].filter(source => source !== pack);
     if (otherPacks.length) {
       const more = element('details', null, 'character-packs');
@@ -126,10 +138,10 @@
       for (const source of otherPacks) {
         const row = element('li');
         row.append(link(source, assetUrl(source, mesh, 'T3')));
-        if (source.startsWith('CH_VWR_')) row.append(' · Galería');
+        if (source.startsWith('CH_VWR_')) row.append(' · ' + t('Galería'));
         packList.append(row);
       }
-      more.append(element('summary', `Mismo nombre de malla en otros packs (${otherPacks.length})`), packList);
+      more.append(element('summary', t('Mismo nombre de malla en otros packs ({count})', {count: otherPacks.length})), packList);
       references.append(more);
     }
     detail.replaceChildren(intro, references);
@@ -152,8 +164,11 @@
     const selectedName = document.activeElement.dataset.character;
     const scroll = list.scrollTop;
     let restoreFocus;
-    for (const button of filters.children) button.setAttribute('aria-pressed', String(button.dataset.category === category));
-    count.textContent = `${matches.length} ${matches.length === 1 ? 'personaje' : 'personajes'}`;
+    for (const button of filters.children) {
+      button.textContent = t(button.dataset.category || 'Todos');
+      button.setAttribute('aria-pressed', String(button.dataset.category === category));
+    }
+    count.textContent = t(matches.length === 1 ? '{count} personaje' : '{count} personajes', {count: matches.length});
     list.replaceChildren();
     for (const character of matches) {
       const [id, name, group, variants] = character;
@@ -164,7 +179,7 @@
       const preview = portrait(variants[0][2], '');
       preview.loading = 'lazy';
       const text = element('span');
-      text.append(element('b', name), element('small', group));
+      text.append(element('b', t(name)), element('small', t(group)));
       choice.append(preview, text);
       choice.addEventListener('click', () => {
         if (matchMedia('(max-width:760px)').matches) requestAnimationFrame(() => detail.focus());
@@ -178,13 +193,14 @@
       const currentVariantLink = renderDetail(current, variant);
       if (selectedVariant) restoreFocus = currentVariantLink;
     } else {
-      detail.replaceChildren(element('p', 'No hay coincidencias. Probá con un nombre más corto o elegí otra categoría.', 'empty'));
+      detail.replaceChildren(element('p', t('No hay coincidencias. Probá con un nombre más corto o elegí otra categoría.'), 'empty'));
     }
     if (restoreFocus) restoreFocus.focus({preventScroll: true});
   }
 
   search.addEventListener('input', () => render());
   window.addEventListener('hashchange', () => render(true));
+  document.addEventListener('usm-languagechange', () => { indexLabels(); render(); });
   document.querySelector('.character-tools').hidden = false;
   document.querySelector('.character-layout').hidden = false;
   render(true);

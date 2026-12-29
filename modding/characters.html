@@ -7,6 +7,9 @@
   <title>Personajes · USMProject Modding Wiki</title>
   <link rel="icon" type="image/svg+xml" href="../media/usmproject.svg">
   <link rel="stylesheet" href="site.css">
+
+<link rel="stylesheet" href="../i18n/site-language.css">
+<script defer src="../i18n/site-language.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Saltar al contenido</a>
@@ -24,20 +27,20 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
       <input id="character-search" type="search" autocomplete="off" spellcheck="false" placeholder="Buscá por personaje, traje, parte o pack" aria-label="Buscar personajes">
     </label>
-    <div class="character-filters" id="character-filters" role="group" aria-label="Categoría"></div>
+    <div class="character-filters" data-i18n-dynamic id="character-filters" role="group" aria-label="Categoría"></div>
   </div>
   <div class="character-layout" hidden>
     <section class="character-list" aria-label="Resultados">
-      <p class="character-count" id="character-count" aria-live="polite"></p>
-      <ul id="character-list"></ul>
+      <p class="character-count" data-i18n-dynamic id="character-count" aria-live="polite"></p>
+      <ul data-i18n-dynamic id="character-list"></ul>
     </section>
-    <article class="character-detail" id="character-detail" aria-label="Ficha del personaje" tabindex="-1"></article>
+    <article class="character-detail" data-i18n-dynamic id="character-detail" aria-label="Ficha del personaje" tabindex="-1"></article>
   </div>
   <noscript><p>Activá JavaScript para consultar las fichas. También podés abrir la <a href="guide.html#tutoriales">guía de modding</a>.</p></noscript>
   <footer>Capturas del visor de USMProject. Los packs de juego, cinemáticas y galería pueden contener copias de una misma malla. Verificá el pack de la escena antes de aplicar un reemplazo.</footer>
 </main>
-<script src="assets.js"></script>
-<script src="characters-data.js"></script>
-<script src="characters.js"></script>
+<script defer src="assets.js"></script>
+<script defer src="characters-data.js"></script>
+<script defer src="characters.js"></script>
 </body>
 </html>

@@ -1,5 +1,12 @@
 // The static links also follow GitHub's latest release without JavaScript.
 // Prefer the new-install packages when a release also ships updater ZIPs.
+const translate = (text, values = {}) => globalThis.USM_I18N?.t(text, values) ?? text.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
+let releaseTag;
+function showReleaseLabel() {
+  document.getElementById('latest-release').textContent = releaseTag
+    ? translate('Release {version}', {version: releaseTag}) : translate('Latest release');
+}
+
 async function updateDownloads() {
   const latest = document.getElementById("latest-release");
   if (!latest) return;
@@ -18,7 +25,8 @@ async function updateDownloads() {
       const file = [base + "-Portable.zip", base + ".zip"].find(name => files.has(name));
       link.href = file ? latest.href + "/download/" + file : latest.href;
     }
-    if (release.tag_name) latest.textContent = "Release " + release.tag_name;
+    releaseTag = release.tag_name;
+    showReleaseLabel();
   } catch {
     // GitHub may be unreachable or rate-limited. Keep the HTML links usable.
   }
@@ -31,7 +39,7 @@ function moveDivider() {
   const value = slider.value;
   stage.style.setProperty("--split", value + "%");
   stage.dataset.end = value;
-  slider.setAttribute("aria-valuetext", value + "% Original, " + (100 - value) + "% Remaster");
+  slider.setAttribute("aria-valuetext", translate('{original}% Original, {remaster}% Remaster', {original: value, remaster: 100 - value}));
 }
 slider.addEventListener("input", moveDivider);
 moveDivider();
@@ -40,21 +48,33 @@ const buttons = document.querySelectorAll("[data-scene]");
 const links = document.querySelectorAll(".files a");
 const caption = document.querySelector("#scene span");
 let requested = null;
+let shown = buttons[0];
+let comparisonFailed = false;
+
+function showSceneLabels() {
+  const description = translate(shown.dataset.caption);
+  caption.textContent = comparisonFailed ? translate('Could not load both images. Select a scene to try again.') : description;
+  for (const edition of ['original', 'remaster']) {
+    document.getElementById(edition).alt = translate('{scene} ({edition})', {scene: description, edition: edition === 'original' ? 'Original' : 'Remaster'});
+  }
+}
 
 async function showScene(button) {
   requested = button;
-  const { scene, caption: description } = button.dataset;
+  const { scene } = button.dataset;
   const pair = ["original", "remaster"].map(edition => {
     const img = new Image();
     img.id = edition;
     img.src = "media/screenshots/" + scene + "-" + edition + ".jpg";
-    img.alt = description + " in " + (edition === "original" ? "Original" : "Remaster");
     return img;
   });
   try {
     await Promise.all(pair.map(image => image.decode()));
   } catch {
-    if (requested === button) caption.textContent = "Could not load both images. Select a scene to try again.";
+    if (requested === button) {
+      comparisonFailed = true;
+      showSceneLabels();
+    }
     return;
   }
   if (requested !== button) return;
@@ -62,7 +82,9 @@ async function showScene(button) {
     document.getElementById(image.id).replaceWith(image);
     links[i].href = image.src;
   });
-  caption.textContent = description;
+  shown = button;
+  comparisonFailed = false;
+  showSceneLabels();
   buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
 }
 
@@ -73,6 +95,7 @@ for (const button of buttons) {
 // Keep the direct link for local previews, modified clicks and browsers without JS.
 const trailer = document.querySelector(".film .direct");
 const player = document.querySelector(".film template");
+const playerTitle = player?.content?.querySelector('iframe')?.title;
 if (location.protocol !== "file:" && trailer && player?.content) {
   trailer.addEventListener("click", event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -82,3 +105,11 @@ if (location.protocol !== "file:" && trailer && player?.content) {
     frame.focus();
   });
 }
+
+document.addEventListener('usm-languagechange', () => {
+  showReleaseLabel();
+  moveDivider();
+  showSceneLabels();
+  const playing = document.querySelector('.film iframe');
+  if (playing && playerTitle) playing.title = translate(playerTitle);
+});
