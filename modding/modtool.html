@@ -4,11 +4,12 @@
 <nav aria-label="Modding"><a href="index.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav></div></header>
 <main class="wrap" id="content" tabindex="-1"><article class="paper">
 <a href="guide.html#guides">← All guides</a><h1 id="openusm-mods">USMProject Mods</h1>
+<p lang="es"><a href="texmod.html">Importar mods de TexMod paso a paso</a> · <a href="idiomas.html#gestor">Cambiar el idioma del gestor</a></p>
 <details class="contents"><summary>On this page</summary><ul><li><a href="#the-window">The window</a></li><li><a href="#getting-started">Getting started</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#choosing-an-example">Choosing an example</a></li><li><a href="#mod-profiles">Mod profiles</a></li><li><a href="#load-order-and-conflicts">Load order and conflicts</a></li><li><a href="#creating-and-editing-mods">Creating and editing mods</a></li><li><a href="#original-game-viewer">Original game viewer</a></li><li><a href="#data-and-recovery">Data and recovery</a></li><li><a href="#building-and-testing">Building and testing</a></li><li><a href="#interface-code">Interface code</a></li><li><a href="#credits">Credits</a></li></ul></details>
 <p>To choose an image for a texture mod, open the <a href="index.html">asset browser</a>, choose the source pack and check <strong>Shaders &amp; materials</strong>. See <a href="shaders.html">Texture shaders and alpha</a> for the channel layout, shared materials and differences between Original and Remaster.</p>
 <p>USMProject Mods brings the USMProject mod library, profiles, conflict resolution, mod creation and viewers for models, animations and textures into one window.</p>
-<p>Run <code>Mods.cmd</code> in the USMProject folder or open <code>modtool\bin\OpenUSMMods.exe</code>. You need 64-bit Windows with .NET Framework 4.7.2 or later. Keep <code>OpenUSMMods.exe</code>, <code>usm_anim.dll</code> (used by the animation viewer) and <code>LICENSE</code> together.</p>
-<p>On first launch, USMProject Mods uses your Windows display language when available and falls back to English. Choose <strong>English</strong>, <strong>Español</strong>, <strong>Deutsch</strong>, <strong>Français</strong> or <strong>Italiano</strong> in the language selector next to the <strong>Settings</strong> gear at the top right. Your choice takes effect immediately and is saved for the next launch. This guide uses the English labels.</p>
+<p>Open <strong>Mods</strong> from the launcher, run <code>Mods.cmd</code> or open <code>modtool\bin\USMProjectMods.exe</code>. You need 64-bit Windows with .NET Framework 4.7.2 or later. Keep <code>USMProjectMods.exe</code>, <code>usm_anim.dll</code> (used by the animation viewer) and <code>LICENSE</code> together.</p>
+<p>On first launch, USMProject Mods uses your Windows display language when available and falls back to English. Choose <strong>English</strong>, <strong>Español</strong>, <strong>Deutsch</strong>, <strong>Français</strong> or <strong>Italiano</strong> from the toolbar or under <strong>Settings → General → Language</strong>. Your choice takes effect immediately and is saved for the next launch. This guide uses the English labels.</p>
 <h2 id="the-window">The window</h2>
 <p>Hover over an icon in the top toolbar to see its name and what it does. From left to right, the tools are grouped by task.</p>
 <table>
@@ -25,7 +26,7 @@
 </tr>
 <tr>
 <td><strong>Import a mod</strong></td>
-<td>Add a ZIP archive or a <code>mod.json</code> file.</td>
+<td>Add a ZIP archive or <code>mod.json</code>, or convert a TexMod <code>.tpf</code>, <code>texmod.def</code> or <code>TexMod.log</code>.</td>
 </tr>
 <tr>
 <td><strong>Import folder</strong></td>

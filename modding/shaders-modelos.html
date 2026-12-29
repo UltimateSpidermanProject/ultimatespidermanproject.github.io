@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compará capturas de shaders de Ultimate Spider-Man y aprendé qué pintar en cada material de USMProject.">
+  <title>Shaders sobre modelos · Wiki de modding de USMProject</title>
+  <link rel="icon" type="image/svg+xml" href="../media/usmproject.svg">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Saltar al contenido</a>
+<header><div class="wrap top">
+  <a href="../index.html" class="brand"><span>USM</span>Project <small>MODDING</small></a>
+  <nav aria-label="Modding"><a href="index.html">Catálogo</a><a href="texmod.html">TexMod</a><a aria-current="page" href="shaders-modelos.html">Shaders</a><a href="idiomas.html">Idiomas</a><a class="home" href="guide.html#guides">Todas las guías</a></nav>
+</div></header>
+<main class="wrap" id="content" tabindex="-1"><article class="paper tutorial">
+  <h1>Shaders sobre modelos</h1>
+  <p>El material de cada sección del modelo decide cómo se usa tu textura. Para elegir qué pintar, primero identificá el shader, el rol de la imagen y el pack que la contiene. Después compará el resultado en el visor y dentro del juego.</p>
+  <details class="contents" open><summary>En esta guía</summary><ul>
+    <li><a href="#traje">Traje, brillo y contorno</a></li>
+    <li><a href="#escenario">Fachadas, calles, objetos y efectos</a></li>
+    <li><a href="#comprobar">Cómo comprobar tu cambio</a></li>
+  </ul></details>
+
+  <h2 id="traje">Traje, brillo y contorno</h2>
+  <div class="capture-grid compare">
+    <figure><a href="tutoriales/shader-on.webp"><img src="tutoriales/shader-on.webp" width="960" height="720" loading="lazy" alt="Modelo de Spider-Man con el sombreado y el contorno de los materiales del juego"></a><figcaption><strong>Shaders del juego activados.</strong> Mirá el contorno y la tinta en los brazos, el torso y las piernas.</figcaption></figure>
+    <figure><a href="tutoriales/shader-off.webp"><img src="tutoriales/shader-off.webp" width="960" height="720" loading="lazy" alt="El mismo modelo de Spider-Man en la misma pose sin el sombreado de personaje"></a><figcaption><strong>Shaders del juego desactivados.</strong> La iluminación simple del visor permite revisar el color y las UV.</figcaption></figure>
+  </div>
+  <p>Las capturas usan <code>ultimate_spiderman000</code>, la misma vista y la misma textura. En ese modelo, el material <code>muscle</code> usa <code>usperson</code> y <code>solid blue spidey</code> usa <code>uspersonsolid</code>. Ambos toman el color de <a href="index.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN"><code>US_BODY_HIGH</code></a>. Sus mapas esféricos son distintos. Una edición del color base alcanza a las dos secciones.</p>
+  <ul>
+    <li><strong>Color y UV.</strong> Pintá el tejido, la trama y los símbolos en la textura del cuerpo. Conservá su relación 2:1 y la distribución UV.</li>
+    <li><strong>Mapa esférico.</strong> Si el material tiene brillo y tinta habilitados, los canales RGB de la <em>sphere map</em> alimentan el brillo y su alfa controla la tinta. Revisá las banderas del material antes de editar los canales.</li>
+    <li><strong>Contorno.</strong> En <a href="https://github.com/UltimateSpidermanProject/USM-MODTOOLS">USM Mod Tool</a>, elegí el mismo modelo y pausá la animación. Usá <strong>Shaders del juego</strong> para comparar el sombreado. Con esa opción activa, alterná <strong>Contorno</strong> para aislar la línea de tinta.</li>
+  </ul>
+
+  <h2 id="escenario">Fachadas, calles, objetos y efectos</h2>
+  <div class="capture-grid">
+    <figure><a href="tutoriales/shader-building.webp"><img src="tutoriales/shader-building.webp" width="960" height="720" loading="lazy" alt="Modelo de fachada genérica de CITY_ARENA con ventanas y pared"></a><figcaption><strong><code>usm_building</code></strong> en <code>_gen_building000</code>. Cuando el material combina pared y mapa de ventanas, alfa 0 muestra la ventana y alfa 255 muestra la pared.</figcaption></figure>
+    <figure><a href="tutoriales/shader-street.webp"><img src="tutoriales/shader-street.webp" width="960" height="720" loading="lazy" alt="Modelo de intersección de CITY_ARENA con superficie de calle"></a><figcaption><strong><code>usstreet</code></strong> en <code>intersectiona_4m000</code>. Conservá la continuidad de los bordes repetidos y probá las uniones a nivel de calle.</figcaption></figure>
+    <figure><a href="tutoriales/shader-prop.webp"><img src="tutoriales/shader-prop.webp" width="960" height="720" loading="lazy" alt="Modelo del puesto bookstanda000 de CITY_ARENA en el visor"></a><figcaption><strong><code>smsimple</code></strong> en <code>bookstanda000</code>. Este modelo también usa secciones de calle y translúcidas. Si el material usa recorte, conservá una máscara alfa definida.</figcaption></figure>
+    <figure><a href="tutoriales/shader-translucent.webp"><img src="tutoriales/shader-translucent.webp" width="960" height="720" loading="lazy" alt="Geometría del efecto del sentido arácnido con material translúcido"></a><figcaption><strong><code>ustranslucentinterior</code></strong> en <code>fx_sm_tingling000</code>. Para efectos translúcidos, conservá los degradados de opacidad y probalos contra fondos claros y oscuros.</figcaption></figure>
+  </div>
+  <p>Las capturas de objetos aíslan la geometría en el visor. Las luces de escena, los reflejos y los efectos de Original y Remaster se comprueban en el juego. La <a href="shaders.html">referencia de shaders</a> detalla los umbrales de alfa, <code>smtranslucent</code>, <code>usocean2</code> y las listas de texturas animadas.</p>
+
+  <h2 id="comprobar">Cómo comprobar tu cambio</h2>
+  <ol>
+    <li>Buscá el recurso en el <a href="index.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN">catálogo</a>. Abrí <strong>Shaders &amp; materials</strong> y mirá <strong>Base map</strong>, <strong>Window map</strong> o <strong>Sphere map</strong>. Usá el pack de <strong>Source</strong> para el manifiesto.</li>
+    <li>En el gestor, abrí <strong>Modelos</strong> y elegí el recurso. En <strong>Texturas</strong> podés revisar la imagen y su transparencia. Prepará un mod de textura con <code>target</code>, <code>pack</code> y tu PNG. El shader lo elige el material de la malla.</li>
+    <li>Activá el mod y compará el mismo lugar en Original y Remaster, de cerca y de lejos. Pulsá <kbd>F5</kbd> en el juego para releer texturas y texto. Para probar cambios a un modelo, usá <kbd>F6</kbd> y recargá la escena.</li>
+  </ol>
+  <p>Si reemplazás un modelo con GLB, una primitiva sin material conserva el del donante. Con un material propio usa el color base importado y el <code>alphaMode</code> del GLB. Consultá la <a href="models.html">guía de modelos</a> para conservar la compatibilidad de la malla y el esqueleto.</p>
+</article></main>
+</body>
+</html>

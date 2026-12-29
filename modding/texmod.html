@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convertí un .tpf de TexMod en un mod nativo de USMProject y probalo en Original o Remaster.">
+  <title>Pasar un mod de TexMod a USMProject · Wiki de modding</title>
+  <link rel="icon" type="image/svg+xml" href="../media/usmproject.svg">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Saltar al contenido</a>
+<header><div class="wrap top">
+  <a href="../index.html" class="brand"><span>USM</span>Project <small>MODDING</small></a>
+  <nav aria-label="Modding"><a href="index.html">Catálogo</a><a aria-current="page" href="texmod.html">TexMod</a><a href="shaders-modelos.html">Shaders</a><a href="idiomas.html">Idiomas</a><a class="home" href="guide.html#guides">Todas las guías</a></nav>
+</div></header>
+<main class="wrap" id="content" tabindex="-1"><article class="paper tutorial">
+  <h1>Pasar un mod de TexMod a USMProject</h1>
+  <p>Convertí un paquete clásico <code>.tpf</code> en un mod de texturas que podés activar en <strong>USMProject Mods</strong> y usar en <strong>Original</strong> y <strong>Remaster</strong>. El gestor crea un mod nativo con <code>mod.json</code> e imágenes PNG. La importación funciona sin instalar TexMod ni modificar tus PCPACK.</p>
+  <details class="contents" open><summary>En esta guía</summary><ul>
+    <li><a href="#preparar">1. Preparar el juego y el archivo</a></li>
+    <li><a href="#importar">2. Importar y revisar las texturas</a></li>
+    <li><a href="#destino">3. Resolver los destinos</a></li>
+    <li><a href="#activar">4. Crear, activar y probar</a></li>
+  </ul></details>
+
+  <h2 id="preparar">1. Prepará el juego y el archivo</h2>
+  <ol>
+    <li>Abrí <strong>Mods</strong> desde el launcher de USMProject o ejecutá <code>Mods.cmd</code>. Si tu gestor no ofrece archivos TexMod al importar, actualizá USMProject.</li>
+    <li>Entrá a <strong>Ajustes → General</strong>. En <strong>Juego original (solo se lee)</strong>, elegí <strong>Cambiar…</strong> y seleccioná el <code>USM.exe</code> de tu copia de PC o uno de sus <code>.PCPACK</code>.</li>
+    <li>Si descargaste un ZIP, RAR o 7z que contiene el <code>.tpf</code>, extraelo primero. Si recibiste un <code>texmod.def</code> o <code>TexMod.log</code>, conservá sus imágenes y sus rutas relativas dentro de la misma carpeta.</li>
+  </ol>
+  <figure><a href="tutoriales/gestor-ajustes.webp"><img src="tutoriales/gestor-ajustes.webp" width="1160" height="710" loading="lazy" alt="Ajustes generales de USMProject Mods con el selector del juego original y el botón Cambiar"></a><figcaption>El gestor usa los paquetes de la instalación indicada para identificar las texturas originales. Las rutas de la captura son ejemplos.</figcaption></figure>
+
+  <h2 id="importar">2. Importá y revisá las texturas</h2>
+  <p>Elegí <strong>Importar un mod</strong> en la barra de herramientas (<kbd>Ctrl</kbd> + <kbd>O</kbd>) o arrastrá el <code>.tpf</code>, la definición o el registro a la ventana. Si soltás varios archivos TexMod, el gestor los pone en cola y abre un borrador por vez. En <strong>Mod nuevo</strong>, revisá cada miniatura y el resumen de coincidencias, destinos pendientes y posibles conflictos.</p>
+  <figure><a href="tutoriales/gestor-importar.webp"><img src="tutoriales/gestor-importar.webp" width="1160" height="710" loading="lazy" alt="Biblioteca del gestor y barra de herramientas con el botón de importación"></a><figcaption>Desde la biblioteca podés importar con <kbd>Ctrl</kbd> + <kbd>O</kbd> o arrastrar archivos a la ventana.</figcaption></figure>
+
+  <h2 id="destino">3. Resolvé los destinos pendientes</h2>
+  <p>El ID de TexMod identifica el contenido de una textura original. En <strong>Qué reemplaza (nombre o hash 0x)</strong> va el nombre del recurso del juego o su hash de nombre. Si hay varias coincidencias o falta el destino, mirá las sugerencias del borrador. Buscá el modelo y su textura en <strong>Texturas</strong> del gestor o en el <a href="index.html">catálogo</a>. Copiá el nombre del recurso y su pack de origen a <strong>Solo en este pack</strong>.</p>
+  <figure><a href="tutoriales/gestor-texmod-pendiente.webp"><img src="tutoriales/gestor-texmod-pendiente.webp" width="1160" height="710" loading="lazy" alt="Borrador TexMod con un destino pendiente, el campo de destino vacío y Crear mod desactivado"></a><figcaption>Con un destino pendiente, completá el campo o quitá esa fila si el mod no la necesita.</figcaption></figure>
+  <p>En este ejemplo, la textura del cuerpo es <a href="index.html#q=US_BODY_HIGH&amp;type=Textures&amp;pack=ULTIMATE_SPIDERMAN"><code>US_BODY_HIGH</code> en <code>ULTIMATE_SPIDERMAN</code></a>. Dejá vacío <strong>Solo en este pack</strong> únicamente si querés que el reemplazo se aplique a todas las copias de ese recurso.</p>
+  <figure><a href="tutoriales/gestor-texmod-destino.webp"><img src="tutoriales/gestor-texmod-destino.webp" width="1160" height="710" loading="lazy" alt="Borrador TexMod con US_BODY_HIGH y ULTIMATE_SPIDERMAN como destino del traje de prueba"></a><figcaption>El borrador ya tiene destino, pack y autor. El nombre del PNG conserva el ID de TexMod como referencia.</figcaption></figure>
+
+  <h2 id="activar">4. Creá, activá y probá el mod</h2>
+  <ol>
+    <li>Completá <strong>Nombre</strong> y <strong>Autor</strong> y verificá que el ID del mod sea único. Si querés sumar un traje a la colección, elegí el personaje en <strong>¿Es un traje?</strong>. Dejá las texturas de escenario en un mod aparte si querés que se apliquen con cualquier traje.</li>
+    <li>Hacé clic en <strong>Crear mod</strong>. El mod se instala desactivado. Volvé a <strong>Biblioteca</strong>, activalo y revisá <strong>Conflictos</strong>. Si dos mods activos reemplazan el mismo recurso, tiene prioridad el que esté más abajo en la lista.</li>
+    <li>Elegí la edición y pulsá <strong>Guardar</strong> o <strong>Jugar</strong>. Si el juego ya estaba abierto, reinicialo. Si creaste un traje adicional, entrá en juego libre con ese héroe y seleccionalo en <strong>Pausa → Desbloqueables → Trajes</strong>.</li>
+  </ol>
+  <div class="capture-grid compare">
+    <figure><a href="tutoriales/gestor-texmod-biblioteca.webp"><img src="tutoriales/gestor-texmod-biblioteca.webp" width="1160" height="710" loading="lazy" alt="Traje de prueba recién creado, con el interruptor apagado y el botón Activar"></a><figcaption><strong>Recién creado.</strong> Usá <strong>Activar</strong> o el interruptor de la fila.</figcaption></figure>
+    <figure><a href="tutoriales/gestor-texmod-activo.webp"><img src="tutoriales/gestor-texmod-activo.webp" width="1160" height="710" loading="lazy" alt="Traje de prueba activado en la biblioteca de USMProject Mods"></a><figcaption><strong>Activado.</strong> Guardá el estado desde la biblioteca para que lo lea el cargador.</figcaption></figure>
+  </div>
+  <div class="capture-grid compare">
+    <figure><a href="tutoriales/ciudad-original.webp"><img src="tutoriales/ciudad-original.webp" width="960" height="720" loading="lazy" alt="Spider-Man con el traje rojo y azul original en una azotea"></a><figcaption><strong>Antes.</strong> El traje original en juego libre.</figcaption></figure>
+    <figure><a href="tutoriales/ciudad-texmod.webp"><img src="tutoriales/ciudad-texmod.webp" width="960" height="720" loading="lazy" alt="Spider-Man en la misma azotea con el traje verde y rosa importado desde TexMod"></a><figcaption><strong>Después.</strong> La textura convertida se ve al equipar el traje de prueba.</figcaption></figure>
+  </div>
+  <p>Si la imagen sigue igual, comprobá la edición, el traje equipado, el pack y el orden de carga. Si el importador rechaza el archivo, comprobá que el paquete sea compatible y que sus imágenes estén presentes. Admite PNG, JPEG, BMP y TGA de 24/32 bits, y DDS compatibles como DXT1, DXT3 o DXT5. Para compartir la conversión, usá <strong>Exportar ZIP</strong> en la ficha del mod y respetá los permisos del autor original.</p>
+  <p><a href="shaders-modelos.html">Comparar shaders y revisar el resultado sobre un modelo →</a></p>
+</article></main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cambiá el idioma de USMProject, del gestor de mods y de los textos de un mod.">
+  <title>Idiomas y mods de texto · Wiki de modding de USMProject</title>
+  <link rel="icon" type="image/svg+xml" href="../media/usmproject.svg">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Saltar al contenido</a>
+<header><div class="wrap top">
+  <a href="../index.html" class="brand"><span>USM</span>Project <small>MODDING</small></a>
+  <nav aria-label="Modding"><a href="index.html">Catálogo</a><a href="texmod.html">TexMod</a><a href="shaders-modelos.html">Shaders</a><a aria-current="page" href="idiomas.html">Idiomas</a><a class="home" href="guide.html#guides">Todas las guías</a></nav>
+</div></header>
+<main class="wrap" id="content" tabindex="-1"><article class="paper tutorial">
+  <h1>Idiomas y mods de texto</h1>
+  <details class="contents" open><summary>En esta guía</summary><ul>
+    <li><a href="#juego">Idioma del launcher y del juego</a></li>
+    <li><a href="#gestor">Idioma del gestor de mods</a></li>
+    <li><a href="#traduccion">Crear y probar un mod de texto</a></li>
+  </ul></details>
+
+  <h2 id="juego">Idioma del launcher y del juego</h2>
+  <p>Abrí <code>USMProject.exe</code>, entrá en <strong>Idioma</strong> y elegí <strong>English</strong>, <strong>Français</strong>, <strong>Deutsch</strong>, <strong>Español</strong>, <strong>Italiano</strong> o <strong>Português (Brasil)</strong>. Volvé al inicio y abrí Original o Remaster. El portugués de Brasil, integrado desde la versión 1.0.8, cubre menús, objetivos, tutoriales y texto de misiones, con el audio original.</p>
+  <figure><a href="tutoriales/idioma-launcher.webp"><img src="tutoriales/idioma-launcher.webp" width="1120" height="630" loading="lazy" alt="Selector del launcher con los seis idiomas y Português (Brasil) marcado"></a><figcaption>Selector del launcher. La marca indica el idioma que usará USMProject al iniciar el juego.</figcaption></figure>
+  <p>Dentro de Original, abrí <strong>Opciones → Idioma</strong>. En Remaster, abrí <strong>Opciones → Juego → Idioma</strong>. En una partida abierta, volvé a entrar para recargar los textos de la ciudad. Si instalaste una traducción externa que modificó <code>Data</code>, restaurá esos archivos desde tu copia de PC y usá <strong>Verificar archivos</strong> en el launcher.</p>
+  <div class="capture-grid compare">
+    <figure><a href="tutoriales/idioma-original.webp"><img src="tutoriales/idioma-original.webp" width="800" height="450" loading="lazy" alt="Menú Idioma en Original con Português (Brasil) seleccionado"></a><figcaption><strong>Original.</strong> Selector de idioma dentro del juego.</figcaption></figure>
+    <figure><a href="tutoriales/idioma-remaster.webp"><img src="tutoriales/idioma-remaster.webp" width="800" height="450" loading="lazy" alt="Pantalla Opções de Remaster en portugués de Brasil"></a><figcaption><strong>Remaster.</strong> Pantalla de opciones después de elegir portugués de Brasil.</figcaption></figure>
+  </div>
+
+  <h2 id="gestor">Idioma del gestor de mods</h2>
+  <p>En <strong>USMProject Mods → Ajustes → General → Aspecto</strong>, abrí <strong>Idioma</strong> y elegí inglés, español, alemán, francés o italiano. El selector también aparece arriba a la derecha. El cambio se aplica al gestor en el momento y queda guardado. Para elegir portugués de Brasil en el juego, usá el launcher o el menú de opciones del juego.</p>
+  <figure><a href="tutoriales/gestor-ajustes.webp"><img src="tutoriales/gestor-ajustes.webp" width="1160" height="710" loading="lazy" alt="Selector Idioma del gestor de mods ajustado en Español"></a><figcaption>El idioma del gestor se configura en su propia pantalla de ajustes.</figcaption></figure>
+
+  <h2 id="traduccion">Crear y probar un mod de texto</h2>
+  <ol>
+    <li>En <strong>Ejemplos</strong> del gestor, instalá <strong>Textos del menú</strong> (<strong>Menu Wording</strong> en inglés) para ver cómo se organiza un mod de texto. También podés consultar sus <a href="https://github.com/UltimateSpidermanProject/USMProject/tree/main/USMProject/mods_examples/example_text">archivos de ejemplo</a>.</li>
+    <li>Para crear uno nuevo, agregá una carpeta al directorio de mods que abrís desde el gestor. Guardá un <code>mod.json</code> y un archivo JSON UTF‑8 por idioma. Usá IDs de texto como claves y la traducción como valor. Los códigos son <code>en</code>, <code>fr</code>, <code>de</code>, <code>es</code>, <code>it</code> y <code>pt-br</code>.</li>
+    <li>Activá el mod en <strong>Biblioteca</strong>, guardá y elegí su idioma en el juego. Volvé al menú principal para comprobar <strong>Seguir jugando</strong> y <strong>Nueva aventura</strong>. Si editás un JSON con el juego abierto, pulsá <kbd>F5</kbd> y volvé a la pantalla afectada.</li>
+  </ol>
+  <details open><summary>Ejemplo mínimo en español</summary>
+  <p>Guardá este manifiesto como <code>mod.json</code>.</p>
+  <pre><code>{
+  "format": 1,
+  "id": "taller.textos-es",
+  "name": "Textos del menú",
+  "version": "1.0.0",
+  "author": "Taller",
+  "type": "text",
+  "changes": [
+    { "kind": "text", "target": "es", "file": "es.json" }
+  ]
+}</code></pre>
+  <p>Guardá este <code>es.json</code> junto al manifiesto.</p>
+  <pre><code>{"296": "SEGUIR JUGANDO", "299": "NUEVA AVENTURA"}</code></pre>
+  </details>
+  <figure><a href="tutoriales/idioma-mod-texto.webp"><img src="tutoriales/idioma-mod-texto.webp" width="1280" height="720" loading="lazy" alt="Menú principal de Original con Seguir jugando y Nueva aventura después de activar el mod de texto"></a><figcaption>El menú de Original con los dos textos de ejemplo aplicados.</figcaption></figure>
+  <p>Para incluir otros idiomas, agregá una entrada <code>text</code> con su código y archivo. Los IDs que no declares conservan el texto del juego. Consultá la <a href="manual.html">referencia del manifiesto</a> para combinar textos con fuentes o recursos de interfaz.</p>
+</article></main>
+</body>
+</html>
