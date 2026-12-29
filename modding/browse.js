@@ -8,6 +8,18 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.te
 const empty=e=>e.replaceChildren();
 const categories=['All categories','Sounds','Aliases','Music','Textures','Models','Animation','UI & fonts','Materials','Packs','Movies','Other'];
 const materialIndex=window.USM_MATERIALS,shaderNames=new Set();
+const characterParts=new Map();
+const characterKey=(pack,name)=>`${pack}/${name.toUpperCase()}`;
+for(const [id,character,,variants] of window.USM_CHARACTERS||[]){
+  for(const [variant,label,,mesh,pack,,textures] of variants){
+    const name=variants.length>1&&label!==character?`${character} · ${label}`:character;
+    for(const [part,target] of [['Malla principal',mesh],...textures]){
+      const key=characterKey(pack,target);
+      if(!characterParts.has(key))characterParts.set(key,[]);
+      characterParts.get(key).push({name,part,href:`characters.html#${id}/${variant}`});
+    }
+  }
+}
 if(!audio || !data || !materialIndex){
   byId('found').textContent='Asset index unavailable';
   $detail.replaceChildren(el('p','Keep assets.js, materials.js and sounds.js beside this page, then reload. The written guides still work.','info'));
@@ -53,7 +65,7 @@ $pack.append(option('All packs & banks',''));
 for(const v of [...sources].sort())$pack.append(option(v,v));
 const size=12;
 let page=0,selected=0,hits=[],timer;
-function search(entry=1){
+function search(entry=1,record=''){
   const q=$q.value.trim().toLowerCase(),parts=q.split(/\s+/).filter(Boolean),category=$group.value,source=$pack.value,only=$only.checked;
   const exact=[],prefix=[],similar=[];
   for(const r of all){
@@ -67,7 +79,8 @@ function search(entry=1){
     else similar.push(r);
   }
   hits=exact.concat(prefix,similar);
-  selected=Number.isSafeInteger(entry)&&entry>0&&entry<=hits.length?entry-1:0;
+  const preferred=record&&q?exact.findIndex(r=>r.entry[0]===record):-1;
+  selected=Number.isSafeInteger(entry)&&entry>0&&entry<=hits.length?entry-1:Math.max(0,preferred);
   page=Math.floor(selected/size);
   draw();
 }
@@ -275,6 +288,18 @@ function show(r){
     if(v[5])field(dl,'Bytes',format(v[5]));
     if(r.name===r.hash)info.append(el('p','No verified name. This hexadecimal ID identifies the directory record.'));
   }
+  if(r.kind==='texture'||r.kind==='model'){
+    const parts=characterParts.get(characterKey(r.source,r.name));
+    if(parts){
+      const list=el('ul',null,'record-characters');
+      list.lang='es';
+      for(const part of parts){
+        const row=el('li'),link=el('a',part.name);
+        link.href=part.href;row.append(link,' · '+part.part);list.append(row);
+      }
+      field(dl,'Personajes',list);
+    }
+  }
   if(r.meta)renderTexture(info,dl,r);
   else if(r.name==='ALIASED_SOUND_FE_MM_ACCEPT')info.append(el('p','USMProject calls this name directly for menu confirmation. Try the supplied click from example_sound or put your own click.wav next to mod.json.'));
   else if(r.name==='FE_MM_ACCEPT')info.append(el('p','Looking for the Mods menu confirmation? Select the wave above. The menu calls ALIASED_SOUND_FE_MM_ACCEPT directly.'));
@@ -306,7 +331,7 @@ for(const b of document.querySelectorAll('.samples button'))b.onclick=()=>lookup
 document.addEventListener('keydown',ev=>{if(ev.key==='/'&&document.activeElement!==$q&&!ev.ctrlKey&&!ev.altKey){ev.preventDefault();$q.focus();$q.select()}});
 function readState(){
   const params=new URLSearchParams(location.hash.slice(1));
-  $shader.value=params.get('shader')||'';$q.value=params.get('q')||'';$group.value=params.get('type')||'';$pack.value=params.get('pack')||'';$only.checked=params.get('targets')==='1';search(Number(params.get('entry')));
+  $shader.value=params.get('shader')||'';$q.value=params.get('q')||'';$group.value=params.get('type')||'';$pack.value=params.get('pack')||'';$only.checked=params.get('targets')==='1';search(Number(params.get('entry')),params.get('record'));
 }
 window.addEventListener('hashchange',readState);
 readState();

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Modelos, trajes y texturas de los personajes de Ultimate Spider-Man con capturas, partes y paquetes para USMProject.">
+  <title>Personajes · USMProject Modding Wiki</title>
+  <link rel="icon" type="image/svg+xml" href="../media/usmproject.svg">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#content">Saltar al contenido</a>
+<header><div class="wrap top">
+  <a href="../index.html" class="brand"><span>USM</span>Project <small>MODDING</small></a>
+  <nav aria-label="Modding" lang="en"><a aria-current="page" href="index.html">Asset browser</a><a href="guide.html">First mod</a><a href="shaders.html">Shaders</a><a href="guide.html#guides">Reference</a><a class="home" href="../index.html">Project home</a></nav>
+</div></header>
+<main class="wrap character-browser" id="content" tabindex="-1">
+  <div class="head"><div><h1>Personajes</h1></div></div>
+  <nav class="asset-views" aria-label="Vistas del catálogo">
+    <a href="index.html">Todos los recursos</a><a href="characters.html" aria-current="page">Personajes</a>
+  </nav>
+  <div class="character-tools" hidden>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="character-search" type="search" autocomplete="off" spellcheck="false" placeholder="Buscá por personaje, traje, parte o pack" aria-label="Buscar personajes">
+    </label>
+    <div class="character-filters" id="character-filters" role="group" aria-label="Categoría"></div>
+  </div>
+  <div class="character-layout" hidden>
+    <section class="character-list" aria-label="Resultados">
+      <p class="character-count" id="character-count" aria-live="polite"></p>
+      <ul id="character-list"></ul>
+    </section>
+    <article class="character-detail" id="character-detail" aria-label="Ficha del personaje" tabindex="-1"></article>
+  </div>
+  <noscript><p>Activá JavaScript para consultar las fichas. También podés abrir la <a href="guide.html#tutoriales">guía de modding</a>.</p></noscript>
+  <footer>Capturas del visor de USMProject. Los packs de juego, cinemáticas y galería pueden contener copias de una misma malla. Verificá el pack de la escena antes de aplicar un reemplazo.</footer>
+</main>
+<script src="assets.js"></script>
+<script src="characters-data.js"></script>
+<script src="characters.js"></script>
+</body>
+</html>
