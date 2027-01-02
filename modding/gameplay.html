@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gameplay SDK · USMProject Modding Wiki</title>
+<link rel="icon" href="../media/usmproject.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="../i18n/site-language.css">
+<script defer src="../i18n/site-language.js"></script>
+</head><body>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap top">
+<a href="../index.html" class="brand" aria-label="USMProject home"><span>USM</span>Project <small>MODDING</small></a>
+<nav aria-label="Modding"><a href="assets.html">Asset browser</a><a href="guide.html">First mod</a><a href="examples.html">Examples</a><a aria-current="page" href="gameplay.html">Gameplay SDK</a></nav>
+</div></header>
+<main class="wrap" id="content" tabindex="-1"><article class="paper">
+<h1>Gameplay SDK</h1>
+<p>Use JSON to give a player slot a default character, moveset, maximum health, attack damage or jump height in Original and Remaster. The same SDK supports optional menus. Player rules take effect when the slot loads, including in saved games.</p>
+
+<h2 id="play">Gameplay mods and development examples</h2>
+<p>Enabled gameplay mods with a menu open with <kbd>F7</kbd> during play or <kbd>X</kbd> from pause. Use the arrow keys or D-pad to move, Enter or A to select, and Esc or B to close. Use Q/E or LB/RB to switch between enabled mod menus.</p>
+<p>The repository contains five development examples for the SDK. Their packages are held back from the public game and Mod Tool libraries. Use their JSON as a reference when creating your own mod with its own ID.</p>
+<ul>
+<li><a href="https://github.com/UltimateSpidermanProject/USMProject/blob/main/USMProject/mods_examples/example_mod_menu/README.md">Mod Menu</a> demonstrates the playable roster and boss appearances.</li>
+<li><a href="https://github.com/UltimateSpidermanProject/USMProject/blob/main/USMProject/mods_examples/example_carnage/README.md">Carnage Player</a> configures the Venom slot.</li>
+<li><a href="https://github.com/UltimateSpidermanProject/USMProject/blob/main/USMProject/mods_examples/example_wolverine/README.md">Wolverine Player</a> configures the Spider-Man slot.</li>
+<li><a href="https://github.com/UltimateSpidermanProject/USMProject/blob/main/USMProject/mods_examples/example_debug_tools/README.md">Debug Tools</a> demonstrates telemetry, player HP, weather and interior teleports.</li>
+<li><a href="https://github.com/UltimateSpidermanProject/USMProject/blob/main/USMProject/mods_examples/example_training/README.md">Training Menu</a> demonstrates a small menu with parameterized healing.</li>
+</ul>
+
+<h2 id="players">Set a default player without a menu</h2>
+<p>Create a gameplay change pointing to your own <code>player.json</code>. The development example below configures the Venom slot with 200 HP and 24 damage.</p>
+<pre>{
+  "api": 1,
+  "players": {
+    "venom": {
+      "model": "PK_V12_VENVSCAR:carnage",
+      "moveset": "native",
+      "max_health": 200,
+      "damage": 24,
+      "jump_height": 150
+    }
+  }
+}</pre>
+<p>Use <code>spiderman</code> to replace Spider-Man, <code>venom</code> to replace Venom, or declare both. A model is an installed asset reference <code>pack:actor[:entity]</code>. Omit the <code>.PCPACK</code> extension. You can also include a standard model replacement in the mod to change the referenced mesh. Mods distribute the reference and any assets you supply.</p>
+<table><thead><tr><th>Player field</th><th>Behavior</th></tr></thead><tbody>
+<tr><td><code>model</code></td><td>Playable appearance. Mission scripts keep their original player slot and scripted cast.</td></tr>
+<tr><td><code>moveset</code></td><td>With a model, choose <code>inherit</code> for the slot's combat and traversal controls, or <code>native</code> for the selected actor's available attack clips with basic run and jump. Native attacks have a basic fallback when a clip is missing. Boss AI, mission-specific powers and complete animation coverage are not part of native player controls.</td></tr>
+<tr><td><code>max_health</code></td><td>Integer from 1 to 10,000. When applying a different maximum during play, damage the player has already taken carries over, subject to the new limit.</td></tr>
+<tr><td><code>damage</code></td><td>Integer from 0 to 10,000. Sets the damage for a successful hit against a fighter, including feeding. Blocks, scripted immunity and environmental damage keep their normal rules.</td></tr>
+<tr><td><code>jump_height</code></td><td>Integer from 25 to 400. Sets the percentage of the moveset’s normal jump height. The default is 100. Applies to manual ground and wall jumps, double jumps and charged jumps the moveset supports.</td></tr>
+<tr><td><code>move_speed</code></td><td>Walking and running speed as an integer percentage from 25 to 300. Omit for 100.</td></tr>
+<tr><td><code>can_swing</code>, <code>can_super_jump</code>, <code>can_wall_crawl</code></td><td>Boolean traversal permissions. Set each separately. A slot uses its moveset’s default when the field is omitted. With both swing and charged jump enabled, Ability charges on the ground and swings on a new press in the air.</td></tr>
+<tr><td><code>can_feed</code>, <code>hunger</code></td><td>Separate booleans for feeding and losing health over time. Special can feed on a nearby civilian when it has no combat target.</td></tr>
+<tr><td><code>attack_binds</code></td><td>Add up to 16 named attacks to a player slot. Each entry has a stable <code>id</code>, a localized <code>label</code> and an installed animation <code>clip</code>. Optional <code>key</code> and <code>pad</code> fields set defaults. Optional <code>damage</code> and <code>reach</code> override damage and horizontal range in metres for that attack. For example, <code>{"id":"lash","label":"Lash","clip":"cng_tentwhiprt","key":"K","pad":"LB","damage":30,"reach":8}</code>. The clip comes from the active player model’s pack. The keyboard default uses an uppercase letter or an available digit. Under Controls, select a <strong>[MOD]</strong> row to rebind it or press Delete during capture to clear the selected slot. A game control already assigned to a button takes priority.</td></tr>
+<tr><td><code>attacks</code></td><td>On a model replacement, map <code>punch</code>, <code>kick</code>, <code>special</code> or <code>swing</code> to the name of an animation from the installed model’s rig. <code>feed</code> sets a separate clip for a successful civilian grab. The game uses the animation’s attack signal when available and reports unavailable clips in its log.</td></tr>
+<tr><td><code>invincible</code></td><td><code>true</code> or <code>false</code>. Sets the player's starting protection from damage while the rule is enabled.</td></tr>
+</tbody></table>
+<p>Every field is optional. If enabled profiles touch the same slot, the later mod in load order takes precedence for each supplied field. The model and its moveset are applied together. Disable the profile to restore the slot's defaults.</p>
+
+<h2 id="create">Create a menu</h2>
+<p>In Mod Tool, choose <strong>Create</strong> and add your JSON as <strong>Gameplay rules or menu (JSON)</strong>. Alternatively, create a mod folder with these two files.</p>
+<h3>mod.json</h3>
+<pre>{
+  "format": 1,
+  "id": "workshop.practice",
+  "name": "Practice",
+  "author": "Workshop",
+  "version": "1.0.0",
+  "type": "gameplay",
+  "editions": ["original", "remaster"],
+  "changes": [
+    {"kind": "gameplay", "target": "practice", "file": "menu.json"}
+  ]
+}</pre>
+<h3>menu.json</h3>
+<pre>{
+  "api": 1,
+  "title": {"en": "Practice", "es": "Práctica"},
+  "items": [
+    {"label": "Add 25 HP", "action": "add_health", "value": 25},
+    {"label": "Invincibility", "action": "toggle_invincibility"},
+    {"label": "Debug overlay", "action": "toggle_debug"}
+  ]
+}</pre>
+<p><code>target</code> is a lowercase ID unique within the package. Omit <code>pack</code>. Each gameplay file can declare 1–32 items and be up to 64 KiB. Titles and labels can be a string or a language map with <code>en</code> as fallback. Recognized keys are <code>en</code>, <code>es</code>, <code>de</code>, <code>fr</code>, <code>it</code> and <code>pt-br</code>.</p>
+<p>Save the JSON and reload from the in-game Mods menu. The game reports unsupported actions and invalid values in the mod’s status. Enabled menus appear together in resolved load order. Separate packages can use the same target name.</p>
+
+<h2 id="actions">Actions in API 1</h2>
+<table><thead><tr><th>Action</th><th>Value</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>add_health</code></td><td>Integer, 1–1000</td><td>Adds hit points up to the hero’s current maximum.</td></tr>
+<tr><td><code>restore_health</code></td><td>Omit</td><td>Restores the living hero to full health.</td></tr>
+<tr><td><code>toggle_invincibility</code></td><td>Omit</td><td>Blocks health damage, including falls, poison and Venom’s hunger. Mission rules such as failure on entering water still apply. Turn it off if a story objective expects the hero to take damage.</td></tr>
+<tr><td><code>switch_character</code></td><td><code>spiderman</code>, <code>venom</code> or <code>pack:actor[:entity]</code></td><td>Loads the hero slot or swaps to an installed model in outdoor free roam. Add <code>"moveset": "inherit"</code> to the item to keep the slot's controls when selecting a model.</td></tr>
+<tr><td><code>browse_characters</code></td><td>Omit</td><td>Opens the stock roster of playable appearances and bosses in outdoor free roam.</td></tr>
+<tr><td><code>toggle_debug</code></td><td>Omit</td><td>Shows FPS and frame time, position, hero health and current district or mission. The gameplay HUD must be visible.</td></tr>
+<tr><td><code>adjust_jump_height</code></td><td>Nonzero integer from -375 to 375</td><td>Changes the current jump height by that many percentage points in play, clamped to 25–400.</td></tr>
+<tr><td><code>set_jump_height</code></td><td>Integer from 25 to 400, or omit</td><td>Sets a temporary jump height. Omit the value to restore the active player rule.</td></tr>
+<tr><td><code>set_health</code></td><td>Integer from 1 to 10,000</td><td>Sets current HP within the active maximum.</td></tr>
+<tr><td><code>adjust_health</code></td><td>Nonzero integer from -10,000 to 10,000</td><td>Adds or removes current HP within the same limits.</td></tr>
+<tr><td><code>browse_interiors</code></td><td>Omit</td><td>Lists locally installed interior districts in free roam and gives access to the exterior return point.</td></tr>
+<tr><td><code>teleport_interior</code></td><td>District identifier, such as <code>KG_INT_A</code></td><td>Loads a named interior in free roam and searches for a point with standing clearance.</td></tr>
+<tr><td><code>set_time</code></td><td><code>day</code>, <code>night</code>, <code>rain</code> or <code>sunset</code></td><td>Changes the city’s lighting or weather between events in outdoor free roam.</td></tr>
+<tr><td><code>return_to_bugle</code></td><td>Omit</td><td>Uses the game’s free-roam recovery and moves the player to the Daily Bugle.</td></tr>
+<tr><td><code>reset_tools</code></td><td>Omit</td><td>Turns off invincibility and the debug overlay.</td></tr>
+</tbody></table>
+<p>Menu toggles last for the session. Disabling their mod removes the effect. Character profiles apply independently of the optional menu.</p>
+</article></main></body></html>
